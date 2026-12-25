@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 .topbar b{font-size:15px}
 .back{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 
-.hdr{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;padding:14px 16px 24px;border-radius:0 0 20px 20px}
+.hdr{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;padding:14px 16px 22px;border-radius:0 0 20px 20px}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hrow h1{font-size:18px;font-weight:800}
 .hsub{font-size:11.5px;opacity:.92;margin-top:2px}
@@ -32,7 +32,14 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 .sbar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;background:rgba(0,0,0,.14);padding:5px 10px;border-radius:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;display:inline-block;margin-right:5px}
 
-.wrap{padding:0 12px;margin-top:-12px}
+.swipe-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 4px;scrollbar-width:none}
+.swipe-nav::-webkit-scrollbar{display:none}
+.sp-pill{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.sp-pill.act{background:var(--pd);color:#fff;border-color:var(--pd)}
+.swipe-deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe-deck::-webkit-scrollbar{display:none}
+.swipe-page{flex:0 0 100%;width:100%;scroll-snap-align:start;padding:0 12px 10px;min-width:100%}
+
 .vw{display:none}.vw.act{display:block}
 .st{font-size:12.5px;font-weight:800;color:#334155;margin:12px 0 8px;display:flex;align-items:center;justify-content:space-between}
 
@@ -176,7 +183,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
 @media print{
   body{background:#fff;padding:0}
-  .topbar,.bnav,#toast,#login,.no-print{display:none!important}
+  .topbar,.bnav,#toast,#login,.no-print,.swipe-nav{display:none!important}
   #vInvoice{display:block!important}
 }
 </style>
@@ -211,126 +218,160 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     </div>
   </div>
 
-  <div class="wrap">
-    <div class="st"><span data-t="d1">1. Dashboard</span>
-      <select id="langSel" onchange="setLang()" style="border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;background:#fff">
-        <option value="mr">मराठी</option>
-        <option value="hi">हिंदी</option>
-        <option value="en">English</option>
-      </select>
-    </div>
+  <div class="swipe-nav" id="homeSwipeNav">
+    <button type="button" class="sp-pill act" onclick="goSwipePage(0)">1. Business</button>
+    <button type="button" class="sp-pill" onclick="goSwipePage(1)">2. आजची यादी</button>
+    <button type="button" class="sp-pill" onclick="goSwipePage(2)">3. महिन्याचा आरसा</button>
+    <button type="button" class="sp-pill" onclick="goSwipePage(3)">4. वार्षिक तक्ता</button>
+    <button type="button" class="sp-pill" onclick="goSwipePage(4)">5. Quick Tools</button>
+  </div>
 
-    <div class="dgrid">
-      <div class="dcard" onclick="go('vDel')">
-        <div class="dico" style="background:#e0f2fe;color:#0284c7"><i class="fas fa-bottle-water"></i></div>
-        <div class="dinf"><h2 id="sDel">0</h2><span data-t="sd">आज दिलेले जार</span></div>
+  <div class="swipe-deck" id="homeSwipeDeck" onscroll="onHomeDeckScroll()">
+    <!-- Page 1: Business & Alerts -->
+    <section class="swipe-page">
+      <div class="st"><span data-t="d1">1. Dashboard</span>
+        <select id="langSel" onchange="setLang()" style="border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;background:#fff">
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+          <option value="en">English</option>
+        </select>
       </div>
-      <div class="dcard" onclick="go('vDel')">
-        <div class="dico" style="background:#fef3c7;color:#d97706"><i class="fas fa-rotate-left"></i></div>
-        <div class="dinf"><h2 id="sEmp">0</h2><span data-t="se">रिकामे जार परत</span></div>
-      </div>
-      <div class="dcard" onclick="go('vPayHist')">
-        <div class="dico" style="background:#dcfce7;color:#16a34a"><i class="fas fa-indian-rupee-sign"></i></div>
-        <div class="dinf"><h2 id="sCash">₹0</h2><span data-t="sc">आज जमा रक्कम</span></div>
-      </div>
-      <div class="dcard" onclick="go('vDue')">
-        <div class="dico" style="background:#fee2e2;color:#dc2626"><i class="fas fa-file-invoice-dollar"></i></div>
-        <div class="dinf"><h2 id="sDue">₹0</h2><span data-t="su">एकूण उधारी बाकी</span></div>
-      </div>
-    </div>
-
-    <div id="homeAlerts" style="margin-top:9px"></div>
-
-    <div id="todaySplitSection" class="box" style="margin-top:8px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-        <b style="font-size:13px;color:var(--pd)"><i class="fas fa-list-check"></i> आजची ग्राहक यादी (Delivered vs Pending)</b>
-        <div style="display:flex;gap:5px;align-items:center">
-          <input type="date" id="tdListDate" class="inp" style="padding:4px 7px;font-size:11.5px;width:auto" onchange="renTodayCustomerLists()">
-          <button type="button" class="btn b-wa b-sm" onclick="shareTodaySplitWa()"><i class="fab fa-whatsapp"></i> Share</button>
+      <div class="dgrid">
+        <div class="dcard" onclick="go('vDel')">
+          <div class="dico" style="background:#e0f2fe;color:#0284c7"><i class="fas fa-bottle-water"></i></div>
+          <div class="dinf"><h2 id="sDel">0</h2><span data-t="sd">आज दिलेले जार</span></div>
+        </div>
+        <div class="dcard" onclick="go('vDel')">
+          <div class="dico" style="background:#fef3c7;color:#d97706"><i class="fas fa-rotate-left"></i></div>
+          <div class="dinf"><h2 id="sEmp">0</h2><span data-t="se">रिकामे जार परत</span></div>
+        </div>
+        <div class="dcard" onclick="go('vPayHist')">
+          <div class="dico" style="background:#dcfce7;color:#16a34a"><i class="fas fa-indian-rupee-sign"></i></div>
+          <div class="dinf"><h2 id="sCash">₹0</h2><span data-t="sc">आज जमा रक्कम</span></div>
+        </div>
+        <div class="dcard" onclick="go('vDue')">
+          <div class="dico" style="background:#fee2e2;color:#dc2626"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div class="dinf"><h2 id="sDue">₹0</h2><span data-t="su">एकूण उधारी बाकी</span></div>
         </div>
       </div>
-      <div class="split-grid">
-        <div class="split-col">
-          <div class="split-hdr del">
-            <span><i class="fas fa-check-circle"></i> आज जार घेतलेले</span>
-            <span class="pill p-grn" id="tdDelCnt">0</span>
+      <div id="homeAlerts" style="margin-top:9px"></div>
+      <div class="st"><span data-t="d2">2. My Business</span></div>
+      <div class="mgrid">
+        <button type="button" class="mbtn" onclick="go('vDel')"><i class="fas fa-truck"></i><span>Delivery</span></button>
+        <button type="button" class="mbtn" onclick="go('vCust')"><i class="fas fa-users"></i><span>Customers</span></button>
+        <button type="button" class="mbtn" onclick="go('vPay')"><i class="fas fa-money-bill-wave"></i><span>Payment</span></button>
+        <button type="button" class="mbtn" onclick="go('vDue')"><i class="fas fa-clock"></i><span>Due List</span></button>
+        <button type="button" class="mbtn" onclick="go('vSummaryDue')"><i class="fas fa-scale-balanced"></i><span>Summary & Due</span></button>
+        <button type="button" class="mbtn" onclick="go('vDayClose')"><i class="fas fa-moon"></i><span>Day Close</span></button>
+        <button type="button" class="mbtn" onclick="go('vLiveLoc')"><i class="fas fa-location-dot" style="color:#dc2626"></i><span>Live Location</span></button>
+        <button type="button" class="mbtn" onclick="go('vHandover')"><i class="fas fa-hand-holding-dollar"></i><span>Handover</span></button>
+        <button type="button" class="mbtn" onclick="go('vEntriesEdit')"><i class="fas fa-pen-to-square"></i><span>Entries & Edit</span></button>
+        <button type="button" class="mbtn" onclick="go('vStaffRep')"><i class="fas fa-user-tie"></i><span>Staff Report</span></button>
+        <button type="button" class="mbtn" onclick="go('vInvoice')"><i class="fas fa-file-invoice"></i><span>Invoice</span></button>
+        <button type="button" class="mbtn" onclick="go('vWaMsg')"><i class="fab fa-whatsapp" style="color:#16a34a"></i><span>WA Message</span></button>
+        <button type="button" class="mbtn" onclick="go('vCard')"><i class="fas fa-calendar-days"></i><span>Monthly Card</span></button>
+        <button type="button" class="mbtn" onclick="go('vLoad')"><i class="fas fa-boxes-stacked"></i><span>Jar Stock</span></button>
+        <button type="button" class="mbtn" onclick="go('vExp')"><i class="fas fa-receipt"></i><span>Expenses</span></button>
+        <button type="button" class="mbtn" onclick="go('vRep')"><i class="fas fa-chart-line"></i><span>Reports</span></button>
+        <button type="button" class="mbtn" onclick="go('vSet')"><i class="fas fa-gear"></i><span>Settings</span></button>
+      </div>
+    </section>
+
+    <!-- Page 2: Today Customer List -->
+    <section class="swipe-page">
+      <div id="todaySplitSection" class="box" style="margin-top:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+          <b style="font-size:13px;color:var(--pd)"><i class="fas fa-list-check"></i> आजची ग्राहक यादी (Delivered vs Pending)</b>
+          <div style="display:flex;gap:5px;align-items:center">
+            <input type="date" id="tdListDate" class="inp" style="padding:4px 7px;font-size:11.5px;width:auto" onchange="renTodayCustomerLists()">
+            <button type="button" class="btn b-wa b-sm" onclick="shareTodaySplitWa()"><i class="fab fa-whatsapp"></i> Share</button>
           </div>
-          <div id="tdDeliveredList" style="max-height:260px;overflow-y:auto"></div>
         </div>
-        <div class="split-col">
-          <div class="split-hdr pen">
-            <span><i class="fas fa-clock"></i> आज जार न घेतलेले</span>
-            <span class="pill p-org" id="tdPendCnt">0</span>
+        <div class="split-grid">
+          <div class="split-col">
+            <div class="split-hdr del">
+              <span><i class="fas fa-check-circle"></i> आज जार घेतलेले</span>
+              <span class="pill p-grn" id="tdDelCnt">0</span>
+            </div>
+            <div id="tdDeliveredList" style="max-height:420px;overflow-y:auto"></div>
           </div>
-          <div id="tdPendingList" style="max-height:260px;overflow-y:auto"></div>
+          <div class="split-col">
+            <div class="split-hdr pen">
+              <span><i class="fas fa-clock"></i> आज जार न घेतलेले</span>
+              <span class="pill p-org" id="tdPendCnt">0</span>
+            </div>
+            <div id="tdPendingList" style="max-height:420px;overflow-y:auto"></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" style="display:none;margin:8px 0" class="btn b-blue b-sm">
-      <i class="fas fa-download"></i> Install App
-    </button>
-    <div id="periodSummaryBox" class="box" style="margin-top:8px"></div>
-
-    <div class="mirror-wrap" id="mirrorDashboard">
-      <div class="mirror-banner">डॅशबोर्ड – महिन्याचा आरसा</div>
-      <div class="mirror-meta">
-        <div style="display:flex;gap:6px;align-items:center"><label>महिना:</label><input type="month" id="mmMonth" class="inp" style="padding:5px" onchange="renMirrorDashboard()"></div>
-        <div style="display:flex;gap:6px;align-items:center"><label>वर्ष:</label><input type="number" id="mmYear" class="inp" style="padding:5px" value="2026" onchange="renMirrorDashboard()"></div>
+    <!-- Page 3: Monthly Dashboard Mirror -->
+    <section class="swipe-page">
+      <div class="mirror-wrap" id="mirrorDashboard">
+        <div class="mirror-banner">डॅशबोर्ड – महिन्याचा आरसा</div>
+        <div class="mirror-meta">
+          <div style="display:flex;gap:6px;align-items:center"><label>महिना:</label><input type="month" id="mmMonth" class="inp" style="padding:5px" onchange="renMirrorDashboard()"></div>
+          <div style="display:flex;gap:6px;align-items:center"><label>वर्ष:</label><input type="number" id="mmYear" class="inp" style="padding:5px" value="2026" onchange="renMirrorDashboard()"></div>
+        </div>
+        <div class="mirror-grid">
+          <table class="m-tbl">
+            <tr><th colspan="2">या महिन्याचा हिशोब</th></tr>
+            <tr><td class="c-blue">एकूण विक्री</td><td class="m-val" id="mmSales">₹0</td></tr>
+            <tr><td class="c-teal">रोख विक्री</td><td class="m-val" id="mmCash">₹0</td></tr>
+            <tr><td class="c-cyan">UPI विक्री</td><td class="m-val" id="mmUpi">₹0</td></tr>
+            <tr><td class="c-org">उधारीवर विक्री</td><td class="m-val" id="mmCreditSales">₹0</td></tr>
+            <tr><td class="c-lime">उधारी वसुली</td><td class="m-val" id="mmRecovery">₹0</td></tr>
+            <tr><td class="c-red">खर्च</td><td class="m-val" id="mmExpense">₹0</td></tr>
+            <tr><td class="c-grn">हातात आलेले पैसे</td><td class="m-val" id="mmInHand">₹0</td></tr>
+            <tr><td class="c-pur">Jar Recovery %</td><td class="m-val" id="mmJarRecPct">0%</td></tr>
+          </table>
+          <table class="m-tbl">
+            <tr><th colspan="2">उधारीची सद्यस्थिती (आज)</th></tr>
+            <tr><td class="c-red">एकूण बाकी उधारी</td><td class="m-val" id="mmTotalDue">₹0</td></tr>
+            <tr><td class="c-org">30+ दिवसांची बाकी</td><td class="m-val" id="mmDue30">₹0</td></tr>
+            <tr><td class="c-org">उधारीवाले ग्राहक</td><td class="m-val" id="mmDueCusts">0</td></tr>
+            <tr><td class="c-red">30+ दिवसांचे ग्राहक</td><td class="m-val" id="mmDueCusts30">0</td></tr>
+            <tr><td class="c-pur">सगळ्यात मोठी बाकी</td><td class="m-val" id="mmMaxDue">₹0</td></tr>
+            <tr><td class="c-grn">आत्तापर्यंत एकूण वसुली</td><td class="m-val" id="mmAllRecovery">₹0</td></tr>
+            <tr><td class="c-teal">Staff Shortage/Diff</td><td class="m-val" id="mmStaffDiff">₹0</td></tr>
+          </table>
+        </div>
       </div>
-      <div class="mirror-grid">
-        <table class="m-tbl">
-          <tr><th colspan="2">या महिन्याचा हिशोब</th></tr>
-          <tr><td class="c-blue">एकूण विक्री</td><td class="m-val" id="mmSales">₹0</td></tr>
-          <tr><td class="c-teal">रोख विक्री</td><td class="m-val" id="mmCash">₹0</td></tr>
-          <tr><td class="c-cyan">UPI विक्री</td><td class="m-val" id="mmUpi">₹0</td></tr>
-          <tr><td class="c-org">उधारीवर विक्री</td><td class="m-val" id="mmCreditSales">₹0</td></tr>
-          <tr><td class="c-lime">उधारी वसुली</td><td class="m-val" id="mmRecovery">₹0</td></tr>
-          <tr><td class="c-red">खर्च</td><td class="m-val" id="mmExpense">₹0</td></tr>
-          <tr><td class="c-grn">हातात आलेले पैसे</td><td class="m-val" id="mmInHand">₹0</td></tr>
-          <tr><td class="c-pur">Jar Recovery %</td><td class="m-val" id="mmJarRecPct">0%</td></tr>
-        </table>
-        <table class="m-tbl">
-          <tr><th colspan="2">उधारीची सद्यस्थिती (आज)</th></tr>
-          <tr><td class="c-red">एकूण बाकी उधारी</td><td class="m-val" id="mmTotalDue">₹0</td></tr>
-          <tr><td class="c-org">30+ दिवसांची बाकी</td><td class="m-val" id="mmDue30">₹0</td></tr>
-          <tr><td class="c-org">उधारीवाले ग्राहक</td><td class="m-val" id="mmDueCusts">0</td></tr>
-          <tr><td class="c-red">30+ दिवसांचे ग्राहक</td><td class="m-val" id="mmDueCusts30">0</td></tr>
-          <tr><td class="c-pur">सगळ्यात मोठी बाकी</td><td class="m-val" id="mmMaxDue">₹0</td></tr>
-          <tr><td class="c-grn">आत्तापर्यंत एकूण वसुली</td><td class="m-val" id="mmAllRecovery">₹0</td></tr>
-          <tr><td class="c-teal">Staff Shortage/Diff</td><td class="m-val" id="mmStaffDiff">₹0</td></tr>
-        </table>
- </div>
-      <div style="margin-top:10px;overflow-x:auto">
-        <table class="m-tbl" id="mmYearTable">
-          <thead><tr><th>महिना</th><th>एकूण विक्री ₹</th><th>उधारी वसुली ₹</th><th>हातात आलेले पैसे ₹</th></tr></thead>
-          <tbody></tbody>
-        </table>
+      <div id="periodSummaryBox" class="box"></div>
+    </section>
+
+    <!-- Page 4: Yearly Table & High Due -->
+    <section class="swipe-page">
+      <div class="box" style="margin-top:8px">
+        <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">वार्षिक / महिनेवार तक्ता</b>
+        <div style="overflow-x:auto">
+          <table class="m-tbl" id="mmYearTable">
+            <thead><tr><th>महिना</th><th>एकूण विक्री ₹</th><th>उधारी वसुली ₹</th><th>हातात आलेले पैसे ₹</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
-    </div>
+      <div id="highDueSection" class="box"></div>
+    </section>
 
-    <div id="highDueSection" class="box" style="margin-top:8px"></div>
-
-    <div class="st"><span data-t="d2">2. My Business</span></div>
-    <div class="mgrid">
-      <button type="button" class="mbtn" onclick="go('vDel')"><i class="fas fa-truck"></i><span>Delivery</span></button>
-      <button type="button" class="mbtn" onclick="go('vCust')"><i class="fas fa-users"></i><span>Customers</span></button>
-      <button type="button" class="mbtn" onclick="go('vPay')"><i class="fas fa-money-bill-wave"></i><span>Payment</span></button>
-      <button type="button" class="mbtn" onclick="go('vDue')"><i class="fas fa-clock"></i><span>Due List</span></button>
-      <button type="button" class="mbtn" onclick="go('vSummaryDue')"><i class="fas fa-scale-balanced"></i><span>Summary & Due</span></button>
-      <button type="button" class="mbtn" onclick="go('vDayClose')"><i class="fas fa-moon"></i><span>Day Close</span></button>
-      <button type="button" class="mbtn" onclick="go('vLiveLoc')"><i class="fas fa-location-dot" style="color:#dc2626"></i><span>Live Location</span></button>
-      <button type="button" class="mbtn" onclick="go('vHandover')"><i class="fas fa-hand-holding-dollar"></i><span>Handover</span></button>
-      <button type="button" class="mbtn" onclick="go('vEntriesEdit')"><i class="fas fa-pen-to-square"></i><span>Entries & Edit</span></button>
-      <button type="button" class="mbtn" onclick="go('vStaffRep')"><i class="fas fa-user-tie"></i><span>Staff Report</span></button>
-      <button type="button" class="mbtn" onclick="go('vInvoice')"><i class="fas fa-file-invoice"></i><span>Invoice</span></button>
-      <button type="button" class="mbtn" onclick="go('vWaMsg')"><i class="fab fa-whatsapp" style="color:#16a34a"></i><span>WA Message</span></button>
-      <button type="button" class="mbtn" onclick="go('vCard')"><i class="fas fa-calendar-days"></i><span>Monthly Card</span></button>
-      <button type="button" class="mbtn" onclick="go('vLoad')"><i class="fas fa-boxes-stacked"></i><span>Jar Stock</span></button>
-      <button type="button" class="mbtn" onclick="go('vExp')"><i class="fas fa-receipt"></i><span>Expenses</span></button>
-      <button type="button" class="mbtn" onclick="go('vRep')"><i class="fas fa-chart-line"></i><span>Reports</span></button>
-      <button type="button" class="mbtn" onclick="go('vSet')"><i class="fas fa-gear"></i><span>Settings</span></button>
-    </div>
+    <!-- Page 5: Quick Tools -->
+    <section class="swipe-page">
+      <div class="box" style="margin-top:8px">
+        <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">Quick Tools & Backup</b>
+        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" style="display:none;margin-bottom:8px" class="btn b-blue">
+          <i class="fas fa-download"></i> Install App
+        </button>
+        <div class="g2" style="margin-bottom:8px">
+          <button type="button" class="btn b-outline" onclick="exportCustomersCsv()"><i class="fas fa-file-csv"></i> Customers CSV</button>
+          <button type="button" class="btn b-outline" onclick="exportBackupJson()"><i class="fas fa-download"></i> Export JSON</button>
+        </div>
+        <div class="g2">
+          <button type="button" class="btn b-wa" onclick="pullCloudNow()"><i class="fas fa-cloud-arrow-down"></i> Sync Cloud</button>
+          <button type="button" class="btn b-org" onclick="restorePreSyncSnapshot()"><i class="fas fa-rotate-left"></i> Undo Sync</button>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -494,7 +535,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
         <button type="button" class="btn b-wa b-sm" onclick="sharePastDateSummary()"><i class="fab fa-whatsapp"></i> Share Date Summary</button>
       </div>
       <div id="pstList"></div>
- </div>
+    </div>
   </div>
 </div>
 
@@ -782,6 +823,26 @@ let isSavingCloud = false;
 let role = 'admin', activeCustId = null, lastFocusCustId = localStorage.getItem('mwf_last_cid5') || null;
 const custScrollPos = {}; let custFilterMode = 'ALL', geoWatchId = null, activeRec = null, pendingPhotoData = null, blkSelected = {};
 
+/* Swipe Deck Helpers */
+let activeSwipePage = 0;
+function goSwipePage(idx){
+  const deck = document.getElementById('homeSwipeDeck');
+  if(!deck) return;
+  const clamped = Math.max(0, Math.min(4, idx));
+  activeSwipePage = clamped;
+  deck.scrollTo({ left: clamped * deck.clientWidth, behavior: 'smooth' });
+  syncSwipePills(clamped);
+}
+function syncSwipePills(idx){
+  document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b, i)=>b.classList.toggle('act', i === idx));
+}
+function onHomeDeckScroll(){
+  const deck = document.getElementById('homeSwipeDeck');
+  if(!deck || !deck.clientWidth) return;
+  const idx = Math.round(deck.scrollLeft / deck.clientWidth);
+  if(idx !== activeSwipePage){ activeSwipePage = idx; syncSwipePills(idx); }
+}
+
 /* Automatic Save State */
 let autoSaveEnabled = localStorage.getItem('mwf_autosave_on') !== '0';
 let __singleAutoTimer = null, __payAutoTimer = null;
@@ -927,7 +988,7 @@ function dmy(s){if(!s)return'';const p=s.split('-');return p.length===3?`${p[2]}
 function renderAvatarHtml(c,sizePx){const src=c.photo||'logo.png';const sz=sizePx?`width:${sizePx}px;height:${sizePx}px;`:'';return `<div class="cust-av" style="${sz}"><img src="${src}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><i class="fas fa-user" style="display:none"></i></div>`;}
 
 function renTodayCustomerLists(){
-const delBox=document.getElementById('tdDeliveredList'),penBox=document.getElementById('tdPendingList');
+  const delBox=document.getElementById('tdDeliveredList'),penBox=document.getElementById('tdPendingList');
   if(!delBox||!penBox)return;
   const tdInp=document.getElementById('tdListDate'),dt=(tdInp&&tdInp.value)?tdInp.value:iso();
   if(tdInp&&!tdInp.value)tdInp.value=dt;
@@ -1055,7 +1116,7 @@ function go(id){
   const focusId=getFocusCustomerId(),savedKey=focusId?(id+'_'+focusId):null;
   if(savedKey&&typeof custScrollPos[savedKey]==='number')window.scrollTo(0,custScrollPos[savedKey]);
   else if(id!=='vCust'&&id!=='vDel')window.scrollTo(0,0);
-  if(id==='vHome'){upDash();renMirrorDashboard();renTodayCustomerLists();}
+  if(id==='vHome'){upDash();renMirrorDashboard();renTodayCustomerLists();syncSwipePills(activeSwipePage);}
   if(id==='vLiveLoc')renLiveLoc();
   if(id==='vDayClose'){if(!document.getElementById('dcDate').value)document.getElementById('dcDate').value=iso();renDayClose();}
   if(id==='vHandover')renHandover();
@@ -1079,7 +1140,7 @@ function go(id){
 }
 
 function upDash(){
-const t=iso();updateRoleUI();
+  const t=iso();updateRoleUI();
   let dj=0,ej=0,ca=0,du=0;
   deliveries.forEach(d=>{if((d.iso||d.date)===t||d.date===dmy(t)){dj+=(+(d.f||d.fill||0));ej+=(+(d.e||d.empty||0));ca+=(+(d.p||d.paid||0));}});
   customers.forEach(c=>{du+=(+c.balance||0);});
@@ -1230,7 +1291,7 @@ function commitPay(isAuto){
   const prevIdx=deliveries.findIndex(d=>d.id===autoKey);
   if(prevIdx!==-1){reverseEntryEffects(c,deliveries[prevIdx]);deliveries.splice(prevIdx,1);}
   if(a>0){
-applyBillingAndPayment(c,0,a);
+    applyBillingAndPayment(c,0,a);
     deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f:0,e:0,bl:0,p:a,md,tm:'payment',by:role});
     if(!isAuto)messages.unshift({id:'m'+Date.now(),date:ds,to:c.name,ph:c.phone,tx:waPay(c,ds,a,md)});
   }
@@ -1323,7 +1384,7 @@ function openEditModal(id){const d=deliveries.find(x=>x.id===id);if(!d)return;if
 function closeEditModal(){document.getElementById('editModal').classList.remove('open');activeRec=null;}
 function saveEditedEntry(shareAfter){
   if(!activeRec)return;const c=customers.find(x=>x.id===activeRec.cid);
-const newDt=document.getElementById('edDate').value||activeRec.iso||iso(),newDs=dmy(newDt);
+  const newDt=document.getElementById('edDate').value||activeRec.iso||iso(),newDs=dmy(newDt);
   const newF=Math.max(0,+document.getElementById('edFill').value||0),newE=Math.max(0,+document.getElementById('edEmp').value||0),newP=Math.max(0,+document.getElementById('edPaid').value||0),newMd=document.getElementById('edMode').value;
   if(c){setFocusCustomer(c.id);reverseEntryEffects(c,activeRec);applyBillingAndPayment(c,newF*getCustRate(c),newP);c.emptyJars=Math.max(0,(+c.emptyJars||0)+newF-newE);}
   activeRec.iso=newDt;activeRec.date=newDs;activeRec.f=newF;activeRec.e=newE;activeRec.p=newP;activeRec.md=newMd;if(c)activeRec.bl=newF*getCustRate(c);
@@ -1435,4 +1496,3 @@ if(pinEl)pinEl.addEventListener('keypress',e=>{if(e.key==='Enter')doLogin();});
 </script>
 </body>
 </html>
-
