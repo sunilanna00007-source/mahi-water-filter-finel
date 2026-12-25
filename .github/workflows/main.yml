@@ -38,28 +38,22 @@ jobs:
           cp index.html www/index.html
           if [ -f logo.png ]; then cp logo.png www/logo.png; fi
 
-      - name: Initialize Android project if missing
-        run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-
-      - name: Verify google-services.json
+      - name: Backup google-services.json and recreate Android project
         run: |
           test -f android/app/google-services.json || (echo "Missing android/app/google-services.json" && exit 1)
+          cp android/app/google-services.json /tmp/google-services.json
+          rm -rf android
+          npx cap add android
+          cp /tmp/google-services.json android/app/google-services.json
 
       - name: Sync Capacitor Android
         run: npx cap sync android
 
       - name: Build Debug APK
+        working-directory: android
         run: |
-          ls -la android
-          if [ -f android/gradlew ]; then
-            chmod +x android/gradlew
-            (cd android && ./gradlew assembleDebug --no-daemon)
-          else
-            gradle -p android assembleDebug --no-daemon
-          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
