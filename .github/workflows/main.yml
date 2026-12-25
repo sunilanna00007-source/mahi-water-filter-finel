@@ -30,6 +30,7 @@ jobs:
       - name: Install npm dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm install --no-save @capacitor/cli@6
 
       - name: Prepare webDir (www)
         run: |
