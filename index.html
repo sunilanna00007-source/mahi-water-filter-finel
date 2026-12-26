@@ -79,75 +79,64 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 .auto-badge{font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;padding:3px 8px;border-radius:99px;white-space:nowrap}
 
 .blk-toolbar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--b);padding:8px 10px;border-radius:10px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
-.blk-card{background:#fff;border:1px solid var(--b);border-left:4px solid var(--p);border-radius:12px;padding:10px;margin-bottom:8px;transition:background .2s,border-color .2s}
+.blk-card{background:#fff;border:1px solid var(--b);border-left:5px solid var(--p);border-radius:16px;padding:15px;margin-bottom:12px;transition:background .2s,border-color .2s}
 .blk-card.done{background:#ecfdf5;border-color:#86efac;border-left:5px solid #16a34a}
 .blk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.blk-meta{font-size:11px;color:#475569;margin:6px 0;background:rgba(248,250,252,.85);padding:5px 8px;border-radius:7px}
-.blk-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.blk-ctl-lbl{display:block;font-size:11px;font-weight:700;color:#334155;margin-bottom:3px}
-.tstep{display:flex;align-items:center;gap:4px}
-.tsbtn{width:30px;height:30px;border:1px solid #cbd5e1;background:#f1f5f9;border-radius:7px;font-weight:800;font-size:15px;cursor:pointer}
-.tsbtn.minus{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
-.tinp{width:100%;height:30px;text-align:center;border:1.5px solid #cbd5e1;border-radius:7px;font-weight:700;font-size:13px;background:#fff}
-.q-quick{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.q-mini{padding:2px 7px;font-size:10.5px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer}
-.blk-foot-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed #cbd5e1;flex-wrap:wrap}
-.cash-grp{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.msel{height:30px;border:1px solid #cbd5e1;border-radius:7px;font-size:11px;padding:0 5px;background:#fff}
+.blk-meta{font-size:11.5px;color:#475569;margin:7px 0;background:rgba(248,250,252,.9);padding:6px 9px;border-radius:8px}
+.blk-controls{display:flex;flex-direction:column;gap:11px;margin-top:8px}
+.blk-row-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 11px}
+.blk-ctl-lbl{display:block;font-size:12px;font-weight:800;color:#0f172a;margin-bottom:6px}
+.tstep{display:flex;align-items:center;gap:8px}
+.tsbtn{width:48px;height:48px;flex:0 0 48px;border:1.5px solid #cbd5e1;background:#ffffff;border-radius:12px;font-weight:900;font-size:22px;cursor:pointer}
+.tsbtn.minus{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.tinp{flex:1;width:100%;height:48px;text-align:center;border:1.5px solid #94a3b8;border-radius:12px;font-weight:900;font-size:17px;background:#fff}
+.q-quick{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.q-mini{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;cursor:pointer}
+.blk-foot-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1}
+.cash-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.msel{height:36px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;padding:0 8px;background:#fff}
 
 .filter-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
 .chip{padding:5px 11px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;font-size:11.5px;font-weight:700;color:#334155;cursor:pointer;white-space:nowrap}
 .chip.act{background:var(--pd);color:#fff;border-color:var(--pd)}
 
-.cust-card{background:#fff;border:1px solid var(--b);border-left:4px solid #cbd5e1;border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.03);transition:background .2s,border-color .2s}
+.cust-card,.sub-row,.rcard,.inv-box,.modal-card,.split-col,.mirror-wrap{background:#fff;border:1px solid var(--b);border-radius:12px}
+.cust-card{border-left:4px solid #cbd5e1;padding:10px;margin-bottom:8px;cursor:pointer}
 .cust-card.delivered-today{background:#ecfdf5;border-color:#86efac;border-left:5px solid #16a34a}
 .cust-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cust-left{display:flex;align-items:center;gap:9px;min-width:0}
 .cust-av{border-radius:50%;background:#e0f2fe;color:var(--pd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-weight:800}
 .cust-av img{width:100%;height:100%;object-fit:cover}
-.cust-nm{font-size:13.5px;font-weight:800;color:var(--d)}
-.cust-ph{font-size:11.5px;color:var(--m)}
-.cust-sub{font-size:11px;color:#475569;margin-top:2px}
-.cust-order-btns{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
-.ord-btn{width:26px;height:26px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0369a1;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.ord-btn:disabled{opacity:.3;cursor:not-allowed}
-
+.cust-nm{font-size:13.5px;font-weight:800}
+.cust-ph,.cust-sub{font-size:11.5px;color:var(--m)}
+.cust-order-btns{display:flex;gap:4px;align-items:center}
+.ord-btn{width:28px;height:28px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:7px;font-weight:800;cursor:pointer}
 .cust-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(15,23,42,.06);text-align:center}
 .cstat{background:rgba(248,250,252,.9);border-radius:8px;padding:5px 3px}
-.cval{font-size:12.5px;font-weight:800}
-.clbl{font-size:10px;color:var(--m)}
+.cval{font-size:12.5px;font-weight:800}.clbl{font-size:10px;color:var(--m)}
 
-.det-hero{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
-.det-ribbon{position:absolute;top:10px;right:10px;background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}
+.det-hero{position:relative;background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px}
+.det-ribbon{position:absolute;top:10px;right:10px;background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px}
 .det-ribbon.off{background:#ffedd5;color:#c2410c}
-.sub-row{background:#fff;border:1px solid var(--b);border-radius:11px;padding:11px 12px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.sub-row{padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .sub-left{display:flex;align-items:center;gap:10px}
-.sub-ico{width:34px;height:34px;border-radius:9px;background:#e0f2fe;color:var(--pd);display:flex;align-items:center;justify-content:center}
-.sub-title{font-size:13px;font-weight:700}
-.sub-desc{font-size:11px;color:var(--m)}
+.sub-ico{width:34px;height:34px;border-radius:9px;background:var(--pl);color:var(--pd);display:flex;align-items:center;justify-content:center}
+.sub-title{font-size:13px;font-weight:800}.sub-desc{font-size:11.5px;color:var(--m)}
+.rcard{padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--p);display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
 
-.rcard{background:#fff;border:1px solid var(--b);border-left:4px solid var(--p);border-radius:10px;padding:9px 11px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
 .pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;display:inline-block}
-.p-blu{background:#e0f2fe;color:#0369a1}
-.p-grn{background:#dcfce7;color:#15803d}
-.p-org{background:#ffedd5;color:#c2410c}
-.p-red{background:#fee2e2;color:#b91c1c}
-
+.p-blu{background:#e0f2fe;color:#0369a1}.p-grn{background:#dcfce7;color:#15803d}.p-org{background:#ffedd5;color:#c2410c}.p-red{background:#fee2e2;color:#b91c1c}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
 .ccell{border:1px solid var(--b);border-radius:7px;padding:4px 2px;text-align:center;background:#fff}
 .ccell.on{background:#eff6ff;border-color:#93c5fd}
-.cday{font-size:10px;font-weight:700;color:#475569}
-.ccell.on .cday{color:#1d4ed8}
-.cjar{width:100%;border:none;background:transparent;text-align:center;font-size:12px;font-weight:800;color:#dc2626}
-
-.inv-box{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}
+.cday{font-size:10px;font-weight:700;color:#475569}.cjar{width:100%;border:none;background:transparent;text-align:center;font-size:12px;font-weight:800;color:#dc2626}
+.inv-box{padding:12px;font-size:12px;line-height:1.5}
 .inv-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11.5px}
 .inv-table th,.inv-table td{border:1px solid #e2e8f0;padding:6px;text-align:left}
-.inv-table th{background:#f8fafc}
 
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:14px}
 .modal-bg.open{display:flex}
-.modal-card{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:16px;max-height:88vh;overflow-y:auto}
+.modal-card{width:100%;max-width:400px;padding:16px;max-height:88vh;overflow-y:auto}
 .voice-picker-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
 .voice-picker-item{width:100%;text-align:left;border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .voice-modal-sub{font-size:11.5px;color:#475569;margin:6px 0 8px;background:#f1f5f9;padding:7px 9px;border-radius:8px}
@@ -156,13 +145,11 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
 .bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 0;z-index:60}
 .nbtn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748b;font-size:10.5px;font-weight:700;cursor:pointer;padding:3px 0}
-.nbtn i{font-size:15px}
-.nbtn.act{color:var(--p)}
-
+.nbtn i{font-size:15px}.nbtn.act{color:var(--p)}
 #toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:999;white-space:nowrap}
 #toast.show{opacity:1}
 
-.mirror-wrap{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px;margin:10px 0}
+.mirror-wrap{background:#f8fafc;padding:10px;margin:10px 0}
 .mirror-banner{background:#1d4ed8;color:#fff;font-weight:700;text-align:center;padding:8px 10px;border-radius:8px;margin-bottom:8px;font-size:14px}
 .mirror-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:12px}
 .mirror-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -177,14 +164,12 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
 .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 @media(max-width:760px){.split-grid{grid-template-columns:1fr}}
-.split-col{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.split-col{padding:10px}
 .split-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:9px;font-size:12.5px;font-weight:800;margin-bottom:8px}
-.split-hdr.del{background:#dcfce7;color:#15803d}
-.split-hdr.pen{background:#ffedd5;color:#c2410c}
+.split-hdr.del{background:#dcfce7;color:#15803d}.split-hdr.pen{background:#ffedd5;color:#c2410c}
 .split-item{border:1px solid #e2e8f0;border-left:4px solid #16a34a;border-radius:9px;padding:8px 9px;margin-bottom:6px;background:#f8fafc;cursor:pointer}
 .split-item.pen{border-left-color:#ea580c;background:#fff7ed}
-.split-item-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.split-item-acts{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.split-item-top,.split-item-acts{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.split-item-top{justify-content:space-between}
 
 @media print{
   body{background:#fff;padding:0}
@@ -251,28 +236,14 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     <section class="swipe-page">
       <div class="st"><span data-t="d1">1. Dashboard</span>
         <select id="langSel" onchange="setLang()" style="border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;background:#fff">
-          <option value="mr">मराठी</option>
-          <option value="hi">हिंदी</option>
-          <option value="en">English</option>
+          <option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option>
         </select>
       </div>
       <div class="dgrid">
-        <div class="dcard" onclick="go('vDel')">
-          <div class="dico" style="background:#e0f2fe;color:#0284c7"><i class="fas fa-bottle-water"></i></div>
-          <div class="dinf"><h2 id="sDel">0</h2><span data-t="sd">आज दिलेले जार</span></div>
-        </div>
-        <div class="dcard" onclick="go('vDel')">
-          <div class="dico" style="background:#fef3c7;color:#d97706"><i class="fas fa-rotate-left"></i></div>
-          <div class="dinf"><h2 id="sEmp">0</h2><span data-t="se">रिकामे जार परत</span></div>
-        </div>
-        <div class="dcard" onclick="go('vPayHist')">
-          <div class="dico" style="background:#dcfce7;color:#16a34a"><i class="fas fa-indian-rupee-sign"></i></div>
-          <div class="dinf"><h2 id="sCash">₹0</h2><span data-t="sc">आज जमा रक्कम</span></div>
-        </div>
-        <div class="dcard" onclick="go('vDue')">
-          <div class="dico" style="background:#fee2e2;color:#dc2626"><i class="fas fa-file-invoice-dollar"></i></div>
-          <div class="dinf"><h2 id="sDue">₹0</h2><span data-t="su">एकूण उधारी बाकी</span></div>
-        </div>
+        <div class="dcard" onclick="go('vDel')"><div class="dico" style="background:#e0f2fe;color:#0284c7"><i class="fas fa-bottle-water"></i></div><div class="dinf"><h2 id="sDel">0</h2><span data-t="sd">आज दिलेले जार</span></div></div>
+        <div class="dcard" onclick="go('vDel')"><div class="dico" style="background:#fef3c7;color:#d97706"><i class="fas fa-rotate-left"></i></div><div class="dinf"><h2 id="sEmp">0</h2><span data-t="se">रिकामे जार परत</span></div></div>
+        <div class="dcard" onclick="go('vPayHist')"><div class="dico" style="background:#dcfce7;color:#16a34a"><i class="fas fa-indian-rupee-sign"></i></div><div class="dinf"><h2 id="sCash">₹0</h2><span data-t="sc">आज जमा रक्कम</span></div></div>
+        <div class="dcard" onclick="go('vDue')"><div class="dico" style="background:#fee2e2;color:#dc2626"><i class="fas fa-file-invoice-dollar"></i></div><div class="dinf"><h2 id="sDue">₹0</h2><span data-t="su">एकूण उधारी बाकी</span></div></div>
       </div>
       <div id="homeAlerts" style="margin-top:9px"></div>
       <div class="st"><span data-t="d2">2. My Business</span></div>
@@ -281,11 +252,11 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
         <button type="button" class="mbtn" onclick="go('vCust')"><i class="fas fa-users"></i><span>Customers</span></button>
         <button type="button" class="mbtn" onclick="go('vPay')"><i class="fas fa-money-bill-wave"></i><span>Payment</span></button>
         <button type="button" class="mbtn" onclick="go('vDue')"><i class="fas fa-clock"></i><span>Due List</span></button>
-        <button type="button" class="mbtn" onclick="go('vSummaryDue')"><i class="fas fa-scale-balanced"></i><span>Summary & Due</span></button>
+        <button type="button" class="mbtn" onclick="go('vSummaryDue')"><i class="fas fa-scale-balanced"></i><span>Summary &amp; Due</span></button>
         <button type="button" class="mbtn" onclick="go('vDayClose')"><i class="fas fa-moon"></i><span>Day Close</span></button>
         <button type="button" class="mbtn" onclick="go('vLiveLoc')"><i class="fas fa-location-dot" style="color:#dc2626"></i><span>Live Location</span></button>
         <button type="button" class="mbtn" onclick="go('vHandover')"><i class="fas fa-hand-holding-dollar"></i><span>Handover</span></button>
-        <button type="button" class="mbtn" onclick="go('vEntriesEdit')"><i class="fas fa-pen-to-square"></i><span>Entries & Edit</span></button>
+        <button type="button" class="mbtn" onclick="go('vEntriesEdit')"><i class="fas fa-pen-to-square"></i><span>Entries &amp; Edit</span></button>
         <button type="button" class="mbtn" onclick="go('vStaffRep')"><i class="fas fa-user-tie"></i><span>Staff Report</span></button>
         <button type="button" class="mbtn" onclick="go('vInvoice')"><i class="fas fa-file-invoice"></i><span>Invoice</span></button>
         <button type="button" class="mbtn" onclick="go('vWaMsg')"><i class="fab fa-whatsapp" style="color:#16a34a"></i><span>WA Message</span></button>
@@ -307,20 +278,8 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
           </div>
         </div>
         <div class="split-grid">
-          <div class="split-col">
-            <div class="split-hdr del">
-              <span><i class="fas fa-check-circle"></i> आज जार घेतलेले</span>
-              <span class="pill p-grn" id="tdDelCnt">0</span>
-            </div>
-            <div id="tdDeliveredList" style="max-height:420px;overflow-y:auto"></div>
-          </div>
-          <div class="split-col">
-            <div class="split-hdr pen">
-              <span><i class="fas fa-clock"></i> आज जार न घेतलेले</span>
-              <span class="pill p-org" id="tdPendCnt">0</span>
-            </div>
-            <div id="tdPendingList" style="max-height:420px;overflow-y:auto"></div>
-          </div>
+          <div class="split-col"><div class="split-hdr del"><span><i class="fas fa-check-circle"></i> आज जार घेतलेले</span><span class="pill p-grn" id="tdDelCnt">0</span></div><div id="tdDeliveredList" style="max-height:420px;overflow-y:auto"></div></div>
+          <div class="split-col"><div class="split-hdr pen"><span><i class="fas fa-clock"></i> आज जार न घेतलेले</span><span class="pill p-org" id="tdPendCnt">0</span></div><div id="tdPendingList" style="max-height:420px;overflow-y:auto"></div></div>
         </div>
       </div>
     </section>
@@ -363,10 +322,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       <div class="box" style="margin-top:8px">
         <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">वार्षिक / महिनेवार तक्ता</b>
         <div style="overflow-x:auto">
-          <table class="m-tbl" id="mmYearTable">
-            <thead><tr><th>महिना</th><th>एकूण विक्री ₹</th><th>उधारी वसुली ₹</th><th>हातात आलेले पैसे ₹</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <table class="m-tbl" id="mmYearTable"><thead><tr><th>महिना</th><th>एकूण विक्री ₹</th><th>उधारी वसुली ₹</th><th>हातात आलेले पैसे ₹</th></tr></thead><tbody></tbody></table>
         </div>
       </div>
       <div id="highDueSection" class="box"></div>
@@ -374,10 +330,8 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
     <section class="swipe-page">
       <div class="box" style="margin-top:8px">
-        <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">Quick Tools & Backup</b>
-        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" style="display:none;margin-bottom:8px" class="btn b-blue">
-          <i class="fas fa-download"></i> Install App
-        </button>
+        <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">Quick Tools &amp; Backup</b>
+        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" style="display:none;margin-bottom:8px" class="btn b-blue"><i class="fas fa-download"></i> Install App</button>
         <div class="g2" style="margin-bottom:8px">
           <button type="button" class="btn b-outline" onclick="exportCustomersCsv()"><i class="fas fa-file-csv"></i> Customers CSV</button>
           <button type="button" class="btn b-outline" onclick="exportBackupJson()"><i class="fas fa-download"></i> Export JSON</button>
@@ -392,52 +346,30 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 </div>
 
 <div id="vLiveLoc" class="vw">
-  <div class="topbar">
-    <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Live Staff Location</b>
-    <button type="button" class="back" onclick="renLiveLoc()"><i class="fas fa-rotate"></i></button>
-  </div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Live GPS Location</b><button type="button" class="back" onclick="renLiveLoc()">Refresh</button></div>
   <div style="padding:10px 12px">
     <div class="box">
-      <div id="myLocStatus" style="font-size:12px;margin-bottom:8px">GPS Status: <b>Idle</b></div>
-      <div class="g2">
-        <button type="button" class="btn b-blue" onclick="startLiveLocation()"><i class="fas fa-location-crosshairs"></i> Start GPS</button>
-        <button type="button" class="btn b-red" onclick="stopLiveLocation()"><i class="fas fa-stop"></i> Stop GPS</button>
-      </div>
+      <div class="g2"><button type="button" class="btn b-wa" onclick="startLiveLocation()"><i class="fas fa-location-crosshairs"></i> Start Live GPS</button><button type="button" class="btn b-red" onclick="stopLiveLocation()"><i class="fas fa-stop"></i> Stop GPS</button></div>
+      <div id="myLocStatus" style="margin-top:8px;font-size:12px;color:#334155">GPS Status: Idle</div>
     </div>
     <div id="liveStaffCards"></div>
   </div>
 </div>
 
 <div id="vDayClose" class="vw">
-  <div class="topbar">
-    <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Day Close / Settlement</b>
-    <button type="button" class="btn b-wa b-sm" onclick="shareDayCloseWa()"><i class="fab fa-whatsapp"></i> Share</button>
-  </div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Day Close Settlement</b><button type="button" class="btn b-wa b-sm" onclick="shareDayCloseWa()"><i class="fab fa-whatsapp"></i> Share</button></div>
   <div style="padding:10px 12px">
-    <div class="box">
-      <div class="fg"><label>तारीख निवडा</label><input type="date" id="dcDate" class="inp" onchange="renDayClose()"></div>
-      <div id="dcSummaryBody" style="font-size:12px;line-height:1.65"></div>
-    </div>
+    <div class="box"><div class="fg"><label>Date</label><input type="date" id="dcDate" class="inp" onchange="renDayClose()"></div><div id="dcSummaryBody" style="font-size:12.5px;line-height:1.6"></div></div>
   </div>
 </div>
 
 <div id="vHandover" class="vw">
-  <div class="topbar">
-    <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Staff Cash Handover</b>
-    <span></span>
-  </div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Cash / UPI Handover</b><span></span></div>
   <div style="padding:10px 12px">
     <div class="box">
-      <div class="g2">
-        <div class="fg"><label>Staff</label><select id="hoStaff" class="inp"><option value="staff1">Staff 1</option><option value="staff2">Staff 2</option></select></div>
-        <div class="fg"><label>Mode</label><select id="hoMode" class="inp"><option value="Cash">Cash</option><option value="Online/UPI">Online/UPI</option></select></div>
-      </div>
-      <div class="fg"><label>Handover रक्कम (₹)</label><input type="number" id="hoAmt" class="inp" placeholder="0" min="0"></div>
-      <div class="fg"><label>Note (ऐच्छिक)</label><input type="text" id="hoNote" class="inp" placeholder="उदा. संध्याकाळचा हिशोब"></div>
-      <button type="button" class="btn b-blue" onclick="addHandover()"><i class="fas fa-check"></i> Save Handover</button>
+      <div class="g2"><div class="fg"><label>Staff</label><select id="hoStaff" class="inp"><option value="staff1">Staff 1</option><option value="staff2">Staff 2</option><option value="admin">Admin</option></select></div><div class="fg"><label>Mode</label><select id="hoMode" class="inp"><option value="Cash">Cash</option><option value="Online / UPI">Online / UPI</option></select></div></div>
+      <div class="g2"><div class="fg"><label>Amount (₹)</label><input type="number" id="hoAmt" class="inp" min="0"></div><div class="fg"><label>Note</label><input type="text" id="hoNote" class="inp" placeholder="Route / Shift"></div></div>
+      <button type="button" class="btn b-blue" onclick="addHandover()">Save Handover</button>
     </div>
     <div id="hoList"></div>
   </div>
@@ -446,7 +378,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 <div id="vDel" class="vw">
   <div class="topbar">
     <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Delivery & Entries</b>
+    <b>Delivery &amp; Entries</b>
     <button type="button" class="back" onclick="go('vEntriesEdit')">Edit All</button>
   </div>
   <div style="padding:0 12px">
@@ -479,7 +411,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       <div class="fg"><label>Payment Mode</label><select id="dMode" class="inp" onchange="scheduleSingleAutoSave()"><option value="Offline">Offline / Cash</option><option value="Online">Online / PhonePe</option></select></div>
       <div class="g2">
         <button type="button" class="btn b-blue" onclick="saveSng(false)"><i class="fas fa-check"></i> Submit</button>
-        <button type="button" class="btn b-wa" onclick="saveSng(true)"><i class="fab fa-whatsapp"></i> Save & Share</button>
+        <button type="button" class="btn b-wa" onclick="saveSng(true)"><i class="fab fa-whatsapp"></i> Save &amp; Share</button>
       </div>
     </div>
 
@@ -490,14 +422,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
           <span class="auto-badge">Row Auto-Save ON ✓</span>
         </div>
         <div class="g2">
-          <div class="fg">
-            <label>Date (तारीख)</label>
-            <div style="display:flex;gap:4px">
-              <button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftBlkDate(-1)">◀</button>
-              <input type="date" id="bDate" class="inp" onchange="flushAllAutoSaves();renBlk()" style="padding:8px">
-              <button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftBlkDate(1)">▶</button>
-            </div>
-          </div>
+          <div class="fg"><label>Date (तारीख)</label><div style="display:flex;gap:4px"><button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftBlkDate(-1)">◀</button><input type="date" id="bDate" class="inp" onchange="flushAllAutoSaves();renBlk()" style="padding:8px"><button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftBlkDate(1)">▶</button></div></div>
           <div class="fg"><label>Session</label><select id="bTime" class="inp" onchange="flushAllAutoSaves();renBlk()"><option value="morning">Morning</option><option value="evening">Evening</option></select></div>
         </div>
         <div class="g2">
@@ -523,7 +448,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
       <div id="bBody"></div>
 
-      <div class="box" style="position:sticky;bottom:66px;z-index:40;box-shadow:0 -4px 14px rgba(15,23,42,.12)">
+      <div class="box" style="position:sticky;bottom:78px;z-index:40;box-shadow:0 -4px 14px rgba(15,23,42,.12)">
         <button type="button" class="btn b-blue" onclick="saveBlk()"><i class="fas fa-check-double"></i> Submit Selected Bulk Entries</button>
       </div>
     </div>
@@ -531,24 +456,8 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     <div id="pPst" style="display:none">
       <div class="box">
         <div class="g2">
-          <div class="fg">
-            <label>Date</label>
-            <div style="display:flex;gap:4px">
-              <button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftPastDate(-1)">◀</button>
-              <input type="date" id="pstDate" class="inp" onchange="renPastDel()" style="padding:8px">
-              <button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftPastDate(1)">▶</button>
-            </div>
-          </div>
-          <div class="fg">
-            <label>Session</label>
-            <select id="pstTime" class="inp" onchange="renPastDel()">
-              <option value="ALL">All Sessions</option>
-              <option value="morning">Morning</option>
-              <option value="evening">Evening</option>
-              <option value="payment">Payment</option>
-              <option value="counter">Counter</option>
-            </select>
-          </div>
+          <div class="fg"><label>Date</label><div style="display:flex;gap:4px"><button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftPastDate(-1)">◀</button><input type="date" id="pstDate" class="inp" onchange="renPastDel()" style="padding:8px"><button type="button" class="back" style="color:#0f172a;background:#e2e8f0" onclick="shiftPastDate(1)">▶</button></div></div>
+          <div class="fg"><label>Session</label><select id="pstTime" class="inp" onchange="renPastDel()"><option value="ALL">All Sessions</option><option value="morning">Morning</option><option value="evening">Evening</option><option value="payment">Payment</option><option value="counter">Counter</option></select></div>
         </div>
         <div id="pstSum" style="background:#f8fafc;padding:8px 10px;border-radius:8px;font-size:12px;border:1px solid #e2e8f0;margin-bottom:8px"></div>
         <button type="button" class="btn b-wa b-sm" onclick="sharePastDateSummary()"><i class="fab fa-whatsapp"></i> Share Date Summary</button>
@@ -559,11 +468,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 </div>
 
 <div id="vSummaryDue" class="vw">
-  <div class="topbar">
-    <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Summary & Due</b>
-    <button type="button" class="btn b-wa b-sm" onclick="shareSummaryAndDueWa()"><i class="fab fa-whatsapp"></i> Share</button>
-  </div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Summary &amp; Due</b><button type="button" class="btn b-wa b-sm" onclick="shareSummaryAndDueWa()"><i class="fab fa-whatsapp"></i> Share</button></div>
   <div style="padding:10px 12px">
     <div class="box"><div class="fg"><label>तारीख निवडा</label><input type="date" id="sdDate" class="inp" onchange="renSummaryDue()"></div><div id="sdDayBox" style="font-size:12px;line-height:1.6"></div></div>
     <div class="box" id="sdDueSummaryBox" style="font-size:12px;line-height:1.6"></div>
@@ -573,17 +478,10 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 </div>
 
 <div id="vEntriesEdit" class="vw">
-  <div class="topbar">
-    <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
-    <b>Entries & Edit</b>
-    <button type="button" class="back" onclick="go('vDel')">+ New</button>
-  </div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Entries &amp; Edit</b><button type="button" class="back" onclick="go('vDel')">+ New</button></div>
   <div style="padding:10px 12px">
     <div class="box">
-      <div class="g2">
-        <div class="fg"><label>Search Customer</label><input type="text" id="eeSearch" class="inp" placeholder="नाव..." oninput="renEntriesEdit()"></div>
-        <div class="fg"><label>Type</label><select id="eeType" class="inp" onchange="renEntriesEdit()"><option value="ALL">All Entries</option><option value="DELIVERY">Deliveries</option><option value="PAYMENT">Payments</option></select></div>
-      </div>
+      <div class="g2"><div class="fg"><label>Search Customer</label><input type="text" id="eeSearch" class="inp" placeholder="नाव..." oninput="renEntriesEdit()"></div><div class="fg"><label>Type</label><select id="eeType" class="inp" onchange="renEntriesEdit()"><option value="ALL">All Entries</option><option value="DELIVERY">Deliveries</option><option value="PAYMENT">Payments</option></select></div></div>
       <div id="eeStats" style="font-size:12px;color:#334155"></div>
     </div>
     <div id="eeList"></div>
@@ -673,7 +571,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       <div class="fg"><label>Customer निवडा</label><select id="pCust" class="inp" onchange="pInfo();schedulePayAutoSave()"></select></div>
       <div id="pBox" style="display:none;background:#f0fdf4;padding:9px;border-radius:9px;font-size:12px;margin-bottom:10px;border:1px solid #bbf7d0"></div>
       <div class="fg"><label>जमा रक्कम (₹)</label><input type="number" id="pAmt" class="inp" placeholder="0" min="0" step="0.5" oninput="schedulePayAutoSave()"></div>
-      <div class="g2"><button type="button" class="btn b-blue" onclick="savePay(false)"><i class="fas fa-check"></i> Submit Payment</button><button type="button" class="btn b-wa" onclick="savePay(true)"><i class="fab fa-whatsapp"></i> Save & Share</button></div>
+      <div class="g2"><button type="button" class="btn b-blue" onclick="savePay(false)"><i class="fas fa-check"></i> Submit Payment</button><button type="button" class="btn b-wa" onclick="savePay(true)"><i class="fab fa-whatsapp"></i> Save &amp; Share</button></div>
     </div>
   </div>
 </div>
@@ -690,7 +588,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
   <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Jar Stock</b><span></span></div>
   <div style="padding:10px 12px">
     <div class="box">
-      <h4 style="color:var(--d);margin-bottom:8px">Daily Load / Unload & Damaged Jar</h4>
+      <h4 style="color:var(--d);margin-bottom:8px">Daily Load / Unload &amp; Damaged Jar</h4>
       <div class="g3"><div class="fg"><label>गाडीत लोड</label><input type="number" id="lIn" class="inp" value="50" min="0"></div><div class="fg"><label>रिकामे Unload</label><input type="number" id="uIn" class="inp" value="0" min="0"></div><div class="fg"><label>Damaged</label><input type="number" id="dmgIn" class="inp" value="0" min="0"></div></div>
       <button type="button" class="btn b-blue" onclick="addLd()"><i class="fas fa-check"></i> Save Stock Entry</button>
     </div>
@@ -733,24 +631,24 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 </div>
 
 <div id="vSet" class="vw">
-  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Shop Settings & Backup</b><span></span></div>
+  <div class="topbar"><button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button><b>Shop Settings &amp; Backup</b><span></span></div>
   <div style="padding:10px 12px">
     <div class="box">
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:10px;cursor:pointer">
         <input type="checkbox" id="chkAutoSave" checked onchange="setAutoSaveEnabled(this.checked)">
-        Automatic Save (Single, Bulk & Payment)
+        Automatic Save (Single, Bulk &amp; Payment)
       </label>
       <div class="fg"><label>तक्रार व सूचना नंबर</label><input type="text" id="sSup" class="inp" value="7378939298"></div>
       <div class="fg"><label>PhonePe नंबर</label><input type="text" id="sPhp" class="inp" value="9860982535"></div>
       <div class="fg"><label>जार मिळण्याची वेळ</label><input type="text" id="sTim" class="inp" value="सकाळी 08:00 ते दुपारी 1:30"></div>
       <button type="button" class="btn b-blue" onclick="savSet()">Save Settings</button>
       <div id="adminPinBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0">
-        <h4 style="color:var(--d);margin-bottom:8px"><i class="fas fa-key"></i> Change Admin & Staff PINs</h4>
+        <h4 style="color:var(--d);margin-bottom:8px"><i class="fas fa-key"></i> Change Admin &amp; Staff PINs</h4>
         <div class="g3"><div class="fg"><label>Admin PIN</label><input type="text" id="pinAdm" class="inp" maxlength="8"></div><div class="fg"><label>Staff 1 PIN</label><input type="text" id="pinSt1" class="inp" maxlength="8"></div><div class="fg"><label>Staff 2 PIN</label><input type="text" id="pinSt2" class="inp" maxlength="8"></div></div>
         <div class="g2"><button type="button" class="btn b-blue" onclick="savePins()"><i class="fas fa-lock"></i> Save PINs</button><button type="button" class="btn b-outline" onclick="resetDefaultPins()">Reset Default</button></div>
       </div>
       <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0">
-      <h4 style="color:var(--d);margin-bottom:8px">JSON Backup & Recovery</h4>
+      <h4 style="color:var(--d);margin-bottom:8px">JSON Backup &amp; Recovery</h4>
       <div class="g2"><button type="button" class="btn b-outline" onclick="exportBackupJson()"><i class="fas fa-download"></i> Export JSON</button><label class="btn b-outline" style="cursor:pointer;margin:0"><i class="fas fa-upload"></i> Import JSON<input type="file" accept=".json" style="display:none" onchange="importBackupJson(event)"></label></div>
       <div class="g2" style="margin-top:8px"><button type="button" class="btn b-wa" onclick="pullCloudNow()"><i class="fas fa-cloud-arrow-down"></i> Sync Cloud</button><button type="button" class="btn b-org" onclick="restorePreSyncSnapshot()"><i class="fas fa-rotate-left"></i> Undo Last Sync</button></div>
       <button type="button" class="btn b-red" style="margin-top:14px" onclick="if(confirm('Reset Local Data?')){localStorage.clear();location.reload();}">Reset Local Data</button>
@@ -766,14 +664,14 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     <div class="fg"><label>Customer</label><input type="text" id="edCust" class="inp" readonly></div>
     <div class="g2"><div class="fg"><label>Date</label><input type="date" id="edDate" class="inp"></div><div class="fg"><label>Mode</label><select id="edMode" class="inp"><option value="Offline">Offline / Cash</option><option value="Online">Online / PhonePe</option><option value="Bulk Cash">Bulk Cash</option><option value="Bulk Online">Bulk Online</option></select></div></div>
     <div class="g3"><div class="fg"><label>जार दिले</label><input type="number" id="edFill" class="inp" min="0"></div><div class="fg"><label>रिकामे</label><input type="number" id="edEmp" class="inp" min="0"></div><div class="fg"><label>जमा ₹</label><input type="number" id="edPaid" class="inp" min="0"></div></div>
-    <div class="g2"><button type="button" class="btn b-blue" onclick="saveEditedEntry(false)">Save</button><button type="button" class="btn b-wa" onclick="saveEditedEntry(true)">Save & WA</button></div>
+    <div class="g2"><button type="button" class="btn b-blue" onclick="saveEditedEntry(false)">Save</button><button type="button" class="btn b-wa" onclick="saveEditedEntry(true)">Save &amp; WA</button></div>
     <button type="button" class="btn b-outline" style="margin-top:8px" onclick="closeEditModal()">Cancel</button>
   </div>
 </div>
 
 <div id="mProfile" class="modal-bg">
   <div class="modal-card">
-    <h4 style="margin-bottom:10px">Profile, Wallet & Schedule</h4>
+    <h4 style="margin-bottom:10px">Profile, Wallet &amp; Schedule</h4>
     <div class="fg"><label>नाव</label><input type="text" id="prName" class="inp"></div>
     <div class="fg"><label>मोबाईल</label><input type="tel" id="prPhone" class="inp"></div>
     <div class="g2"><div class="fg"><label>Group</label><input type="text" id="prGroup" class="inp"></div><div class="fg"><label>Wallet Balance (₹)</label><input type="number" id="prWallet" class="inp" min="0"></div></div>
@@ -784,7 +682,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
   </div>
 </div>
 
-<div id="mProducts" class="modal-bg"><div class="modal-card"><h4 style="margin-bottom:10px">Product & Rate</h4><div class="fg"><label>Product</label><input type="text" id="pdName" class="inp"></div><div class="fg"><label>Rate (₹/jar)</label><input type="number" id="pdRate" class="inp" min="0"></div><div class="g2"><button type="button" class="btn b-blue" onclick="saveCustomerProduct()">Save</button><button type="button" class="btn b-outline" onclick="closeSubModal('mProducts')">Close</button></div></div></div>
+<div id="mProducts" class="modal-bg"><div class="modal-card"><h4 style="margin-bottom:10px">Product &amp; Rate</h4><div class="fg"><label>Product</label><input type="text" id="pdName" class="inp"></div><div class="fg"><label>Rate (₹/jar)</label><input type="number" id="pdRate" class="inp" min="0"></div><div class="g2"><button type="button" class="btn b-blue" onclick="saveCustomerProduct()">Save</button><button type="button" class="btn b-outline" onclick="closeSubModal('mProducts')">Close</button></div></div></div>
 <div id="mOpeningAmt" class="modal-bg"><div class="modal-card"><h4 style="margin-bottom:10px">Opening Past Due (₹)</h4><div class="fg"><label>Past Due (₹)</label><input type="number" id="oaPast" class="inp"></div><div class="g2"><button type="button" class="btn b-blue" onclick="saveOpeningAmount()">Save</button><button type="button" class="btn b-outline" onclick="closeSubModal('mOpeningAmt')">Close</button></div></div></div>
 <div id="mOpeningDel" class="modal-bg"><div class="modal-card"><h4 style="margin-bottom:10px">Balance Jar</h4><div class="fg"><label>Empty Jars Held</label><input type="number" id="odJars" class="inp" min="0"></div><div class="g2"><button type="button" class="btn b-blue" onclick="saveOpeningDelivery()">Save</button><button type="button" class="btn b-outline" onclick="closeSubModal('mOpeningDel')">Close</button></div></div></div>
 <div id="mDeposit" class="modal-bg"><div class="modal-card"><h4 style="margin-bottom:10px">Security Deposit (₹)</h4><div class="fg"><label>Deposit (₹)</label><input type="number" id="sdAmt" class="inp" min="0"></div><div class="g2"><button type="button" class="btn b-blue" onclick="saveSecurityDeposit()">Save</button><button type="button" class="btn b-outline" onclick="closeSubModal('mDeposit')">Close</button></div></div></div>
@@ -816,6 +714,7 @@ const DEFAULT_CUSTOMERS = [
   {id:'c2',name:'माही खाजेकर',phone:'8208383861',rate:20,prevDue:0,monthBilled:0,balance:820,emptyJars:1,wallet:0,group:'Default Group',status:'Active',schedule:'Daily',defaultJars:1,productName:'20L Water Jar',securityDeposit:0,photo:'logo.png',reminderLogs:[]}
 ];
 const DEFAULT_PINS = { admin:'1234', staff1:'1111', staff2:'2222' };
+const PENDING_SYNC_KEY = 'mwf_pending_sync_v1';
 
 function safeParseArray(key, fb){ try{ const r=JSON.parse(localStorage.getItem(key)); return Array.isArray(r)?r:fb; }catch(e){ return fb; } }
 function getCustRate(c){ const r=Number(c?.rate); return Number.isFinite(r)&&r>=0?r:20; }
@@ -838,365 +737,84 @@ let settings = (()=>{
   catch(e){ return {support:'7378939298',phonepe:'9860982535',timing:'सकाळी 08:00 ते दुपारी 1:30',shopName:'MAHI WATER FILTER',pins:{...DEFAULT_PINS}}; }
 })();
 let lastSavedAtMs = Number(localStorage.getItem('mwf_ts5') || 0);
-let isSavingCloud = false;
+let isSavingCloud = false, isFlushingQueue = false;
 let role = 'admin', activeCustId = null, lastFocusCustId = localStorage.getItem('mwf_last_cid5') || null;
 const custScrollPos = {}; let custFilterMode = 'ALL', geoWatchId = null, activeRec = null, pendingPhotoData = null, blkSelected = {};
-
-/* Voice State */
 let voiceRec = null, voiceListening = false, pendingVoiceSlots = null, lastVoiceSnapshot = null;
-
-/* Swipe Deck Helpers */
 let activeSwipePage = 0;
-function goSwipePage(idx){
-  const deck = document.getElementById('homeSwipeDeck');
-  if(!deck) return;
-  const clamped = Math.max(0, Math.min(4, idx));
-  activeSwipePage = clamped;
-  deck.scrollTo({ left: clamped * deck.clientWidth, behavior: 'smooth' });
-  syncSwipePills(clamped);
-}
-function syncSwipePills(idx){
-  document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b, i)=>b.classList.toggle('act', i === idx));
-}
-function onHomeDeckScroll(){
-  const deck = document.getElementById('homeSwipeDeck');
-  if(!deck || !deck.clientWidth) return;
-  const idx = Math.round(deck.scrollLeft / deck.clientWidth);
-  if(idx !== activeSwipePage){ activeSwipePage = idx; syncSwipePills(idx); }
-}
-
-/* Automatic Save State */
 let autoSaveEnabled = localStorage.getItem('mwf_autosave_on') !== '0';
 let __singleAutoTimer = null, __payAutoTimer = null;
 const __bulkAutoTimers = {};
 
-function setAutoSaveEnabled(v){
-  autoSaveEnabled = !!v;
-  localStorage.setItem('mwf_autosave_on', autoSaveEnabled ? '1' : '0');
-  const chk = document.getElementById('chkAutoSave'); if(chk) chk.checked = autoSaveEnabled;
-  const txt = autoSaveEnabled ? 'Auto-Save ON ✓' : 'Auto-Save OFF';
-  ['sngAutoStatus','payAutoStatus'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerText=txt; });
-  msg(`Automatic Save ${autoSaveEnabled?'ON':'OFF'} झाले.`);
-}
-function setAutoStatus(id, text, isSaving){
-  const el=document.getElementById(id); if(!el) return;
-  el.innerText=text;
-  el.style.background = isSaving ? '#fef3c7' : '#dcfce7';
-  el.style.color = isSaving ? '#b45309' : '#15803d';
-}
-function reverseEntryEffects(c, d){
-  if(!c || !d) return;
-  const rate=getCustRate(c);
-  const oldBl=+(d.bl ?? ((+(d.f||0))*rate));
-  const oldPaid=+(d.p||0);
-  c.monthBilled=Math.max(0,+((+(c.monthBilled||0))-oldBl).toFixed(1));
-  c.prevDue=Math.max(0,+((+(c.prevDue||0))+oldPaid).toFixed(1));
-  c.balance=+((+(c.prevDue||0))+(+(c.monthBilled||0))).toFixed(1);
-  c.emptyJars=Math.max(0,(+c.emptyJars||0)-(+(d.f||0))+(+(d.e||0)));
-}
+function iso(){return new Date().toISOString().split('T')[0];}
+function shiftIsoDate(dateStr,days){const p=(dateStr||iso()).split('-').map(Number);return new Date(Date.UTC(p[0],(p[1]||1)-1,(p[2]||1)+days)).toISOString().split('T')[0];}
+function dmy(s){if(!s)return'';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s;}
+function msg(t){const e=document.getElementById('toast');if(!e)return;e.innerText=t;e.className='show';setTimeout(()=>e.className='',2200);}
+function renderAvatarHtml(c,sizePx){const src=c.photo||'logo.png';const sz=sizePx?`width:${sizePx}px;height:${sizePx}px;`:'';return `<div class="cust-av" style="${sz}"><img src="${src}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><i class="fas fa-user" style="display:none"></i></div>`;}
 
-function getPins(){ return Object.assign({...DEFAULT_PINS}, settings.pins || {}); }
-function verifyPinRole(pin){ const p=getPins(); if(pin===p.admin)return'admin'; if(pin===p.staff1)return'staff1'; if(pin===p.staff2)return'staff2'; return null; }
-function roleLabel(r){ return r==='staff1'?'Staff 1':r==='staff2'?'Staff 2':r==='staff'?'Staff 1':'Admin'; }
-function getFocusCustomerId(){ return activeCustId || lastFocusCustId || null; }
-function setFocusCustomer(id){ if(!id)return; activeCustId=String(id); lastFocusCustId=String(id); try{localStorage.setItem('mwf_last_cid5',lastFocusCustId);}catch(e){} }
-function focusCustomerInDom(prefix,id){ const el=document.getElementById(prefix+id); if(el)el.scrollIntoView({behavior:'smooth',block:'center'}); }
-function isDeliveredOnDate(cid,dt){ return deliveries.some(d=>d.cid===cid&&(d.iso===dt||d.date===dmy(dt))&&(+d.f||0)>0); }
-function getDeliveredJarsOnDate(cid,dt){ return deliveries.filter(d=>d.cid===cid&&(d.iso===dt||d.date===dmy(dt))).reduce((s,d)=>s+(+d.f||0),0); }
-function hasHighDueOrJarAlert(c){ return (+c.balance||0)>=1000||(+c.emptyJars||0)>=4; }
-function getCustMonthSplit(c){ const rawTotal=Number(c.balance||0),pastDue=Math.max(0,Number(c.prevDue||0)),currentDue=Math.max(0,Number(c.monthBilled||0)); return {balanceJar:+(c.emptyJars||0),pastDue:pastDue.toFixed(0),currentDue:currentDue.toFixed(0),totalDue:rawTotal.toFixed(0),rawTotal}; }
-function logReminderAction(cid,ch){ const c=customers.find(x=>x.id===cid); if(!c)return; c.reminderLogs=Array.isArray(c.reminderLogs)?c.reminderLogs:[]; c.reminderLogs.unshift({dt:dmy(iso()),ch}); }
-function getLastReminderLabel(c){ const r=Array.isArray(c?.reminderLogs)?c.reminderLogs[0]:null; return r?`${r.dt} (${r.ch})`:'None'; }
-function callCustomerPhone(ph,cid,ev){ if(ev)ev.stopPropagation(); if(cid)setFocusCustomer(cid); const cl=String(ph||'').replace(/\D/g,''); if(cl)window.location.href='tel:'+cl; }
-function callCustomPhone(){ callCustomerPhone(document.getElementById('wmPhone')?.value); }
-function savePreSyncSnapshot(){ try{localStorage.setItem('mwf_pre_sync',JSON.stringify({customers,deliveries,expenses,loads,handovers,ts:Date.now()}));}catch(e){} }
-function restorePreSyncSnapshot(){ try{const s=JSON.parse(localStorage.getItem('mwf_pre_sync'));if(!s)return alert('Undo snapshot उपलब्ध नाही.');customers=s.customers||customers;deliveries=s.deliveries||deliveries;expenses=s.expenses||expenses;loads=s.loads||loads;handovers=s.handovers||handovers;savLoc();refreshMirrorAndDashboard(iso());msg('Last Sync Undo झाले!');}catch(e){alert('Undo अयशस्वी.');} }
-function installPwaApp(){ triggerPwaInstall(); }
+function setAutoSaveEnabled(v){autoSaveEnabled=!!v;localStorage.setItem('mwf_autosave_on',autoSaveEnabled?'1':'0');const chk=document.getElementById('chkAutoSave');if(chk)chk.checked=autoSaveEnabled;const txt=autoSaveEnabled?'Auto-Save ON ✓':'Auto-Save OFF';['sngAutoStatus','payAutoStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerText=txt;});msg(`Automatic Save ${autoSaveEnabled?'ON':'OFF'} झाले.`);}
+function setAutoStatus(id,text,isSaving){const el=document.getElementById(id);if(!el)return;el.innerText=text;el.style.background=isSaving?'#fef3c7':'#dcfce7';el.style.color=isSaving?'#b45309':'#15803d';}
+function reverseEntryEffects(c,d){if(!c||!d)return;const rate=getCustRate(c),oldBl=+(d.bl??((+(d.f||0))*rate)),oldPaid=+(d.p||0);c.monthBilled=Math.max(0,+((+(c.monthBilled||0))-oldBl).toFixed(1));c.prevDue=Math.max(0,+((+(c.prevDue||0))+oldPaid).toFixed(1));c.balance=+((+(c.prevDue||0))+(+(c.monthBilled||0))).toFixed(1);c.emptyJars=Math.max(0,(+c.emptyJars||0)-(+(d.f||0))+(+(d.e||0)));}
+function getPins(){return Object.assign({...DEFAULT_PINS},settings.pins||{});}
+function verifyPinRole(pin){const p=getPins();if(pin===p.admin)return'admin';if(pin===p.staff1)return'staff1';if(pin===p.staff2)return'staff2';return null;}
+function roleLabel(r){return r==='staff1'?'Staff 1':r==='staff2'?'Staff 2':r==='staff'?'Staff 1':'Admin';}
+function getFocusCustomerId(){return activeCustId||lastFocusCustId||null;}
+function setFocusCustomer(id){if(!id)return;activeCustId=String(id);lastFocusCustId=String(id);try{localStorage.setItem('mwf_last_cid5',lastFocusCustId);}catch(e){}}
+function focusCustomerInDom(prefix,id){const el=document.getElementById(prefix+id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+function isDeliveredOnDate(cid,dt){return deliveries.some(d=>d.cid===cid&&(d.iso===dt||d.date===dmy(dt))&&(+d.f||0)>0);}
+function getDeliveredJarsOnDate(cid,dt){return deliveries.filter(d=>d.cid===cid&&(d.iso===dt||d.date===dmy(dt))).reduce((s,d)=>s+(+d.f||0),0);}
+function hasHighDueOrJarAlert(c){return(+c.balance||0)>=1000||(+c.emptyJars||0)>=4;}
+function getCustMonthSplit(c){const rawTotal=Number(c.balance||0),pastDue=Math.max(0,Number(c.prevDue||0)),currentDue=Math.max(0,Number(c.monthBilled||0));return{balanceJar:+(c.emptyJars||0),pastDue:pastDue.toFixed(0),currentDue:currentDue.toFixed(0),totalDue:rawTotal.toFixed(0),rawTotal};}
+function logReminderAction(cid,ch){const c=customers.find(x=>x.id===cid);if(!c)return;c.reminderLogs=Array.isArray(c.reminderLogs)?c.reminderLogs:[];c.reminderLogs.unshift({dt:dmy(iso()),ch});}
+function getLastReminderLabel(c){const r=Array.isArray(c?.reminderLogs)?c.reminderLogs[0]:null;return r?`${r.dt} (${r.ch})`:'None';}
+function callCustomerPhone(ph,cid,ev){if(ev)ev.stopPropagation();if(cid)setFocusCustomer(cid);const cl=String(ph||'').replace(/\D/g,'');if(cl)window.location.href='tel:'+cl;}
+function callCustomPhone(){callCustomerPhone(document.getElementById('wmPhone')?.value);}
+function savePreSyncSnapshot(){try{localStorage.setItem('mwf_pre_sync',JSON.stringify({customers,deliveries,expenses,loads,handovers,ts:Date.now()}));}catch(e){}}
+function restorePreSyncSnapshot(){try{const s=JSON.parse(localStorage.getItem('mwf_pre_sync'));if(!s)return alert('Undo snapshot उपलब्ध नाही.');customers=s.customers||customers;deliveries=s.deliveries||deliveries;expenses=s.expenses||expenses;loads=s.loads||loads;handovers=s.handovers||handovers;savLoc();refreshMirrorAndDashboard(iso());msg('Last Sync Undo झाले!');}catch(e){alert('Undo अयशस्वी.');}}
+function installPwaApp(){triggerPwaInstall();}
+function getEntryYearMonth(d){if(d&&typeof d.iso==='string'&&/^\d{4}-\d{2}/.test(d.iso))return d.iso.slice(0,7);const m=String((d&&(d.date||d.dt))||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?`${m[3]}-${m[2]}`:'';}
+function getExpenseYearMonth(e){return getEntryYearMonth(e);}
+function applyBillingAndPayment(c,billedAmt,paidAmt){const bl=Math.max(0,Number(billedAmt||0));let remPaid=Math.max(0,Number(paidAmt||0));let prevDue=Math.max(0,Number(c.prevDue??0)),mBill=Math.max(0,Number(c.monthBilled??0));mBill=+(mBill+bl).toFixed(1);const fromPrev=Math.min(prevDue,remPaid);prevDue=Math.max(0,+(prevDue-fromPrev).toFixed(1));remPaid=Math.max(0,+(remPaid-fromPrev).toFixed(1));if(remPaid>0){const fromCurr=Math.min(mBill,remPaid);mBill=Math.max(0,+(mBill-fromCurr).toFixed(1));}c.prevDue=prevDue;c.monthBilled=mBill;c.balance=+(prevDue+mBill).toFixed(1);}
 
-function getEntryYearMonth(d){
-  if(d&&typeof d.iso==='string'&&/^\d{4}-\d{2}/.test(d.iso))return d.iso.slice(0,7);
-  const m=String((d&&(d.date||d.dt))||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  return m?`${m[3]}-${m[2]}`:'';
-}
-function getExpenseYearMonth(e){ return getEntryYearMonth(e); }
-
-function applyBillingAndPayment(c,billedAmt,paidAmt){
-  const bl=Math.max(0,Number(billedAmt||0)); let remPaid=Math.max(0,Number(paidAmt||0));
-  let prevDue=Math.max(0,Number(c.prevDue??0)), mBill=Math.max(0,Number(c.monthBilled??0));
-  mBill=+(mBill+bl).toFixed(1);
-  const fromPrev=Math.min(prevDue,remPaid); prevDue=Math.max(0,+(prevDue-fromPrev).toFixed(1)); remPaid=Math.max(0,+(remPaid-fromPrev).toFixed(1));
-  if(remPaid>0){const fromCurr=Math.min(mBill,remPaid);mBill=Math.max(0,+(mBill-fromCurr).toFixed(1));}
-  c.prevDue=prevDue; c.monthBilled=mBill; c.balance=+(prevDue+mBill).toFixed(1);
-}
-function savLoc(){
-  try{
-    localStorage.setItem('mwf_c5',JSON.stringify(customers)); localStorage.setItem('mwf_d5',JSON.stringify(deliveries));
-    localStorage.setItem('mwf_m5',JSON.stringify(messages)); localStorage.setItem('mwf_l5',JSON.stringify(loads));
-    localStorage.setItem('mwf_e5',JSON.stringify(expenses)); localStorage.setItem('mwf_h5',JSON.stringify(handovers));
-    localStorage.setItem('mwf_ev5',JSON.stringify(events)); localStorage.setItem('mwf_loc5',JSON.stringify(staffLocations));
-    localStorage.setItem('mwf_s5',JSON.stringify(settings)); localStorage.setItem('mwf_ts5',String(lastSavedAtMs));
-  }catch(e){}
-}
-
-const PENDING_SYNC_KEY = 'mwf_pending_sync_v1';
-let isFlushingQueue = false;
-function loadPendingSyncQueue(){ try{const r=JSON.parse(localStorage.getItem(PENDING_SYNC_KEY));return Array.isArray(r)?r:[];}catch(e){return[];} }
-function savePendingSyncQueue(q){ try{localStorage.setItem(PENDING_SYNC_KEY,JSON.stringify(q));}catch(e){} }
-function updateSyncStatusBadge(state,detailText){
-  const txt=document.getElementById('cTxt'),dot=document.getElementById('cDot');
-  if(txt&&detailText)txt.innerText=detailText;
-  if(!dot)return;
-  if(state==='online')dot.style.background='#4ade80';
-  else if(state==='pending')dot.style.background='#f59e0b';
-  else dot.style.background='#ef4444';
-}
-function queueCloudSnapshot(entryIso,reason){
-  const q=loadPendingSyncQueue();
-  q.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),entryIso:entryIso||iso(),queuedAtMs:lastSavedAtMs||Date.now(),reason:reason||'offline',payload:{customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date().toISOString(),updatedAtMs:lastSavedAtMs}});
-  savePendingSyncQueue(q);
-  updateSyncStatusBadge('pending',`Offline Queue (${q.length})`);
-}
-function sync(entryIso){
-  savePreSyncSnapshot();
-  lastSavedAtMs = Math.max(Date.now(), (Number(lastSavedAtMs)||0) + 1);
-  savLoc();
-  refreshMirrorAndDashboard(entryIso || deliveries[0]?.iso || iso());
-  if(!db){queueCloudSnapshot(entryIso,'no_db');return;}
-  if(!navigator.onLine){queueCloudSnapshot(entryIso,'offline');msg('Offline entry saved! Internet aane par auto-sync hoga.');return;}
-  flushPendingSyncQueue(entryIso);
-}
+function savLoc(){try{localStorage.setItem('mwf_c5',JSON.stringify(customers));localStorage.setItem('mwf_d5',JSON.stringify(deliveries));localStorage.setItem('mwf_m5',JSON.stringify(messages));localStorage.setItem('mwf_l5',JSON.stringify(loads));localStorage.setItem('mwf_e5',JSON.stringify(expenses));localStorage.setItem('mwf_h5',JSON.stringify(handovers));localStorage.setItem('mwf_ev5',JSON.stringify(events));localStorage.setItem('mwf_loc5',JSON.stringify(staffLocations));localStorage.setItem('mwf_s5',JSON.stringify(settings));localStorage.setItem('mwf_ts5',String(lastSavedAtMs));}catch(e){}}
+function loadPendingSyncQueue(){try{const r=JSON.parse(localStorage.getItem(PENDING_SYNC_KEY));return Array.isArray(r)?r:[];}catch(e){return[];}}
+function savePendingSyncQueue(q){try{localStorage.setItem(PENDING_SYNC_KEY,JSON.stringify(q));}catch(e){}}
+function updateSyncStatusBadge(state,detailText){const txt=document.getElementById('cTxt'),dot=document.getElementById('cDot');if(txt&&detailText)txt.innerText=detailText;if(!dot)return;if(state==='online')dot.style.background='#4ade80';else if(state==='pending')dot.style.background='#f59e0b';else dot.style.background='#ef4444';}
+function queueCloudSnapshot(entryIso,reason){const q=loadPendingSyncQueue();q.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),entryIso:entryIso||iso(),queuedAtMs:lastSavedAtMs||Date.now(),reason:reason||'offline'});savePendingSyncQueue(q);updateSyncStatusBadge('pending',`Offline Queue (${q.length})`);}
+function sync(entryIso){savePreSyncSnapshot();lastSavedAtMs=Math.max(Date.now(),(Number(lastSavedAtMs)||0)+1);savLoc();refreshMirrorAndDashboard(entryIso||deliveries[0]?.iso||iso());if(!db){queueCloudSnapshot(entryIso,'no_db');return;}if(!navigator.onLine){queueCloudSnapshot(entryIso,'offline');msg('Offline entry saved! Internet aane par auto-sync hoga.');return;}flushPendingSyncQueue(entryIso);}
 async function flushPendingSyncQueue(latestEntryIso){
   if(!db||!navigator.onLine||isFlushingQueue)return;
-  isFlushingQueue=true; isSavingCloud=true;
-  let hadQueued=false;
+  isFlushingQueue=true;isSavingCloud=true;
+  const q=loadPendingSyncQueue(),hadQueued=q.length>0;
   try{
-    const q=loadPendingSyncQueue();
-    hadQueued=q.length>0;
     const commitMs=Math.max(lastSavedAtMs,hadQueued?Number(q[q.length-1].queuedAtMs||0):0);
     lastSavedAtMs=Math.max(lastSavedAtMs,commitMs);
     const latestDoc={customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date(lastSavedAtMs).toISOString(),updatedAtMs:lastSavedAtMs};
     await db.collection('mahi_app_data').doc('main_store').set(latestDoc,{merge:true});
-    savePendingSyncQueue([]);
-    savLoc();
-    updateSyncStatusBadge('online','Firebase Live Synced');
+    savePendingSyncQueue([]);savLoc();updateSyncStatusBadge('online','Firebase Live Synced');
     if(hadQueued){msg(`${q.length} offline change(s) cloud par sync ho gaye!`);refreshMirrorAndDashboard(latestEntryIso||iso());}
   }catch(err){queueCloudSnapshot(latestEntryIso,'retry_failed');}
   finally{isSavingCloud=false;isFlushingQueue=false;}
 }
 window.addEventListener('online',()=>{updateSyncStatusBadge('pending','Online - Syncing...');flushPendingSyncQueue();});
 window.addEventListener('offline',()=>{const qLen=loadPendingSyncQueue().length;updateSyncStatusBadge('offline',qLen?`Offline (${qLen} queued)`:'Offline Mode');});
-window.addEventListener('pagehide',()=>{
-  flushAllAutoSaves();
-  savLoc();
-  queueCloudSnapshot(iso(),'pagehide_guard');
-});
-document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='hidden'){flushAllAutoSaves();savLoc();}
-  if(document.visibilityState==='visible'&&navigator.onLine&&loadPendingSyncQueue().length>0)flushPendingSyncQueue();
-});
+window.addEventListener('pagehide',()=>{flushAllAutoSaves();savLoc();queueCloudSnapshot(iso(),'pagehide_guard');});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushAllAutoSaves();savLoc();}if(document.visibilityState==='visible'&&navigator.onLine&&loadPendingSyncQueue().length>0)flushPendingSyncQueue();});
+
+function goSwipePage(idx){const deck=document.getElementById('homeSwipeDeck');if(!deck)return;activeSwipePage=Math.max(0,Math.min(4,idx));deck.scrollTo({left:activeSwipePage*deck.clientWidth,behavior:'smooth'});syncSwipePills(activeSwipePage);}
+function syncSwipePills(idx){document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b,i)=>b.classList.toggle('act',i===idx));}
+function onHomeDeckScroll(){const deck=document.getElementById('homeSwipeDeck');if(!deck||!deck.clientWidth)return;const idx=Math.round(deck.scrollLeft/deck.clientWidth);if(idx!==activeSwipePage){activeSwipePage=idx;syncSwipePills(idx);}}
+function flushAllAutoSaves(){if(__singleAutoTimer){clearTimeout(__singleAutoTimer);__singleAutoTimer=null;commitSingle(true);}if(__payAutoTimer){clearTimeout(__payAutoTimer);__payAutoTimer=null;commitPay(true);}Object.keys(__bulkAutoTimers).forEach(cid=>{clearTimeout(__bulkAutoTimers[cid]);delete __bulkAutoTimers[cid];commitBulkRow(cid);});}
 
 function refreshMirrorAndDashboard(entryIso){
   const targetIso=(entryIso&&/^\d{4}-\d{2}-\d{2}$/.test(entryIso))?entryIso:iso();
-  const ym=targetIso.slice(0,7),yr=targetIso.slice(0,4);
-  const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear');
-  if(mEl)mEl.value=ym;
-  if(yEl)yEl.value=yr;
-  const tdEl=document.getElementById('tdListDate');
-  if(tdEl&&!tdEl.value)tdEl.value=iso();
-  upDash();
-  renMirrorDashboard();
-  renTodayCustomerLists();
+  const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear'),tdEl=document.getElementById('tdListDate');
+  if(mEl)mEl.value=targetIso.slice(0,7);if(yEl)yEl.value=targetIso.slice(0,4);if(tdEl&&!tdEl.value)tdEl.value=iso();
+  upDash();renMirrorDashboard();renTodayCustomerLists();
   if(document.getElementById('vSummaryDue')?.classList.contains('act'))renSummaryDue();
   if(document.getElementById('vRep')?.classList.contains('act'))renRep();
 }
-function selectMirrorMonth(ym){
-  const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear');
-  if(mEl)mEl.value=ym;
-  if(yEl)yEl.value=ym.slice(0,4);
-  renMirrorDashboard();
-}
-function msg(t){const e=document.getElementById('toast');if(!e)return;e.innerText=t;e.className='show';setTimeout(()=>e.className='',2200);}
-function iso(){return new Date().toISOString().split('T')[0];}
-function shiftIsoDate(dateStr,days){const p=(dateStr||iso()).split('-').map(Number);return new Date(Date.UTC(p[0],(p[1]||1)-1,(p[2]||1)+days)).toISOString().split('T')[0];}
-function dmy(s){if(!s)return'';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s;}
-function renderAvatarHtml(c,sizePx){const src=c.photo||'logo.png';const sz=sizePx?`width:${sizePx}px;height:${sizePx}px;`:'';return `<div class="cust-av" style="${sz}"><img src="${src}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><i class="fas fa-user" style="display:none"></i></div>`;}
-
-/* Voice Entry Helpers */
-function updateVoiceLogBox(text){
-  const box=document.getElementById('voiceLogBox');
-  if(!box)return;
-  box.style.display='block';
-  box.innerHTML=text;
-}
-function toggleVoiceEntry(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return alert('या ब्राउझरमध्ये Voice Recognition उपलब्ध नाही.');
-  if(voiceListening&&voiceRec){try{voiceRec.stop();}catch(e){}return;}
-  voiceRec=new SR();
-  voiceRec.lang='mr-IN';
-  voiceRec.interimResults=false;
-  voiceRec.maxAlternatives=1;
-  const btn=document.getElementById('btnVoiceEntry');
-  voiceRec.onstart=()=>{voiceListening=true;if(btn)btn.innerHTML='<i class="fas fa-stop"></i> Listening...';updateVoiceLogBox('ऐकत आहे... बोला: नाव, जार, रिकामे, रुपये');};
-  voiceRec.onresult=(ev)=>{const tr=ev?.results?.[0]?.[0]?.transcript||'';if(tr)applyVoiceTranscript(tr);};
-  voiceRec.onerror=(ev)=>{updateVoiceLogBox('Voice Error: '+(ev?.error||'unknown'));};
-  voiceRec.onend=()=>{voiceListening=false;if(btn)btn.innerHTML='<i class="fas fa-microphone"></i> Bolun Bhara';};
-  try{voiceRec.start();}catch(e){msg('Voice सुरू करता आले नाही.');}
-}
-function parseVoiceSlots(transcript){
-  const raw=String(transcript||'').trim();
-  const norm=raw.replace(/[०-९]/g,ch=>String('०१२३४५६७८९'.indexOf(ch)));
-  const paidMatch=norm.match(/(\d+(?:\.\d+)?)\s*(?:रुपये|रुपया|रु|rs|rupees|₹)/i);
-  const empMatch=norm.match(/(\d+)\s*(?:रिकामे|खाली|empty)/i);
-  const fillMatch=norm.match(/(\d+)\s*(?:जार|भरलेले|delivered|jar)/i);
-  let paid=paidMatch?Math.max(0,+paidMatch[1]):0;
-  let empty=empMatch?Math.max(0,parseInt(empMatch[1],10)):0;
-  let fill=fillMatch?Math.max(0,parseInt(fillMatch[1],10)):0;
-  const nums=[...norm.matchAll(/\b\d+(?:\.\d+)?\b/g)].map(m=>m[0]);
-  if(!paidMatch&&!empMatch&&!fillMatch&&nums.length){
-    fill=parseInt(nums[0],10)||0;
-    if(nums[1])empty=parseInt(nums[1],10)||0;
-    if(nums[2])paid=+nums[2]||0;
-  }
-  const nameQuery=norm
-    .replace(/\d+(?:\.\d+)?\s*(?:रुपये|रुपया|रु|rs|rupees|₹|रिकामे|खाली|empty|जार|भरलेले|delivered|jar)/gi,' ')
-    .replace(/\b\d+(?:\.\d+)?\b/g,' ')
-    .replace(/\s+/g,' ')
-    .trim();
-  return {raw,nameQuery,fill,empty,paid};
-}
-function findVoiceCustomerMatches(nameQuery){
-  const q=String(nameQuery||'').toLowerCase().trim();
-  if(!q)return[];
-  return customers.filter(c=>String(c.name||'').toLowerCase().includes(q)||String(c.phone||'').includes(q));
-}
-function applyVoiceTranscript(transcript){
-  const slots=parseVoiceSlots(transcript);
-  const fp=`${slots.nameQuery.toLowerCase()}|${slots.fill}|${slots.empty}|${slots.paid}`;
-  if(lastVoiceSnapshot&&lastVoiceSnapshot.fp===fp&&(Date.now()-lastVoiceSnapshot.atMs)<5000){
-    msg('5s मध्ये Duplicate Voice Entry टाळली.');
-    return;
-  }
-  updateVoiceLogBox(`<b>Voice:</b> "${slots.raw}" → जार: <b>${slots.fill}</b>, रिकामे: <b>${slots.empty}</b>, जमा: <b>₹${slots.paid}</b>`);
-  const matches=findVoiceCustomerMatches(slots.nameQuery);
-  if(matches.length===1){
-    commitVoiceEntryForCustomer(matches[0].id,slots,fp);
-  }else if(matches.length>1){
-    pendingVoiceSlots={...slots,fp};
-    openVoicePickerModal(matches,slots);
-  }else{
-    const curId=document.getElementById('dCust')?.value;
-    if(curId&&slots.nameQuery==='')commitVoiceEntryForCustomer(curId,slots,fp);
-    else{pendingVoiceSlots={...slots,fp};openVoicePickerModal(customers.slice(0,8),slots);}
-  }
-}
-function openVoicePickerModal(list,slots){
-  const modal=document.getElementById('voicePickerModal');
-  const trBox=document.getElementById('voicePickerTranscript');
-  const listBox=document.getElementById('voicePickerList');
-  if(!modal||!listBox)return;
-  if(trBox)trBox.innerHTML=`"${slots.raw}" • जार: <b>${slots.fill}</b> • रिकामे: <b>${slots.empty}</b> • जमा: <b>₹${slots.paid}</b>`;
-  listBox.innerHTML=list.map(c=>`<button type="button" class="voice-picker-item" onclick="confirmVoiceCustomer('${c.id}')"><div><b>${c.name}</b><br><small style="color:#64748b">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</small></div><span class="pill p-blu">Select</span></button>`).join('');
-  modal.classList.add('open');
-}
-function closeVoicePickerModal(){document.getElementById('voicePickerModal')?.classList.remove('open');pendingVoiceSlots=null;}
-function swapPendingVoiceJars(){
-  if(!pendingVoiceSlots)return;
-  const tmp=pendingVoiceSlots.fill;
-  pendingVoiceSlots.fill=pendingVoiceSlots.empty;
-  pendingVoiceSlots.empty=tmp;
-  const trBox=document.getElementById('voicePickerTranscript');
-  if(trBox)trBox.innerHTML=`"${pendingVoiceSlots.raw}" • जार: <b>${pendingVoiceSlots.fill}</b> • रिकामे: <b>${pendingVoiceSlots.empty}</b> • जमा: <b>₹${pendingVoiceSlots.paid}</b>`;
-}
-function confirmVoiceCustomer(cid){
-  const slots=pendingVoiceSlots||{raw:'',fill:1,empty:1,paid:0,fp:''};
-  closeVoicePickerModal();
-  commitVoiceEntryForCustomer(cid,slots,slots.fp||'');
-}
-function commitVoiceEntryForCustomer(cid,slots,fp){
-  const c=customers.find(x=>x.id===cid);if(!c)return;
-  setFocusCustomer(c.id);
-  const dt=document.getElementById('dDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('dTime')?.value||'morning';
-  const prevCust=JSON.parse(JSON.stringify(c));
-  const entryId='v_'+Date.now()+'_'+c.id;
-  const bl=slots.fill*getCustRate(c);
-  applyBillingAndPayment(c,bl,slots.paid);
-  c.emptyJars=Math.max(0,(+c.emptyJars||0)+slots.fill-slots.empty);
-  const entryObj={id:entryId,iso:dt,date:ds,cid:c.id,cnm:c.name,f:slots.fill,e:slots.empty,bl,p:slots.paid,md:'Voice',tm,by:role};
-  deliveries.unshift(entryObj);
-  lastVoiceSnapshot={entryId,cid:c.id,prevCust,fp,atMs:Date.now()};
-  const dSel=document.getElementById('dCust');if(dSel){dSel.value=c.id;qInfo();}
-  document.getElementById('dFill').value=slots.fill;
-  document.getElementById('dEmp').value=slots.empty;
-  document.getElementById('dPaid').value=slots.paid;
-  sync(dt);
-  showVoiceUndoBar(`${c.name}: ${slots.fill} Jar, ${slots.empty} Empty, ₹${slots.paid} saved.`);
-}
-function showVoiceUndoBar(text){
-  const bar=document.getElementById('voiceUndoBar'),lbl=document.getElementById('voiceUndoText');
-  if(!bar||!lbl)return;
-  lbl.innerText=text;
-  bar.classList.add('show');
-  clearTimeout(window.__voiceUndoTimer);
-  window.__voiceUndoTimer=setTimeout(()=>bar.classList.remove('show'),8000);
-}
-function undoLastVoiceEntry(){
-  if(!lastVoiceSnapshot)return;
-  const {entryId,cid,prevCust}=lastVoiceSnapshot;
-  const idx=deliveries.findIndex(d=>d.id===entryId);
-  if(idx!==-1)deliveries.splice(idx,1);
-  const cIdx=customers.findIndex(x=>x.id===cid);
-  if(cIdx!==-1&&prevCust)customers[cIdx]=prevCust;
-  lastVoiceSnapshot=null;
-  document.getElementById('voiceUndoBar')?.classList.remove('show');
-  sync(iso());
-  msg('Voice Entry Undo झाली!');
-}
-
-function renTodayCustomerLists(){
-  const delBox=document.getElementById('tdDeliveredList'),penBox=document.getElementById('tdPendingList');
-  if(!delBox||!penBox)return;
-  const tdInp=document.getElementById('tdListDate'),dt=(tdInp&&tdInp.value)?tdInp.value:iso();
-  if(tdInp&&!tdInp.value)tdInp.value=dt;
-  const deliveredCusts=[],pendingCusts=[];
-  customers.forEach(c=>{
-    const dayRows=deliveries.filter(d=>d.cid===c.id&&(d.iso===dt||d.date===dmy(dt)));
-    const jars=dayRows.reduce((s,d)=>s+(+d.f||0),0);
-    const paidToday=dayRows.reduce((s,d)=>s+(+d.p||0),0);
-    if(jars>0||isDeliveredOnDate(c.id,dt))deliveredCusts.push({c,jars,paidToday});
-    else if(c.status!=='Paused')pendingCusts.push({c,jars:0,paidToday:0});
-  });
-  const cDel=document.getElementById('tdDelCnt'),cPen=document.getElementById('tdPendCnt');
-  if(cDel)cDel.innerText=String(deliveredCusts.length);if(cPen)cPen.innerText=String(pendingCusts.length);
-  delBox.innerHTML=deliveredCusts.length?deliveredCusts.map(({c,jars,paidToday})=>`<div class="split-item" onclick="openCustDetail('${c.id}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-grn">${jars} Jar</span></div><div style="font-size:11px;color:#475569;margin-top:2px">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()">${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}<button type="button" class="btn b-wa b-sm" onclick="setFocusCustomer('${c.id}');logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDel(customers.find(x=>x.id==='${c.id}')||c,dmy('${dt}'),'morning',${jars},0,${paidToday}))"><i class="fab fa-whatsapp"></i></button></div></div>`).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px">आज अजून कोणीही जार घेतलेला नाही.</div>';
-  penBox.innerHTML=pendingCusts.length?pendingCusts.map(({c})=>`<div class="split-item pen" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-org">Pending</span></div><div style="font-size:11px;color:#475569;margin-top:2px">Default: ${c.defaultJars??1} Jar • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()"><button type="button" class="btn b-blue b-sm" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><i class="fas fa-truck"></i> Entry</button>${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}</div></div>`).join(''):'<div style="font-size:11.5px;color:#15803d;padding:6px">सर्व Active ग्राहकांना आज जार दिले गेले आहेत!</div>';
-}
-function quickFillDeliveryForCust(cid,dt){
-  setFocusCustomer(cid);go('vDel');swDel('s');
-  const dSel=document.getElementById('dCust'),dDt=document.getElementById('dDate'),dFl=document.getElementById('dFill'),dEm=document.getElementById('dEmp'),c=customers.find(x=>x.id===cid);
-  if(dDt&&dt)dDt.value=dt;if(dSel){dSel.value=cid;qInfo();}if(c){const dj=Math.max(1,+(c.defaultJars??1));if(dFl)dFl.value=dj;if(dEm)dEm.value=dj;}
-  scheduleSingleAutoSave();
-}
-function shareTodaySplitWa(){
-  const dt=document.getElementById('tdListDate')?.value||iso();
-  const delRows=customers.filter(c=>getDeliveredJarsOnDate(c.id,dt)>0||isDeliveredOnDate(c.id,dt));
-  const penRows=customers.filter(c=>c.status!=='Paused'&&!(getDeliveredJarsOnDate(c.id,dt)>0||isDeliveredOnDate(c.id,dt)));
-  const delTxt=delRows.length?delRows.map(c=>`• ${c.name} (${getDeliveredJarsOnDate(c.id,dt)} jar)`).join('\n'):'- कोणीही नाही';
-  const penTxt=penRows.length?penRows.map(c=>`• ${c.name}`).join('\n'):'- सर्व पूर्ण';
-  window.open(`https://wa.me/?text=${encodeURIComponent(`*${settings.shopName||'MAHI WATER FILTER'} - Today List (${dmy(dt)})*\n\n✅ जार घेतलेले (${delRows.length}):\n${delTxt}\n\n⏳ जार न घेतलेले (${penRows.length}):\n${penTxt}`)}`,'_blank');
-}
-
-function updateRoleUI(){
-  const lbl=roleLabel(role);
-  const hEl=document.getElementById('hdrRole'); if(hEl)hEl.innerText=lbl;
-  const t=document.getElementById('dDate')?.value||iso();
-  const dEl=document.getElementById('hDate'); if(dEl)dEl.innerText=`${dmy(t)} • ${lbl}`;
-  const shEl=document.getElementById('hdrShopTitle'); if(shEl&&settings.shopName)shEl.innerText=settings.shopName;
-}
-function switchRoleModal(){const pin=prompt('Role बदलण्यासाठी PIN टाका:');if(pin===null)return;const nextRole=verifyPinRole(pin.trim());if(!nextRole)return alert('चुकीचा PIN!');role=nextRole;updateRoleUI();renderPinManagerUI();msg(`Role बदलून ${roleLabel(role)} झाले.`);}
-function renderPinManagerUI(){const box=document.getElementById('adminPinBox');if(!box)return;if(role!=='admin'){box.style.display='none';return;}box.style.display='block';const pins=getPins();document.getElementById('pinAdm').value=pins.admin;document.getElementById('pinSt1').value=pins.staff1;document.getElementById('pinSt2').value=pins.staff2;}
-function savePins(){if(role!=='admin')return alert('केवळ Admin PIN बदलू शकतो!');const adm=(document.getElementById('pinAdm').value||'').trim(),st1=(document.getElementById('pinSt1').value||'').trim(),st2=(document.getElementById('pinSt2').value||'').trim();if(!adm||!st1||!st2)return alert('तिन्ही PIN रिकामे ठेवू नका!');settings.pins={admin:adm,staff1:st1,staff2:st2};sync();msg('नवीन PINs सेव झाले!');}
-function resetDefaultPins(){if(role!=='admin')return alert('केवळ Admin PIN बदलू शकतो!');if(!confirm('Default PINs करायचे का?'))return;settings.pins={...DEFAULT_PINS};sync();renderPinManagerUI();msg('Default PINs सेट झाले!');}
+function selectMirrorMonth(ym){const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear');if(mEl)mEl.value=ym;if(yEl)yEl.value=ym.slice(0,4);renMirrorDashboard();}
 
 function applyCloudDocData(d){
   if(!d||isSavingCloud||isFlushingQueue||loadPendingSyncQueue().length>0)return;
@@ -1220,50 +838,82 @@ function applyCloudDocData(d){
 function pullCloudNow(){if(!db)return alert('Firebase उपलब्ध नाही.');savePreSyncSnapshot();db.collection('mahi_app_data').doc('main_store').get().then(doc=>{if(doc.exists){lastSavedAtMs=0;applyCloudDocData(doc.data());msg('Cloud वरून डेटा Sync झाला!');}else alert('Cloud वर डेटा सापडला नाही.');}).catch(()=>alert('Cloud Sync अयशस्वी.'));}
 if(db){db.collection('mahi_app_data').doc('main_store').onSnapshot(doc=>{if(isSavingCloud||isFlushingQueue||loadPendingSyncQueue().length>0)return;if(doc.exists){applyCloudDocData(doc.data());updateSyncStatusBadge('online','Firebase Live Synced');}else{updateSyncStatusBadge('online','Cloud Ready');}},()=>{updateSyncStatusBadge('offline','Local Mode');});}
 
-function startLiveLocation(){
-  if(!navigator.geolocation)return alert('GPS उपलब्ध नाही.');
-  if(geoWatchId!==null)return msg('Live GPS आधीच चालू आहे.');
-  geoWatchId=navigator.geolocation.watchPosition(pos=>{
-    const locObj={role,label:roleLabel(role),lat:pos.coords.latitude.toFixed(6),lng:pos.coords.longitude.toFixed(6),acc:Math.round(pos.coords.accuracy||0),time:new Date().toLocaleTimeString('en-IN'),updatedAt:Date.now()};
-    staffLocations[role]=locObj;
-    const st=document.getElementById('myLocStatus');if(st)st.innerHTML=`GPS Status: <b style="color:#15803d">Live (${locObj.time})</b> • ${locObj.lat}, ${locObj.lng}`;
-    savLoc();if(navigator.onLine&&db)db.collection('mahi_app_data').doc('main_store').set({staffLocations,updatedAtMs:Date.now()},{merge:true}).catch(()=>queueCloudSnapshot(iso(),'gps_offline'));
-    if(document.getElementById('vLiveLoc')?.classList.contains('act'))renLiveLoc();
-  },err=>{const st=document.getElementById('myLocStatus');if(st)st.innerHTML=`GPS Error: <b style="color:#dc2626">${err.message}</b>`;},{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+function updateVoiceLogBox(text){const box=document.getElementById('voiceLogBox');if(!box)return;box.style.display='block';box.innerHTML=text;}
+function toggleVoiceEntry(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert('या ब्राउझरमध्ये Voice Recognition उपलब्ध नाही.');
+  if(voiceListening&&voiceRec){try{voiceRec.stop();}catch(e){}return;}
+  voiceRec=new SR();voiceRec.lang='mr-IN';voiceRec.interimResults=false;voiceRec.maxAlternatives=1;
+  const btn=document.getElementById('btnVoiceEntry');
+  voiceRec.onstart=()=>{voiceListening=true;if(btn)btn.innerHTML='<i class="fas fa-stop"></i> Listening...';updateVoiceLogBox('ऐकत आहे... बोला: नाव, जार, रिकामे, रुपये');};
+  voiceRec.onresult=(ev)=>{const tr=ev?.results?.[0]?.[0]?.transcript||'';if(tr)applyVoiceTranscript(tr);};
+  voiceRec.onerror=(ev)=>{updateVoiceLogBox('Voice Error: '+(ev?.error||'unknown'));};
+  voiceRec.onend=()=>{voiceListening=false;if(btn)btn.innerHTML='<i class="fas fa-microphone"></i> Bolun Bhara';};
+  try{voiceRec.start();}catch(e){msg('Voice सुरू करता आले नाही.');}
 }
+function parseVoiceSlots(transcript){
+  const raw=String(transcript||'').trim(),norm=raw.replace(/[०-९]/g,ch=>String('०१२३४५६७८९'.indexOf(ch)));
+  const paidMatch=norm.match(/(\d+(?:\.\d+)?)\s*(?:रुपये|रुपया|रु|rs|rupees|₹)/i),empMatch=norm.match(/(\d+)\s*(?:रिकामे|खाली|empty)/i),fillMatch=norm.match(/(\d+)\s*(?:जार|भरलेले|delivered|jar)/i);
+  let paid=paidMatch?Math.max(0,+paidMatch[1]):0,empty=empMatch?Math.max(0,parseInt(empMatch[1],10)):0,fill=fillMatch?Math.max(0,parseInt(fillMatch[1],10)):0;
+  const nums=[...norm.matchAll(/\b\d+(?:\.\d+)?\b/g)].map(m=>m[0]);
+  if(!paidMatch&&!empMatch&&!fillMatch&&nums.length){fill=parseInt(nums[0],10)||0;if(nums[1])empty=parseInt(nums[1],10)||0;if(nums[2])paid=+nums[2]||0;}
+  const nameQuery=norm.replace(/\d+(?:\.\d+)?\s*(?:रुपये|रुपया|रु|rs|rupees|₹|रिकामे|खाली|empty|जार|भरलेले|delivered|jar)/gi,' ').replace(/\b\d+(?:\.\d+)?\b/g,' ').replace(/\s+/g,' ').trim();
+  return{raw,nameQuery,fill,empty,paid};
+}
+function findVoiceCustomerMatches(nameQuery){const q=String(nameQuery||'').toLowerCase().trim();if(!q)return[];return customers.filter(c=>String(c.name||'').toLowerCase().includes(q)||String(c.phone||'').includes(q));}
+function applyVoiceTranscript(transcript){
+  const slots=parseVoiceSlots(transcript),fp=`${slots.nameQuery.toLowerCase()}|${slots.fill}|${slots.empty}|${slots.paid}`;
+  if(lastVoiceSnapshot&&lastVoiceSnapshot.fp===fp&&(Date.now()-lastVoiceSnapshot.atMs)<5000){msg('5s मध्ये Duplicate Voice Entry टाळली.');return;}
+  updateVoiceLogBox(`<b>Voice:</b> "${slots.raw}" → जार: <b>${slots.fill}</b>, रिकामे: <b>${slots.empty}</b>, जमा: <b>₹${slots.paid}</b>`);
+  const matches=findVoiceCustomerMatches(slots.nameQuery);
+  if(matches.length===1)commitVoiceEntryForCustomer(matches[0].id,slots,fp);
+  else if(matches.length>1){pendingVoiceSlots={...slots,fp};openVoicePickerModal(matches,slots);}
+  else{const curId=document.getElementById('dCust')?.value;if(curId&&slots.nameQuery==='')commitVoiceEntryForCustomer(curId,slots,fp);else{pendingVoiceSlots={...slots,fp};openVoicePickerModal(customers.slice(0,8),slots);}}
+}
+function openVoicePickerModal(list,slots){const modal=document.getElementById('voicePickerModal'),trBox=document.getElementById('voicePickerTranscript'),listBox=document.getElementById('voicePickerList');if(!modal||!listBox)return;if(trBox)trBox.innerHTML=`"${slots.raw}" • जार: <b>${slots.fill}</b> • रिकामे: <b>${slots.empty}</b> • जमा: <b>₹${slots.paid}</b>`;listBox.innerHTML=list.map(c=>`<button type="button" class="voice-picker-item" onclick="confirmVoiceCustomer('${c.id}')"><div><b>${c.name}</b><br><small style="color:#64748b">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</small></div><span class="pill p-blu">Select</span></button>`).join('');modal.classList.add('open');}
+function closeVoicePickerModal(){document.getElementById('voicePickerModal')?.classList.remove('open');pendingVoiceSlots=null;}
+function swapPendingVoiceJars(){if(!pendingVoiceSlots)return;const t=pendingVoiceSlots.fill;pendingVoiceSlots.fill=pendingVoiceSlots.empty;pendingVoiceSlots.empty=t;const trBox=document.getElementById('voicePickerTranscript');if(trBox)trBox.innerHTML=`"${pendingVoiceSlots.raw}" • जार: <b>${pendingVoiceSlots.fill}</b> • रिकामे: <b>${pendingVoiceSlots.empty}</b> • जमा: <b>₹${pendingVoiceSlots.paid}</b>`;}
+function confirmVoiceCustomer(cid){const slots=pendingVoiceSlots||{raw:'',fill:1,empty:1,paid:0,fp:''};closeVoicePickerModal();commitVoiceEntryForCustomer(cid,slots,slots.fp||'');}
+function commitVoiceEntryForCustomer(cid,slots,fp){
+  const c=customers.find(x=>x.id===cid);if(!c)return;setFocusCustomer(c.id);
+  const dt=document.getElementById('dDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('dTime')?.value||'morning',prevCust=JSON.parse(JSON.stringify(c)),entryId='v_'+Date.now()+'_'+c.id,bl=slots.fill*getCustRate(c);
+  applyBillingAndPayment(c,bl,slots.paid);c.emptyJars=Math.max(0,(+c.emptyJars||0)+slots.fill-slots.empty);
+  deliveries.unshift({id:entryId,iso:dt,date:ds,cid:c.id,cnm:c.name,f:slots.fill,e:slots.empty,bl,p:slots.paid,md:'Voice',tm,by:role});
+  lastVoiceSnapshot={entryId,cid:c.id,prevCust,fp,atMs:Date.now()};
+  const dSel=document.getElementById('dCust');if(dSel){dSel.value=c.id;qInfo();}
+  document.getElementById('dFill').value=slots.fill;document.getElementById('dEmp').value=slots.empty;document.getElementById('dPaid').value=slots.paid;
+  sync(dt);showVoiceUndoBar(`${c.name}: ${slots.fill} Jar, ${slots.empty} Empty, ₹${slots.paid} saved.`);
+}
+function showVoiceUndoBar(text){const bar=document.getElementById('voiceUndoBar'),lbl=document.getElementById('voiceUndoText');if(!bar||!lbl)return;lbl.innerText=text;bar.classList.add('show');clearTimeout(window.__voiceUndoTimer);window.__voiceUndoTimer=setTimeout(()=>bar.classList.remove('show'),8000);}
+function undoLastVoiceEntry(){if(!lastVoiceSnapshot)return;const{entryId,cid,prevCust}=lastVoiceSnapshot;const idx=deliveries.findIndex(d=>d.id===entryId);if(idx!==-1)deliveries.splice(idx,1);const cIdx=customers.findIndex(x=>x.id===cid);if(cIdx!==-1&&prevCust)customers[cIdx]=prevCust;lastVoiceSnapshot=null;document.getElementById('voiceUndoBar')?.classList.remove('show');sync(iso());msg('Voice Entry Undo झाली!');}
+
+function renTodayCustomerLists(){
+  const delBox=document.getElementById('tdDeliveredList'),penBox=document.getElementById('tdPendingList');if(!delBox||!penBox)return;
+  const tdInp=document.getElementById('tdListDate'),dt=(tdInp&&tdInp.value)?tdInp.value:iso();if(tdInp&&!tdInp.value)tdInp.value=dt;
+  const deliveredCusts=[],pendingCusts=[];
+  customers.forEach(c=>{const dayRows=deliveries.filter(d=>d.cid===c.id&&(d.iso===dt||d.date===dmy(dt)));const jars=dayRows.reduce((s,d)=>s+(+d.f||0),0),paidToday=dayRows.reduce((s,d)=>s+(+d.p||0),0);if(jars>0||isDeliveredOnDate(c.id,dt))deliveredCusts.push({c,jars,paidToday});else if(c.status!=='Paused')pendingCusts.push({c,jars:0,paidToday:0});});
+  const cDel=document.getElementById('tdDelCnt'),cPen=document.getElementById('tdPendCnt');if(cDel)cDel.innerText=String(deliveredCusts.length);if(cPen)cPen.innerText=String(pendingCusts.length);
+  delBox.innerHTML=deliveredCusts.length?deliveredCusts.map(({c,jars,paidToday})=>`<div class="split-item" onclick="openCustDetail('${c.id}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-grn">${jars} Jar</span></div><div style="font-size:11px;color:#475569;margin-top:2px">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()">${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}<button type="button" class="btn b-wa b-sm" onclick="setFocusCustomer('${c.id}');logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDel(customers.find(x=>x.id==='${c.id}')||c,dmy('${dt}'),'morning',${jars},0,${paidToday}))"><i class="fab fa-whatsapp"></i></button></div></div>`).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px">आज अजून कोणीही जार घेतलेला नाही.</div>';
+  penBox.innerHTML=pendingCusts.length?pendingCusts.map(({c})=>`<div class="split-item pen" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-org">Pending</span></div><div style="font-size:11px;color:#475569;margin-top:2px">Default: ${c.defaultJars??1} Jar • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()"><button type="button" class="btn b-blue b-sm" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><i class="fas fa-truck"></i> Entry</button>${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}</div></div>`).join(''):'<div style="font-size:11.5px;color:#15803d;padding:6px">सर्व Active ग्राहकांना आज जार दिले गेले आहेत!</div>';
+}
+function quickFillDeliveryForCust(cid,dt){setFocusCustomer(cid);go('vDel');swDel('s');const dSel=document.getElementById('dCust'),dDt=document.getElementById('dDate'),dFl=document.getElementById('dFill'),dEm=document.getElementById('dEmp'),c=customers.find(x=>x.id===cid);if(dDt&&dt)dDt.value=dt;if(dSel){dSel.value=cid;qInfo();}if(c){const dj=Math.max(1,+(c.defaultJars??1));if(dFl)dFl.value=dj;if(dEm)dEm.value=dj;}scheduleSingleAutoSave();}
+function shareTodaySplitWa(){const dt=document.getElementById('tdListDate')?.value||iso(),delRows=customers.filter(c=>getDeliveredJarsOnDate(c.id,dt)>0||isDeliveredOnDate(c.id,dt)),penRows=customers.filter(c=>c.status!=='Paused'&&!(getDeliveredJarsOnDate(c.id,dt)>0||isDeliveredOnDate(c.id,dt)));const delTxt=delRows.length?delRows.map(c=>`• ${c.name} (${getDeliveredJarsOnDate(c.id,dt)} jar)`).join('\n'):'- कोणीही नाही',penTxt=penRows.length?penRows.map(c=>`• ${c.name}`).join('\n'):'- सर्व पूर्ण';window.open(`https://wa.me/?text=${encodeURIComponent(`*${settings.shopName||'MAHI WATER FILTER'} - Today List (${dmy(dt)})*\n\n✅ जार घेतलेले (${delRows.length}):\n${delTxt}\n\n⏳ जार न घेतलेले (${penRows.length}):\n${penTxt}`)}`,'_blank');}
+
+function updateRoleUI(){const lbl=roleLabel(role),hEl=document.getElementById('hdrRole');if(hEl)hEl.innerText=lbl;const t=document.getElementById('dDate')?.value||iso(),dEl=document.getElementById('hDate');if(dEl)dEl.innerText=`${dmy(t)} • ${lbl}`;const shEl=document.getElementById('hdrShopTitle');if(shEl&&settings.shopName)shEl.innerText=settings.shopName;}
+function switchRoleModal(){const pin=prompt('Role बदलण्यासाठी PIN टाका:');if(pin===null)return;const nextRole=verifyPinRole(pin.trim());if(!nextRole)return alert('चुकीचा PIN!');role=nextRole;updateRoleUI();renderPinManagerUI();msg(`Role बदलून ${roleLabel(role)} झाले.`);}
+function renderPinManagerUI(){const box=document.getElementById('adminPinBox');if(!box)return;if(role!=='admin'){box.style.display='none';return;}box.style.display='block';const pins=getPins();document.getElementById('pinAdm').value=pins.admin;document.getElementById('pinSt1').value=pins.staff1;document.getElementById('pinSt2').value=pins.staff2;}
+function savePins(){if(role!=='admin')return alert('केवळ Admin PIN बदलू शकतो!');const adm=(document.getElementById('pinAdm').value||'').trim(),st1=(document.getElementById('pinSt1').value||'').trim(),st2=(document.getElementById('pinSt2').value||'').trim();if(!adm||!st1||!st2)return alert('तिन्ही PIN रिकामे ठेवू नका!');settings.pins={admin:adm,staff1:st1,staff2:st2};sync();msg('नवीन PINs सेव झाले!');}
+function resetDefaultPins(){if(role!=='admin')return alert('केवळ Admin PIN बदलू शकतो!');if(!confirm('Default PINs करायचे का?'))return;settings.pins={...DEFAULT_PINS};sync();renderPinManagerUI();msg('Default PINs सेट झाले!');}
+
+function startLiveLocation(){if(!navigator.geolocation)return alert('GPS उपलब्ध नाही.');if(geoWatchId!==null)return msg('Live GPS आधीच चालू आहे.');geoWatchId=navigator.geolocation.watchPosition(pos=>{const locObj={role,label:roleLabel(role),lat:pos.coords.latitude.toFixed(6),lng:pos.coords.longitude.toFixed(6),acc:Math.round(pos.coords.accuracy||0),time:new Date().toLocaleTimeString('en-IN'),updatedAt:Date.now()};staffLocations[role]=locObj;const st=document.getElementById('myLocStatus');if(st)st.innerHTML=`GPS Status: <b style="color:#15803d">Live (${locObj.time})</b> • ${locObj.lat}, ${locObj.lng}`;savLoc();if(navigator.onLine&&db)db.collection('mahi_app_data').doc('main_store').set({staffLocations,updatedAtMs:Date.now()},{merge:true}).catch(()=>queueCloudSnapshot(iso(),'gps_offline'));if(document.getElementById('vLiveLoc')?.classList.contains('act'))renLiveLoc();},err=>{const st=document.getElementById('myLocStatus');if(st)st.innerHTML=`GPS Error: <b style="color:#dc2626">${err.message}</b>`;},{enableHighAccuracy:true,maximumAge:5000,timeout:15000});}
 function stopLiveLocation(){if(geoWatchId!==null){navigator.geolocation.clearWatch(geoWatchId);geoWatchId=null;}const st=document.getElementById('myLocStatus');if(st)st.innerHTML='GPS Status: <b style="color:#dc2626">Stopped</b>';msg('Live GPS थांबवले.');}
 function renLiveLoc(){const box=document.getElementById('liveStaffCards');if(!box)return;box.innerHTML=['admin','staff1','staff2'].map(k=>{const it=staffLocations[k];if(!it)return`<div class="box"><b>${roleLabel(k)}</b><br><small style="color:#64748b">अद्याप लोकेशन शेअर केलेले नाही.</small></div>`;return`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>${roleLabel(k)}</b><span class="pill p-grn">Updated: ${it.time}</span></div><div style="margin:6px 0;font-size:12px">Lat/Lng: <b>${it.lat}, ${it.lng}</b> • Accuracy: ±${it.acc||0}m</div><a href="https://www.google.com/maps?q=${it.lat},${it.lng}" target="_blank" class="btn b-blue b-sm"><i class="fas fa-map-location-dot"></i> Open in Google Maps</a></div>`;}).join('');}
 
-function getStaffShortageForDate(dt){
-  const ds=dmy(dt);
-  const dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds);
-  const eRows=expenses.filter(x=>(x.iso||'')===dt||x.dt===ds);
-  const hRows=handovers.filter(x=>(x.iso||'')===dt||x.dt===ds);
-  const expectedCash=dRows.filter(d=>!/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+(+d.p||0),0);
-  const expectedOnline=dRows.filter(d=>/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+(+d.p||0),0);
-  const hoCash=hRows.filter(x=>!/online|upi/i.test(x.md||'')).reduce((s,x)=>s+(+x.a||0),0);
-  const hoOnline=hRows.filter(x=>/online|upi/i.test(x.md||'')).reduce((s,x)=>s+(+x.a||0),0);
-  const expSum=eRows.reduce((s,x)=>s+(+x.a||0),0);
-  const cashDiff=(expectedCash-expSum)-hoCash;
-  const onlineDiff=expectedOnline-hoOnline;
-  return {expectedCash,expectedOnline,hoCash,hoOnline,expSum,cashDiff,onlineDiff,totalDiff:cashDiff+onlineDiff};
-}
-
-function renDayClose(){
-  const dt=document.getElementById('dcDate')?.value||iso(),ds=dmy(dt);
-  const dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds),lRows=loads.filter(x=>(x.iso||'')===dt||x.dt===ds);
-  const loaded=lRows.reduce((s,x)=>s+(+x.l||0),0),delJars=dRows.reduce((s,d)=>s+(+d.f||0),0),empJars=dRows.reduce((s,d)=>s+(+d.e||0),0);
-  const recPct=delJars>0?Math.min(100,Math.round((empJars/delJars)*100)):0;
-  const st=getStaffShortageForDate(dt);
-  document.getElementById('dcSummaryBody').innerHTML=`<h4 style="color:var(--pd);margin-bottom:6px">Day Close Settlement (${ds})</h4><p>Loaded Jars: <b>${loaded}</b> • Delivered: <b>${delJars}</b> • Van Remaining: <b>${loaded-delJars}</b></p><p>Empty Returned: <b>${empJars}</b> • <b>Jar Recovery: ${recPct}%</b></p><hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0"><p>Cash Collected: <b style="color:#15803d">₹${st.expectedCash.toFixed(0)}</b> • Online/UPI: <b style="color:#0284c7">₹${st.expectedOnline.toFixed(0)}</b></p><p>Expenses: <b style="color:#ea580c">₹${st.expSum.toFixed(0)}</b> • Handover Logged: <b>₹${(st.hoCash+st.hoOnline).toFixed(0)}</b></p><p>Staff Shortage / Unhanded Diff: <b style="color:${Math.abs(st.totalDiff)>0?'#dc2626':'#15803d'}">₹${st.totalDiff.toFixed(0)}</b> (Cash: ₹${st.cashDiff.toFixed(0)}, Online: ₹${st.onlineDiff.toFixed(0)})</p>`;
-}
-function shareDayCloseWa(){const dt=document.getElementById('dcDate')?.value||iso(),ds=dmy(dt);const dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds);const delJars=dRows.reduce((s,d)=>s+(+d.f||0),0),empJars=dRows.reduce((s,d)=>s+(+d.e||0),0),recPct=delJars>0?Math.min(100,Math.round((empJars/delJars)*100)):0;const st=getStaffShortageForDate(dt);window.open(`https://wa.me/?text=${encodeURIComponent(`*DAY CLOSE (${ds}) - ${settings.shopName||'MAHI WATER FILTER'}*\nDelivered: ${delJars} | Empty: ${empJars} (${recPct}%)\nCollected: ₹${(st.expectedCash+st.expectedOnline).toFixed(0)} | Expenses: ₹${st.expSum.toFixed(0)}\nHandover: ₹${(st.hoCash+st.hoOnline).toFixed(0)} | Diff: ₹${st.totalDiff.toFixed(0)}\n-MAHI WATER FILTER`)}`,'_blank');}
+function getStaffShortageForDate(dt){const ds=dmy(dt),dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds),eRows=expenses.filter(x=>(x.iso||'')===dt||x.dt===ds),hRows=handovers.filter(x=>(x.iso||'')===dt||x.dt===ds);const expectedCash=dRows.filter(d=>!/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+(+d.p||0),0),expectedOnline=dRows.filter(d=>/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+(+d.p||0),0),hoCash=hRows.filter(x=>!/online|upi/i.test(x.md||'')).reduce((s,x)=>s+(+x.a||0),0),hoOnline=hRows.filter(x=>/online|upi/i.test(x.md||'')).reduce((s,x)=>s+(+x.a||0),0),expSum=eRows.reduce((s,x)=>s+(+x.a||0),0),cashDiff=(expectedCash-expSum)-hoCash,onlineDiff=expectedOnline-hoOnline;return{expectedCash,expectedOnline,hoCash,hoOnline,expSum,cashDiff,onlineDiff,totalDiff:cashDiff+onlineDiff};}
+function renDayClose(){const dt=document.getElementById('dcDate')?.value||iso(),ds=dmy(dt),dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds),lRows=loads.filter(x=>(x.iso||'')===dt||x.dt===ds),loaded=lRows.reduce((s,x)=>s+(+x.l||0),0),delJars=dRows.reduce((s,d)=>s+(+d.f||0),0),empJars=dRows.reduce((s,d)=>s+(+d.e||0),0),recPct=delJars>0?Math.min(100,Math.round((empJars/delJars)*100)):0,st=getStaffShortageForDate(dt);document.getElementById('dcSummaryBody').innerHTML=`<h4 style="color:var(--pd);margin-bottom:6px">Day Close Settlement (${ds})</h4><p>Loaded Jars: <b>${loaded}</b> • Delivered: <b>${delJars}</b> • Van Remaining: <b>${loaded-delJars}</b></p><p>Empty Returned: <b>${empJars}</b> • <b>Jar Recovery: ${recPct}%</b></p><hr style="margin:8px 0;border:none;border-top:1px solid #e2e8f0"><p>Cash Collected: <b style="color:#15803d">₹${st.expectedCash.toFixed(0)}</b> • Online/UPI: <b style="color:#0284c7">₹${st.expectedOnline.toFixed(0)}</b></p><p>Expenses: <b style="color:#ea580c">₹${st.expSum.toFixed(0)}</b> • Handover Logged: <b>₹${(st.hoCash+st.hoOnline).toFixed(0)}</b></p><p>Staff Shortage / Unhanded Diff: <b style="color:${Math.abs(st.totalDiff)>0?'#dc2626':'#15803d'}">₹${st.totalDiff.toFixed(0)}</b> (Cash: ₹${st.cashDiff.toFixed(0)}, Online: ₹${st.onlineDiff.toFixed(0)})</p>`;}
+function shareDayCloseWa(){const dt=document.getElementById('dcDate')?.value||iso(),ds=dmy(dt),dRows=deliveries.filter(d=>(d.iso||'')===dt||d.date===ds),delJars=dRows.reduce((s,d)=>s+(+d.f||0),0),empJars=dRows.reduce((s,d)=>s+(+d.e||0),0),recPct=delJars>0?Math.min(100,Math.round((empJars/delJars)*100)):0,st=getStaffShortageForDate(dt);window.open(`https://wa.me/?text=${encodeURIComponent(`*DAY CLOSE (${ds}) - ${settings.shopName||'MAHI WATER FILTER'}*\nDelivered: ${delJars} | Empty: ${empJars} (${recPct}%)\nCollected: ₹${(st.expectedCash+st.expectedOnline).toFixed(0)} | Expenses: ₹${st.expSum.toFixed(0)}\nHandover: ₹${(st.hoCash+st.hoOnline).toFixed(0)} | Diff: ₹${st.totalDiff.toFixed(0)}\n-MAHI WATER FILTER`)}`,'_blank');}
 function addHandover(){const st=document.getElementById('hoStaff').value,md=document.getElementById('hoMode').value,a=+document.getElementById('hoAmt').value||0,note=document.getElementById('hoNote').value.trim();if(a<=0)return alert('योग्य रक्कम टाका!');handovers.unshift({id:'h'+Date.now(),iso:iso(),dt:dmy(iso()),st,md,a,note});document.getElementById('hoAmt').value='';document.getElementById('hoNote').value='';sync();renHandover();msg('Handover सेव झाले!');}
-function renHandover(){
-  const st=getStaffShortageForDate(iso());
-  const topBox=`<div class="box"><b>आजचा Staff Settlement Check</b><br><small>Expected Cash: ₹${st.expectedCash.toFixed(0)} − Exp ₹${st.expSum.toFixed(0)} vs Handover Cash ₹${st.hoCash.toFixed(0)} → <b>Diff: ₹${st.cashDiff.toFixed(0)}</b></small></div>`;
-  document.getElementById('hoList').innerHTML=topBox+(handovers.map(h=>`<div class="rcard" style="border-left-color:#16a34a"><div><b>${roleLabel(h.st)}</b> <span class="pill p-blu">${h.md}</span> <small>${h.dt}</small><br><small>${h.note||''}</small></div><b style="color:#15803d">₹${(+h.a||0).toFixed(0)}</b></div>`).join('')||'<div class="box">Handover नोंद नाही.</div>');
-}
+function renHandover(){const st=getStaffShortageForDate(iso());document.getElementById('hoList').innerHTML=`<div class="box"><b>आजचा Staff Settlement Check</b><br><small>Expected Cash: ₹${st.expectedCash.toFixed(0)} − Exp ₹${st.expSum.toFixed(0)} vs Handover Cash ₹${st.hoCash.toFixed(0)} → <b>Diff: ₹${st.cashDiff.toFixed(0)}</b></small></div>`+(handovers.map(h=>`<div class="rcard" style="border-left-color:#16a34a"><div><b>${roleLabel(h.st)}</b> <span class="pill p-blu">${h.md}</span> <small>${h.dt}</small><br><small>${h.note||''}</small></div><b style="color:#15803d">₹${(+h.a||0).toFixed(0)}</b></div>`).join('')||'<div class="box">Handover नोंद नाही.</div>');}
 
 function stepJar(id,delta,cid){const el=document.getElementById(id);if(el){el.value=Math.max(0,(parseInt(el.value,10)||0)+delta);if(cid)scheduleBulkAutoSave(cid);}}
 function setJarVal(id,val,cid){const el=document.getElementById(id);if(el){el.value=Math.max(0,parseInt(val,10)||0);if(cid)scheduleBulkAutoSave(cid);}}
@@ -1320,170 +970,89 @@ function upDash(){
   customers.forEach(c=>{du+=(+c.balance||0);});
   const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.innerText=v;};
   setTxt('sDel',dj);setTxt('sEmp',ej);setTxt('sCash','₹'+ca.toFixed(0));setTxt('sDue','₹'+du.toFixed(0));
-  const doneCnt=customers.filter(c=>isDeliveredOnDate(c.id,t)).length,pendCnt=Math.max(0,customers.filter(c=>c.status!=='Paused').length-doneCnt),alertCnt=customers.filter(hasHighDueOrJarAlert).length;
-  const recPct=dj>0?Math.min(100,Math.round((ej/dj)*100)):100;
+  const doneCnt=customers.filter(c=>isDeliveredOnDate(c.id,t)).length,pendCnt=Math.max(0,customers.filter(c=>c.status!=='Paused').length-doneCnt),alertCnt=customers.filter(hasHighDueOrJarAlert).length,recPct=dj>0?Math.min(100,Math.round((ej/dj)*100)):100;
   const alertBox=document.getElementById('homeAlerts');
   if(alertBox)alertBox.innerHTML=`<div class="rcard" style="border-left-color:${alertCnt>0?'#dc2626':'#16a34a'};padding:9px 11px;margin:0" onclick="go('vSummaryDue')"><div style="font-size:11.5px">आज: <b style="color:#15803d">${doneCnt} Del</b> • <b style="color:#ea580c">${pendCnt} Pend</b> • Jar Rec: <b>${recPct}%</b> • <b style="color:#dc2626">${alertCnt} Alerts</b></div><span class="pill p-blu">Summary</span></div>`;
   renPeriodSettlement(7);
-  if(typeof renHighDueReminders==='function')renHighDueReminders();
+  renHighDueReminders();
 }
-
-function renHighDueReminders(){
-  const box=document.getElementById('highDueSection');if(!box)return;
-  const topDue=customers.filter(c=>(+c.balance||0)>=500).sort((a,b)=>(+b.balance||0)-(+a.balance||0)).slice(0,3);
-  if(!topDue.length){box.innerHTML='<small style="color:var(--m)">High Due Alert (₹500+): कोणीही नाही.</small>';return;}
-  box.innerHTML=`<h4 style="color:var(--r);margin-bottom:6px;font-size:12.5px">High Due Reminders</h4>`+topDue.map(c=>`<div class="rcard" style="border-left-color:var(--r);margin-bottom:5px" onclick="openCustDetail('${c.id}')"><div><b>${c.name}</b> <small>(Last WA: ${getLastReminderLabel(c)})</small></div><b style="color:var(--r)">₹${(+c.balance||0).toFixed(0)}</b></div>`).join('');
-}
+function renHighDueReminders(){const box=document.getElementById('highDueSection');if(!box)return;const topDue=customers.filter(c=>(+c.balance||0)>=500).sort((a,b)=>(+b.balance||0)-(+a.balance||0)).slice(0,3);if(!topDue.length){box.innerHTML='<small style="color:var(--m)">High Due Alert (₹500+): कोणीही नाही.</small>';return;}box.innerHTML=`<h4 style="color:var(--r);margin-bottom:6px;font-size:12.5px">High Due Reminders</h4>`+topDue.map(c=>`<div class="rcard" style="border-left-color:var(--r);margin-bottom:5px" onclick="openCustDetail('${c.id}')"><div><b>${c.name}</b> <small>(Last WA: ${getLastReminderLabel(c)})</small></div><b style="color:var(--r)">₹${(+c.balance||0).toFixed(0)}</b></div>`).join('');}
 
 function renMirrorDashboard(){
-  const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear');
-  const nowIso=iso(),ym=(mEl&&mEl.value)?mEl.value:nowIso.slice(0,7);
+  const mEl=document.getElementById('mmMonth'),yEl=document.getElementById('mmYear'),nowIso=iso(),ym=(mEl&&mEl.value)?mEl.value:nowIso.slice(0,7);
   if(mEl&&!mEl.value)mEl.value=ym;
   const yr=(yEl&&yEl.value)?String(yEl.value):ym.slice(0,4);
   const dRows=deliveries.filter(d=>getEntryYearMonth(d)===ym),eRows=expenses.filter(e=>getExpenseYearMonth(e)===ym);
   let sales=0,cash=0,upi=0,creditSales=0,recovery=0,mDel=0,mEmp=0;
-  dRows.forEach(d=>{
-    const f=+(d.f??d.fill??0),e=+(d.e??d.empty??0),p=+(d.p??d.paid??0),custObj=customers.find(x=>x.id===d.cid),rate=getCustRate(custObj);
-    const bl=(d.bl!==undefined&&d.bl!==null)?(+d.bl||0):(f*rate);
-    const isPayOnly=d.tm==='payment'||(f===0&&p>0);
-    mDel+=f;mEmp+=e;
-    if(isPayOnly)recovery+=p;else{sales+=bl;if(/online|phonepe|upi/i.test(d.md||''))upi+=p;else cash+=p;if(bl>p)creditSales+=(bl-p);}
-  });
-  const expSum=eRows.reduce((s,e)=>s+(+e.a||0),0),inHand=(cash+upi+recovery)-expSum;
-  const jarRecPct=mDel>0?Math.min(100,Math.round((mEmp/mDel)*100)):0;
-  const stDiff=getStaffShortageForDate(nowIso).totalDiff;
+  dRows.forEach(d=>{const f=+(d.f??d.fill??0),e=+(d.e??d.empty??0),p=+(d.p??d.paid??0),custObj=customers.find(x=>x.id===d.cid),rate=getCustRate(custObj),bl=(d.bl!==undefined&&d.bl!==null)?(+d.bl||0):(f*rate),isPayOnly=d.tm==='payment'||(f===0&&p>0);mDel+=f;mEmp+=e;if(isPayOnly)recovery+=p;else{sales+=bl;if(/online|phonepe|upi/i.test(d.md||''))upi+=p;else cash+=p;if(bl>p)creditSales+=(bl-p);}});
+  const expSum=eRows.reduce((s,e)=>s+(+e.a||0),0),inHand=(cash+upi+recovery)-expSum,jarRecPct=mDel>0?Math.min(100,Math.round((mEmp/mDel)*100)):0,stDiff=getStaffShortageForDate(nowIso).totalDiff;
   const totalDue=customers.reduce((s,c)=>s+(+c.balance||0),0),dueCusts=customers.filter(c=>(+c.balance||0)>0),maxDue=dueCusts.reduce((m,c)=>Math.max(m,+c.balance||0),0);
   const allRecovery=deliveries.filter(d=>{const f=+(d.f??d.fill??0),p=+(d.p??d.paid??0);return d.tm==='payment'||(f===0&&p>0);}).reduce((s,d)=>s+(+(d.p??d.paid??0)||0),0);
   const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.innerText=v;};
   setTxt('mmSales','₹'+sales.toFixed(0));setTxt('mmCash','₹'+cash.toFixed(0));setTxt('mmUpi','₹'+upi.toFixed(0));setTxt('mmCreditSales','₹'+creditSales.toFixed(0));setTxt('mmRecovery','₹'+recovery.toFixed(0));setTxt('mmExpense','₹'+expSum.toFixed(0));setTxt('mmInHand','₹'+inHand.toFixed(0));
   setTxt('mmJarRecPct',mDel>0?`${jarRecPct}% (${mEmp}/${mDel})`:'—');
-  setTxt('mmTotalDue','₹'+totalDue.toFixed(0));setTxt('mmDue30','₹'+totalDue.toFixed(0));setTxt('mmDueCusts',String(dueCusts.length));setTxt('mmDueCusts30',String(dueCusts.length));setTxt('mmMaxDue','₹'+maxDue.toFixed(0));setTxt('mmAllRecovery','₹'+allRecovery.toFixed(0));
-  setTxt('mmStaffDiff','₹'+stDiff.toFixed(0));
+  setTxt('mmTotalDue','₹'+totalDue.toFixed(0));setTxt('mmDue30','₹'+totalDue.toFixed(0));setTxt('mmDueCusts',String(dueCusts.length));setTxt('mmDueCusts30',String(dueCusts.length));setTxt('mmMaxDue','₹'+maxDue.toFixed(0));setTxt('mmAllRecovery','₹'+allRecovery.toFixed(0));setTxt('mmStaffDiff','₹'+stDiff.toFixed(0));
   const monthsMr=['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
   const tbody=document.querySelector('#mmYearTable tbody');
   if(tbody){
     tbody.innerHTML=monthsMr.map((name,idx)=>{
       const k=`${yr}-${String(idx+1).padStart(2,'0')}`,md=deliveries.filter(d=>getEntryYearMonth(d)===k),me=expenses.filter(e=>getExpenseYearMonth(e)===k);
       let mSales=0,mRec=0,mCashUpi=0;
-      md.forEach(d=>{const f=+(d.f??d.fill??0),p=+(d.p??d.paid??0),custObj=customers.find(x=>x.id===d.cid),rate=getCustRate(custObj);const bl=(d.bl!==undefined&&d.bl!==null)?(+d.bl||0):(f*rate);if(d.tm==='payment'||(f===0&&p>0))mRec+=p;else{mSales+=bl;mCashUpi+=p;}});
-      const mExp=me.reduce((s,e)=>s+(+e.a||0),0),mInHand=(mCashUpi+mRec)-mExp;
-      const activeStyle=(k===ym)?' style="background:#eff6ff;outline:2px solid #2563eb"':' style="cursor:pointer"';
+      md.forEach(d=>{const f=+(d.f??d.fill??0),p=+(d.p??d.paid??0),custObj=customers.find(x=>x.id===d.cid),rate=getCustRate(custObj),bl=(d.bl!==undefined&&d.bl!==null)?(+d.bl||0):(f*rate);if(d.tm==='payment'||(f===0&&p>0))mRec+=p;else{mSales+=bl;mCashUpi+=p;}});
+      const mExp=me.reduce((s,e)=>s+(+e.a||0),0),mInHand=(mCashUpi+mRec)-mExp,activeStyle=(k===ym)?' style="background:#eff6ff;outline:2px solid #2563eb"':' style="cursor:pointer"';
       return`<tr${activeStyle} onclick="selectMirrorMonth('${k}')"><td>${name}</td><td class="m-val">₹${mSales.toFixed(0)}</td><td class="m-val">₹${mRec.toFixed(0)}</td><td class="m-val">₹${mInHand.toFixed(0)}</td></tr>`;
     }).join('');
   }
 }
 
 function swDel(m){flushAllAutoSaves();document.getElementById('tSng').classList.toggle('act',m==='s');document.getElementById('tBlk').classList.toggle('act',m==='b');document.getElementById('tPst').classList.toggle('act',m==='p');document.getElementById('pSng').style.display=m==='s'?'block':'none';document.getElementById('pBlk').style.display=m==='b'?'block':'none';document.getElementById('pPst').style.display=m==='p'?'block':'none';if(m==='b'){fillBlkGroups();renBlk();const fid=getFocusCustomerId();if(fid)setTimeout(()=>focusCustomerInDom('blk_card_',fid),60);}if(m==='p')renPastDel();}
-function fillDrop(){const o=customers.map(c=>`<option value="${c.id}">${c.name} (₹${getCustRate(c)})</option>`).join('');const focusId=getFocusCustomerId();['dCust','pCust','mCust','invCust','wmCust'].forEach(i=>{const e=document.getElementById(i);if(e){e.innerHTML=o;if(focusId&&[...e.options].some(opt=>String(opt.value)===focusId))e.value=focusId;}});qInfo();pInfo();}
+function fillDrop(){const o=customers.map(c=>`<option value="${c.id}">${c.name} (₹${getCustRate(c)})</option>`).join(''),focusId=getFocusCustomerId();['dCust','pCust','mCust','invCust','wmCust'].forEach(i=>{const e=document.getElementById(i);if(e){e.innerHTML=o;if(focusId&&[...e.options].some(opt=>String(opt.value)===focusId))e.value=focusId;}});qInfo();pInfo();}
 function fillPayHistDrop(){const sel=document.getElementById('phCust');if(!sel)return;const prev=sel.value;sel.innerHTML=`<option value="ALL">All Customers</option>`+customers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');if(prev)sel.value=prev;}
-function qInfo(){const selVal=document.getElementById('dCust')?.value;if(selVal)setFocusCustomer(selVal);const c=customers.find(x=>x.id===selVal),b=document.getElementById('qBox');if(!c||!b)return;const sp=getCustMonthSplit(c);const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call ${c.phone}</button>`:'';b.style.display='block';b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div>Total Due: <b>₹${sp.totalDue}</b> (Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue}) • शिल्लक जार: <b>${sp.balanceJar}</b> • रेट: <b>₹${getCustRate(c)}/jar</b></div>${callBtn}</div>`;}
-function pInfo(){const selVal=document.getElementById('pCust')?.value;if(selVal)setFocusCustomer(selVal);const c=customers.find(x=>x.id===selVal),b=document.getElementById('pBox');if(!c||!b)return;const sp=getCustMonthSplit(c);const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call ${c.phone}</button>`:'';b.style.display='block';b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div>सध्याची एकूण बाकी: <b style="color:var(--r)">₹${sp.totalDue}</b> (Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue}) • शिल्लक जार: <b>${sp.balanceJar}</b></div>${callBtn}</div>`;}
+function qInfo(){const selVal=document.getElementById('dCust')?.value;if(selVal)setFocusCustomer(selVal);const c=customers.find(x=>x.id===selVal),b=document.getElementById('qBox');if(!c||!b)return;const sp=getCustMonthSplit(c),callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call ${c.phone}</button>`:'';b.style.display='block';b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div>Total Due: <b>₹${sp.totalDue}</b> (Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue}) • शिल्लक जार: <b>${sp.balanceJar}</b> • रेट: <b>₹${getCustRate(c)}/jar</b></div>${callBtn}</div>`;}
+function pInfo(){const selVal=document.getElementById('pCust')?.value;if(selVal)setFocusCustomer(selVal);const c=customers.find(x=>x.id===selVal),b=document.getElementById('pBox');if(!c||!b)return;const sp=getCustMonthSplit(c),callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call ${c.phone}</button>`:'';b.style.display='block';b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div>सध्याची एकूण बाकी: <b style="color:var(--r)">₹${sp.totalDue}</b> (Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue}) • शिल्लक जार: <b>${sp.balanceJar}</b></div>${callBtn}</div>`;}
 
 function waDel(c,ds,tm,f,e,paidToday=0){const sp=getCustMonthSplit(c),pdNum=Math.max(0,Number(paidToday||0)).toFixed(1);return`नमस्कार 🙏 ${c.name},\n\nतारीख: ${ds}\nवेळ: ${tm}\nमाही वॉटर फिल्टर- पाणी जार\nपाणी जार दिले - ${f}\nरिकामे जार घेतले - ${e}\nआज जमा केलेले रुपये - ${pdNum}\nआपल्या कडे शिल्लक जार - ${c.emptyJars}\n\nएकूण बाकी डिटेल:-\nशिल्लक जार- ${c.emptyJars}\nमागील महिन्या पर्यंत बाकी रुपये- ${sp.pastDue}\nया महिन्याची बाकी रुपये- ${sp.currentDue}\nTotal Due - ₹ ${sp.totalDue}\n\nPhonePe / UPI - ${settings.phonepe}\nवेळ - ${settings.timing}\nसंपर्क - ${settings.support}\n-MAHI WATER FILTER`;}
 function waPay(c,ds,a,m){const sp=getCustMonthSplit(c);return`Payment Received\n\nनमस्कार 🙏 ${c.name},\nतारीख: ${ds}\nजमा रुपये: ${(+a).toFixed(1)} (${m})\nमागील महिन्या पर्यंत बाकी रुपये- ${sp.pastDue}\nया महिन्याची बाकी रुपये- ${sp.currentDue}\nशिल्लक बाकी रुपये: ${sp.totalDue}\nPhonePe / UPI: ${settings.phonepe}\n-MAHI WATER FILTER`;}
 function waDueReminder(c){const sp=getCustMonthSplit(c);return`नमस्कार 🙏 ${c.name},\n\nमाही वॉटर फिल्टर कडून बाकी स्मरणपत्र:\nशिल्लक जार: ${sp.balanceJar}\nमागील महिन्या पर्यंत बाकी रुपये- ${sp.pastDue}\nया महिन्याची बाकी रुपये- ${sp.currentDue}\nएकूण बाकी रक्कम: ₹${sp.totalDue}\n\nकृपया सोयीप्रमाणे रक्कम जमा करा.\nPhonePe / UPI: ${settings.phonepe}\nसंपर्क: ${settings.support}\n-MAHI WATER FILTER`;}
 function sendWA(ph,tx){const cl=String(ph||'').replace(/\D/g,''),num=cl.length===10?'91'+cl:cl;window.open(`https://wa.me/${num}?text=${encodeURIComponent(tx)}`,'_blank');}
 
-/* Single Auto-Save */
-function scheduleSingleAutoSave(){
-  if(!autoSaveEnabled) return;
-  setAutoStatus('sngAutoStatus','Auto-saving...',true);
-  clearTimeout(__singleAutoTimer);
-  __singleAutoTimer = setTimeout(()=>commitSingle(true),650);
-}
+function scheduleSingleAutoSave(){if(!autoSaveEnabled)return;setAutoStatus('sngAutoStatus','Auto-saving...',true);clearTimeout(__singleAutoTimer);__singleAutoTimer=setTimeout(()=>commitSingle(true),650);}
 function commitSingle(isAuto){
-  const c=customers.find(x=>x.id===document.getElementById('dCust')?.value);if(!c)return;
-  setFocusCustomer(c.id);
-  const dt=document.getElementById('dDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('dTime')?.value||'morning';
-  const f=Math.max(0,+document.getElementById('dFill')?.value||0),e=Math.max(0,+document.getElementById('dEmp')?.value||0),p=Math.max(0,+document.getElementById('dPaid')?.value||0);
-  const md=document.getElementById('dMode')?.value||'Offline';
-  const autoKey=`sng_auto_${dt}_${tm}_${c.id}`;
-  const prevIdx=deliveries.findIndex(d=>d.id===autoKey);
+  const c=customers.find(x=>x.id===document.getElementById('dCust')?.value);if(!c)return;setFocusCustomer(c.id);
+  const dt=document.getElementById('dDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('dTime')?.value||'morning',f=Math.max(0,+document.getElementById('dFill')?.value||0),e=Math.max(0,+document.getElementById('dEmp')?.value||0),p=Math.max(0,+document.getElementById('dPaid')?.value||0),md=document.getElementById('dMode')?.value||'Offline';
+  const autoKey=`sng_auto_${dt}_${tm}_${c.id}`,prevIdx=deliveries.findIndex(d=>d.id===autoKey);
   if(prevIdx!==-1){reverseEntryEffects(c,deliveries[prevIdx]);deliveries.splice(prevIdx,1);}
   let walletUsed=0,netBill=0;
-  if(f>0||e>0||p>0){
-    const bl=f*getCustRate(c);
-    if((+c.wallet||0)>0&&bl>0){walletUsed=Math.min(+c.wallet,bl);c.wallet=+(Number(c.wallet)-walletUsed).toFixed(1);}
-    netBill=Math.max(0,+(bl-walletUsed).toFixed(1));
-    applyBillingAndPayment(c,netBill,p);c.emptyJars=Math.max(0,(+c.emptyJars||0)+f-e);
-    deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f,e,bl:netBill,p,md,tm,by:role});
-    if(!isAuto)messages.unshift({id:'m'+Date.now(),date:ds,to:c.name,ph:c.phone,tx:waDel(c,ds,tm,f,e,p)});
-  }
-  sync(dt);qInfo();
-  setAutoStatus('sngAutoStatus','Auto-Saved ✓',false);
-  return {c,dt,ds,tm,f,e,p,walletUsed};
+  if(f>0||e>0||p>0){const bl=f*getCustRate(c);if((+c.wallet||0)>0&&bl>0){walletUsed=Math.min(+c.wallet,bl);c.wallet=+(Number(c.wallet)-walletUsed).toFixed(1);}netBill=Math.max(0,+(bl-walletUsed).toFixed(1));applyBillingAndPayment(c,netBill,p);c.emptyJars=Math.max(0,(+c.emptyJars||0)+f-e);deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f,e,bl:netBill,p,md,tm,by:role});if(!isAuto)messages.unshift({id:'m'+Date.now(),date:ds,to:c.name,ph:c.phone,tx:waDel(c,ds,tm,f,e,p)});}
+  sync(dt);qInfo();setAutoStatus('sngAutoStatus','Auto-Saved ✓',false);return{c,dt,ds,tm,f,e,p,walletUsed};
 }
-function saveSng(sh){
-  clearTimeout(__singleAutoTimer);__singleAutoTimer=null;
-  const res=commitSingle(false);
-  if(!res)return;
-  const {c,dt,ds,tm,f,e,p,walletUsed}=res;
-  if(sh){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,waDel(c,ds,tm,f,e,p));}
-  else msg(walletUsed>0?`Delivery झाली (Wallet ₹${walletUsed} वापरले)!`:'Delivery Submit झाली!');
-}
+function saveSng(sh){clearTimeout(__singleAutoTimer);__singleAutoTimer=null;const res=commitSingle(false);if(!res)return;const{c,dt,ds,tm,f,e,p,walletUsed}=res;if(sh){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,waDel(c,ds,tm,f,e,p));}else msg(walletUsed>0?`Delivery झाली (Wallet ₹${walletUsed} वापरले)!`:'Delivery Submit झाली!');}
 
-/* Bulk Auto-Save */
-function scheduleBulkAutoSave(cid){
-  if(!autoSaveEnabled) return;
-  const st=document.getElementById('bs_'+cid);
-  if(st){st.innerText='Saving...';st.style.color='#b45309';}
-  clearTimeout(__bulkAutoTimers[cid]);
-  __bulkAutoTimers[cid]=setTimeout(()=>commitBulkRow(cid),650);
-}
+function scheduleBulkAutoSave(cid){if(!autoSaveEnabled)return;const st=document.getElementById('bs_'+cid);if(st){st.innerText='Saving...';st.style.color='#b45309';}clearTimeout(__bulkAutoTimers[cid]);__bulkAutoTimers[cid]=setTimeout(()=>commitBulkRow(cid),650);}
 function commitBulkRow(cid){
   const c=customers.find(x=>x.id===cid);if(!c)return;
-  const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('bTime')?.value||'morning';
-  const f=Math.max(0,+document.getElementById('bf_'+cid)?.value||0),e=Math.max(0,+document.getElementById('be_'+cid)?.value||0),p=Math.max(0,+document.getElementById('bp_'+cid)?.value||0);
-  const md=document.getElementById('bm_'+cid)?.value||'Bulk Cash';
-  const autoKey=`bulk_auto_${dt}_${tm}_${cid}`;
-  const prevIdx=deliveries.findIndex(d=>d.id===autoKey);
+  const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('bTime')?.value||'morning',f=Math.max(0,+document.getElementById('bf_'+cid)?.value||0),e=Math.max(0,+document.getElementById('be_'+cid)?.value||0),p=Math.max(0,+document.getElementById('bp_'+cid)?.value||0),md=document.getElementById('bm_'+cid)?.value||'Bulk Cash';
+  const autoKey=`bulk_auto_${dt}_${tm}_${cid}`,prevIdx=deliveries.findIndex(d=>d.id===autoKey);
   if(prevIdx!==-1){reverseEntryEffects(c,deliveries[prevIdx]);deliveries.splice(prevIdx,1);}
-  if(f>0||e>0||p>0){
-    const bl=f*getCustRate(c);
-    let walletUsed=0;if((+c.wallet||0)>0&&bl>0){walletUsed=Math.min(+c.wallet,bl);c.wallet=+(Number(c.wallet)-walletUsed).toFixed(1);}
-    const netBill=Math.max(0,+(bl-walletUsed).toFixed(1));
-    applyBillingAndPayment(c,netBill,p);c.emptyJars=Math.max(0,(+c.emptyJars||0)+f-e);
-    deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f,e,bl:netBill,p,md,tm,by:role});
-  }
-  sync(dt);
-  const st=document.getElementById('bs_'+cid);
-  if(st){st.innerText='Auto-Saved ✓';st.style.color='#15803d';}
+  if(f>0||e>0||p>0){const bl=f*getCustRate(c);let walletUsed=0;if((+c.wallet||0)>0&&bl>0){walletUsed=Math.min(+c.wallet,bl);c.wallet=+(Number(c.wallet)-walletUsed).toFixed(1);}const netBill=Math.max(0,+(bl-walletUsed).toFixed(1));applyBillingAndPayment(c,netBill,p);c.emptyJars=Math.max(0,(+c.emptyJars||0)+f-e);deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f,e,bl:netBill,p,md,tm,by:role});}
+  sync(dt);const st=document.getElementById('bs_'+cid);if(st){st.innerText='Auto-Saved ✓';st.style.color='#15803d';}
 }
 
-/* Payment Auto-Save */
-function schedulePayAutoSave(){
-  if(!autoSaveEnabled) return;
-  setAutoStatus('payAutoStatus','Auto-saving...',true);
-  clearTimeout(__payAutoTimer);
-  __payAutoTimer=setTimeout(()=>commitPay(true),650);
-}
+function schedulePayAutoSave(){if(!autoSaveEnabled)return;setAutoStatus('payAutoStatus','Auto-saving...',true);clearTimeout(__payAutoTimer);__payAutoTimer=setTimeout(()=>commitPay(true),650);}
 function commitPay(isAuto){
-  const c=customers.find(x=>x.id===document.getElementById('pCust')?.value);if(!c)return;
-  setFocusCustomer(c.id);
+  const c=customers.find(x=>x.id===document.getElementById('pCust')?.value);if(!c)return;setFocusCustomer(c.id);
   const dt=document.getElementById('pDate')?.value||iso(),ds=dmy(dt),md=document.getElementById('pMode')?.value||'cash',a=Math.max(0,+document.getElementById('pAmt')?.value||0);
-  const autoKey=`pay_auto_${dt}_${c.id}`;
-  const prevIdx=deliveries.findIndex(d=>d.id===autoKey);
+  const autoKey=`pay_auto_${dt}_${c.id}`,prevIdx=deliveries.findIndex(d=>d.id===autoKey);
   if(prevIdx!==-1){reverseEntryEffects(c,deliveries[prevIdx]);deliveries.splice(prevIdx,1);}
-  if(a>0){
-    applyBillingAndPayment(c,0,a);
-    deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f:0,e:0,bl:0,p:a,md,tm:'payment',by:role});
-    if(!isAuto)messages.unshift({id:'m'+Date.now(),date:ds,to:c.name,ph:c.phone,tx:waPay(c,ds,a,md)});
-  }
-  sync(dt);pInfo();
-  setAutoStatus('payAutoStatus','Auto-Saved ✓',false);
-  return {c,ds,md,a};
+  if(a>0){applyBillingAndPayment(c,0,a);deliveries.unshift({id:autoKey,iso:dt,date:ds,cid:c.id,cnm:c.name,f:0,e:0,bl:0,p:a,md,tm:'payment',by:role});if(!isAuto)messages.unshift({id:'m'+Date.now(),date:ds,to:c.name,ph:c.phone,tx:waPay(c,ds,a,md)});}
+  sync(dt);pInfo();setAutoStatus('payAutoStatus','Auto-Saved ✓',false);return{c,ds,md,a};
 }
+function savePay(sh){clearTimeout(__payAutoTimer);__payAutoTimer=null;const res=commitPay(false);if(!res)return;const{c,ds,md,a}=res;if(a<=0)return alert('रक्कम टाका.');document.getElementById('pAmt').value='';if(sh){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,waPay(c,ds,a,md));}else msg('Payment जमा झाले!');}
 
-function flushAllAutoSaves(){
-  if(__singleAutoTimer){clearTimeout(__singleAutoTimer);__singleAutoTimer=null;commitSingle(true);}
-  if(__payAutoTimer){clearTimeout(__payAutoTimer);__payAutoTimer=null;commitPay(true);}
-  Object.keys(__bulkAutoTimers).forEach(cid=>{clearTimeout(__bulkAutoTimers[cid]);delete __bulkAutoTimers[cid];commitBulkRow(cid);});
-}
-
-function fillBlkGroups(){const sel=document.getElementById('bGroup');if(!sel)return;const prev=sel.value||'ALL';const groups=[...new Set(['Default Group',...customers.map(c=>c.group||'Default Group')])];sel.innerHTML=`<option value="ALL">All Groups</option>`+groups.map(g=>`<option value="${g}">${g}</option>`).join('');if(prev)sel.value=prev;}
+function fillBlkGroups(){const sel=document.getElementById('bGroup');if(!sel)return;const prev=sel.value||'ALL',groups=[...new Set(['Default Group',...customers.map(c=>c.group||'Default Group')])];sel.innerHTML=`<option value="ALL">All Groups</option>`+groups.map(g=>`<option value="${g}">${g}</option>`).join('');if(prev)sel.value=prev;}
 function shiftBlkDate(delta){flushAllAutoSaves();const inp=document.getElementById('bDate');inp.value=shiftIsoDate(inp.value,delta);renBlk();}
 function getFilteredBlkCustomers(){const grp=document.getElementById('bGroup')?.value||'ALL',q=(document.getElementById('bSearch')?.value||'').trim().toLowerCase();return customers.filter(c=>(grp==='ALL'||(c.group||'Default Group')===grp)&&(!q||String(c.name||'').toLowerCase().includes(q)||String(c.phone||'').includes(q)));}
-function fillDefaultJarsBlk(){const list=getFilteredBlkCustomers().filter(c=>blkSelected[c.id]!==false&&c.status!=='Paused');list.forEach(c=>{const dj=Math.max(0,+(c.defaultJars??1));const bf=document.getElementById('bf_'+c.id),be=document.getElementById('be_'+c.id);if(bf)bf.value=dj;if(be)be.value=dj;scheduleBulkAutoSave(c.id);});msg(`${list.length} कस्टमरचे Default Jars भरले!`);}
+function fillDefaultJarsBlk(){const list=getFilteredBlkCustomers().filter(c=>blkSelected[c.id]!==false&&c.status!=='Paused');list.forEach(c=>{const dj=Math.max(0,+(c.defaultJars??1)),bf=document.getElementById('bf_'+c.id),be=document.getElementById('be_'+c.id);if(bf)bf.value=dj;if(be)be.value=dj;scheduleBulkAutoSave(c.id);});msg(`${list.length} कस्टमरचे Default Jars भरले!`);}
 function updateBlkSelCount(){const list=getFilteredBlkCustomers();let cnt=0;list.forEach(c=>{if(blkSelected[c.id]===undefined)blkSelected[c.id]=true;if(blkSelected[c.id])cnt++;});const el=document.getElementById('bSelCnt');if(el)el.innerText=cnt;const allBox=document.getElementById('bSelAll');if(allBox)allBox.checked=(list.length>0&&cnt===list.length);}
 function toggleSelectAllBlk(checked){getFilteredBlkCustomers().forEach(c=>{blkSelected[c.id]=checked;});renBlk();}
 function onBlkCheckChange(id,checked){setFocusCustomer(id);blkSelected[id]=checked;updateBlkSelCount();}
@@ -1501,53 +1070,34 @@ function renBlk(){
     const isDel=isDeliveredOnDate(c.id,dt),alertBadge=hasHighDueOrJarAlert(c)?`<span class="pill p-red">Alert</span>`:'';
     const statusTxt=c.status==='Paused'?`<span class="pill p-org">Paused</span>`:(isDel?`<span class="pill p-grn"><i class="fas fa-check"></i> Delivered (${dayEntry?.f||0} Jar)</span>`:`<span class="pill p-blu">Pending</span>`);
     const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}',event)"><i class="fas fa-phone"></i></button>`:'';
-    return `<div id="blk_card_${c.id}" class="blk-card ${isDel?'done':''}" onclick="setFocusCustomer('${c.id}')"><div class="blk-top"><div style="display:flex;align-items:center;gap:8px;min-width:0">${renderAvatarHtml(c,40)}<div style="min-width:0">${statusTxt} ${alertBadge}<div class="cust-nm">${c.name}</div><div class="cust-ph">${c.phone||''}</div></div></div><div style="display:flex;align-items:center;gap:6px">${callBtn}<input type="checkbox" ${checked} onchange="onBlkCheckChange('${c.id}',this.checked)" style="width:20px;height:20px;cursor:pointer"></div></div><div class="blk-meta"><b>पाणी जार</b> • Balance Jar: <b>${+(c.emptyJars||0)}</b> • Rate: <b>₹${rate}/-</b> • Due: <b style="color:var(--r)">₹${(+(c.balance||0)).toFixed(1)}</b> <span id="bs_${c.id}" style="float:right;font-weight:800;color:#15803d">${autoRow?'Auto-Saved ✓':''}</span></div><div class="blk-controls"><div><span class="blk-ctl-lbl">Delivered (दिलेले जार)</span><div class="tstep"><button type="button" class="tsbtn minus" onclick="setFocusCustomer('${c.id}');stepJar('bf_${c.id}',-1,'${c.id}')">−</button><input type="number" class="tinp" id="bf_${c.id}" value="${autoRow?.f||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="tsbtn" onclick="setFocusCustomer('${c.id}');stepJar('bf_${c.id}',1,'${c.id}')">+</button></div><div class="q-quick"><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',0,'${c.id}')">0</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',1,'${c.id}')">1</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',2,'${c.id}')">2</button></div></div><div><span class="blk-ctl-lbl">Received (रिकामे परत)</span><div class="tstep"><button type="button" class="tsbtn minus" onclick="setFocusCustomer('${c.id}');stepJar('be_${c.id}',-1,'${c.id}')">−</button><input type="number" class="tinp" id="be_${c.id}" value="${autoRow?.e||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="tsbtn" onclick="setFocusCustomer('${c.id}');stepJar('be_${c.id}',1,'${c.id}')">+</button></div><div class="q-quick"><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',0,'${c.id}')">0</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',1,'${c.id}')">1</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',2,'${c.id}')">2</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',document.getElementById('bf_${c.id}').value,'${c.id}')">=Del</button></div></div></div><div class="blk-foot-row"><div class="cash-grp"><span style="font-size:12px;font-weight:800;color:#1e293b">जमा ₹:</span><input type="number" class="tinp" style="width:70px" id="bp_${c.id}" value="${autoRow?.p||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="q-mini" onclick="fillCashDue('${c.id}')">Full</button><select id="bm_${c.id}" class="msel" onchange="scheduleBulkAutoSave('${c.id}')"><option value="Bulk Cash" ${autoRow?.md==='Bulk Online'?'':'selected'}>Cash</option><option value="Bulk Online" ${autoRow?.md==='Bulk Online'?'selected':''}>Online</option></select></div><button type="button" class="btn b-wa b-sm" onclick="shrBlk('${c.id}')"><i class="fab fa-whatsapp"></i> Share</button></div></div>`;
+    return `<div id="blk_card_${c.id}" class="blk-card ${isDel?'done':''}" onclick="setFocusCustomer('${c.id}')"><div class="blk-top"><div style="display:flex;align-items:center;gap:8px;min-width:0">${renderAvatarHtml(c,40)}<div style="min-width:0">${statusTxt} ${alertBadge}<div class="cust-nm">${c.name}</div><div class="cust-ph">${c.phone||''}</div></div></div><div style="display:flex;align-items:center;gap:6px">${callBtn}<input type="checkbox" ${checked} onchange="onBlkCheckChange('${c.id}',this.checked)" style="width:20px;height:20px;cursor:pointer"></div></div><div class="blk-meta"><b>पाणी जार</b> • Balance Jar: <b>${+(c.emptyJars||0)}</b> • Rate: <b>₹${rate}/-</b> • Due: <b style="color:var(--r)">₹${(+(c.balance||0)).toFixed(1)}</b> <span id="bs_${c.id}" style="float:right;font-weight:800;color:#15803d">${autoRow?'Auto-Saved ✓':''}</span></div><div class="blk-controls"><div class="blk-row-box"><span class="blk-ctl-lbl">Delivered (दिलेले जार)</span><div class="tstep"><button type="button" class="tsbtn minus" onclick="setFocusCustomer('${c.id}');stepJar('bf_${c.id}',-1,'${c.id}')">−</button><input type="number" class="tinp" id="bf_${c.id}" value="${autoRow?.f||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="tsbtn" onclick="setFocusCustomer('${c.id}');stepJar('bf_${c.id}',1,'${c.id}')">+</button></div><div class="q-quick"><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',0,'${c.id}')">0</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',1,'${c.id}')">1</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',2,'${c.id}')">2</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',3,'${c.id}')">3</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('bf_${c.id}',5,'${c.id}')">5</button></div></div><div class="blk-row-box"><span class="blk-ctl-lbl">Received (रिकामे परत)</span><div class="tstep"><button type="button" class="tsbtn minus" onclick="setFocusCustomer('${c.id}');stepJar('be_${c.id}',-1,'${c.id}')">−</button><input type="number" class="tinp" id="be_${c.id}" value="${autoRow?.e||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="tsbtn" onclick="setFocusCustomer('${c.id}');stepJar('be_${c.id}',1,'${c.id}')">+</button></div><div class="q-quick"><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',0,'${c.id}')">0</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',1,'${c.id}')">1</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',2,'${c.id}')">2</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',3,'${c.id}')">3</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',5,'${c.id}')">5</button><button type="button" class="q-mini" onclick="setFocusCustomer('${c.id}');setJarVal('be_${c.id}',document.getElementById('bf_${c.id}').value,'${c.id}')">=Del</button></div></div></div><div class="blk-foot-row"><div class="cash-grp"><span style="font-size:12px;font-weight:800;color:#1e293b">जमा ₹:</span><input type="number" class="tinp" style="width:82px;height:38px" id="bp_${c.id}" value="${autoRow?.p||0}" min="0" onfocus="setFocusCustomer('${c.id}')" oninput="scheduleBulkAutoSave('${c.id}')"><button type="button" class="q-mini" onclick="fillCashDue('${c.id}')">Full</button><select id="bm_${c.id}" class="msel" onchange="scheduleBulkAutoSave('${c.id}')"><option value="Bulk Cash" ${autoRow?.md==='Bulk Online'?'':'selected'}>Cash</option><option value="Bulk Online" ${autoRow?.md==='Bulk Online'?'selected':''}>Online</option></select></div><button type="button" class="btn b-wa b-sm" onclick="shrBlk('${c.id}')"><i class="fab fa-whatsapp"></i> Share</button></div></div>`;
   }).join('')||'<div class="box">कस्टमर सापडला नाही.</div>';
   updateBlkSelCount();
 }
 
-function shrBlk(id){
-  commitBulkRow(id);
-  const c=customers.find(x=>x.id===id);if(!c)return;setFocusCustomer(id);
-  const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('bTime')?.value||'morning';
-  const f=Math.max(0,+document.getElementById('bf_'+id)?.value||0),e=Math.max(0,+document.getElementById('be_'+id)?.value||0),p=Math.max(0,+document.getElementById('bp_'+id)?.value||0);
-  logReminderAction(id,'WhatsApp');sendWA(c.phone,waDel(c,ds,tm,f,e,p));
-}
-function saveBlk(){
-  flushAllAutoSaves();
-  const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt);
-  const list=getFilteredBlkCustomers().filter(c=>blkSelected[c.id]!==false);
-  let n=0,lastSavedId=null;
-  list.forEach(c=>{const f=+(document.getElementById('bf_'+c.id)?.value||0),e=+(document.getElementById('be_'+c.id)?.value||0),p=+(document.getElementById('bp_'+c.id)?.value||0);if(f>0||e>0||p>0){lastSavedId=c.id;n++;}});
-  if(n>0){if(lastSavedId)setFocusCustomer(lastSavedId);renPastDel();if(lastSavedId)setTimeout(()=>focusCustomerInDom('blk_card_',lastSavedId),60);msg(`${n} एंट्री (${ds}) Auto-Saved आहेत!`);}
-  else alert('कृपया किमान एका कस्टमरचे जार/रिकामे/रक्कम टाका');
-}
+function shrBlk(id){commitBulkRow(id);const c=customers.find(x=>x.id===id);if(!c)return;setFocusCustomer(id);const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('bTime')?.value||'morning',f=Math.max(0,+document.getElementById('bf_'+id)?.value||0),e=Math.max(0,+document.getElementById('be_'+id)?.value||0),p=Math.max(0,+document.getElementById('bp_'+id)?.value||0);logReminderAction(id,'WhatsApp');sendWA(c.phone,waDel(c,ds,tm,f,e,p));}
+function saveBlk(){flushAllAutoSaves();const dt=document.getElementById('bDate')?.value||iso(),ds=dmy(dt),list=getFilteredBlkCustomers().filter(c=>blkSelected[c.id]!==false);let n=0,lastSavedId=null;list.forEach(c=>{const f=+(document.getElementById('bf_'+c.id)?.value||0),e=+(document.getElementById('be_'+c.id)?.value||0),p=+(document.getElementById('bp_'+c.id)?.value||0);if(f>0||e>0||p>0){lastSavedId=c.id;n++;}});if(n>0){if(lastSavedId)setFocusCustomer(lastSavedId);renPastDel();if(lastSavedId)setTimeout(()=>focusCustomerInDom('blk_card_',lastSavedId),60);msg(`${n} एंट्री (${ds}) Auto-Saved आहेत!`);}else alert('कृपया किमान एका कस्टमरचे जार/रिकामे/रक्कम टाका');}
 function shareBlkByDate(){const dt=document.getElementById('bDate')?.value||iso(),rows=deliveries.filter(x=>x.iso===dt);if(!rows.length)return alert(`${dmy(dt)} तारखेची डिलीवरी नाही.`);let tf=0,te=0,tp=0;const lines=rows.map(x=>{tf+=(+x.f||0);te+=(+x.e||0);tp+=(+x.p||0);return`• ${x.cnm}: जार ${x.f}, रिकामे ${x.e}, जमा ₹${x.p}`;});const recPct=tf>0?Math.min(100,Math.round((te/tf)*100)):0;window.open(`https://wa.me/?text=${encodeURIComponent(`*MAHI WATER FILTER - Summary (${dmy(dt)})*\n\n${lines.join('\n')}\n\nएकूण जार: ${tf} | रिकामे: ${te} (${recPct}%) | जमा: ₹${tp}`)}`,'_blank');}
 
 function shiftPastDate(delta){const inp=document.getElementById('pstDate');inp.value=shiftIsoDate(inp.value,delta);renPastDel();}
-function renPastDel(){const dt=document.getElementById('pstDate')?.value||iso(),tm=document.getElementById('pstTime')?.value||'ALL';const list=deliveries.filter(d=>d.iso===dt&&(tm==='ALL'||d.tm===tm));let tf=0,te=0,tp=0;list.forEach(d=>{tf+=(+d.f||0);te+=(+d.e||0);tp+=(+d.p||0);});const recPct=tf>0?Math.min(100,Math.round((te/tf)*100)):0;document.getElementById('pstSum').innerHTML=`तारीख <b>${dmy(dt)}</b> • नोंदी: <b>${list.length}</b> • दिलेले जार: <b>${tf}</b> • रिकामे: <b>${te}</b> (<b>${recPct}%</b>) • जमा: <b style="color:#15803d">₹${tp.toFixed(1)}</b>`;document.getElementById('pstList').innerHTML=list.map(d=>`<div class="rcard" onclick="if('${d.cid}')setFocusCustomer('${d.cid}');openEditModal('${d.id}')"><div><b>${d.cnm}</b> <span class="pill p-blu">${d.md||'Bulk'}</span> <span class="pill p-org">${roleLabel(d.by||'admin')}</span><br><small>${d.date} • जार: <b>${d.f}</b> • रिकामे: <b>${d.e}</b> • जमा: <b>₹${d.p}</b></small></div><div style="display:flex;gap:4px" onclick="event.stopPropagation()"><button type="button" class="btn b-wa b-sm" onclick="sharePastSingle('${d.id}')"><i class="fab fa-whatsapp"></i></button><button type="button" class="btn b-red b-sm" onclick="delEntry('${d.id}')"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<div class="box">नोंद नाही.</div>';}
+function renPastDel(){const dt=document.getElementById('pstDate')?.value||iso(),tm=document.getElementById('pstTime')?.value||'ALL',list=deliveries.filter(d=>d.iso===dt&&(tm==='ALL'||d.tm===tm));let tf=0,te=0,tp=0;list.forEach(d=>{tf+=(+d.f||0);te+=(+d.e||0);tp+=(+d.p||0);});const recPct=tf>0?Math.min(100,Math.round((te/tf)*100)):0;document.getElementById('pstSum').innerHTML=`तारीख <b>${dmy(dt)}</b> • नोंदी: <b>${list.length}</b> • दिलेले जार: <b>${tf}</b> • रिकामे: <b>${te}</b> (<b>${recPct}%</b>) • जमा: <b style="color:#15803d">₹${tp.toFixed(1)}</b>`;document.getElementById('pstList').innerHTML=list.map(d=>`<div class="rcard" onclick="if('${d.cid}')setFocusCustomer('${d.cid}');openEditModal('${d.id}')"><div><b>${d.cnm}</b> <span class="pill p-blu">${d.md||'Bulk'}</span> <span class="pill p-org">${roleLabel(d.by||'admin')}</span><br><small>${d.date} • जार: <b>${d.f}</b> • रिकामे: <b>${d.e}</b> • जमा: <b>₹${d.p}</b></small></div><div style="display:flex;gap:4px" onclick="event.stopPropagation()"><button type="button" class="btn b-wa b-sm" onclick="sharePastSingle('${d.id}')"><i class="fab fa-whatsapp"></i></button><button type="button" class="btn b-red b-sm" onclick="delEntry('${d.id}')"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<div class="box">नोंद नाही.</div>';}
 function sharePastSingle(id){const d=deliveries.find(x=>x.id===id);if(!d)return;const c=customers.find(x=>x.id===d.cid)||{id:d.cid,name:d.cnm,phone:'',rate:20,prevDue:0,monthBilled:0,balance:0,emptyJars:0};if(c.id)setFocusCustomer(c.id);logReminderAction(c.id,'WhatsApp');sendWA(c.phone,(+d.f===0&&+d.p>0)?waPay(c,d.date,+d.p,d.md||'cash'):waDel(c,d.date,d.tm||'morning',+d.f,+d.e,+d.p));}
 function sharePastDateSummary(){shareBlkByDate();}
 
 function renSummaryDue(){
   const dt=document.getElementById('sdDate')?.value||iso(),dayDels=deliveries.filter(d=>(d.iso||'')===dt||d.date===dmy(dt)),dayExps=expenses.filter(x=>(x.iso||'')===dt||x.dt===dmy(dt));
-  const fSum=dayDels.reduce((s,d)=>s+(+d.f||0),0),eSum=dayDels.reduce((s,d)=>s+(+d.e||0),0),bSum=dayDels.reduce((s,d)=>s+(+d.bl||0),0),pSum=dayDels.reduce((s,d)=>s+(+d.p||0),0),xSum=dayExps.reduce((s,x)=>s+(+x.a||0),0);
-  const recPct=fSum>0?Math.min(100,Math.round((eSum/fSum)*100)):0;
-  const st=getStaffShortageForDate(dt);
+  const fSum=dayDels.reduce((s,d)=>s+(+d.f||0),0),eSum=dayDels.reduce((s,d)=>s+(+d.e||0),0),bSum=dayDels.reduce((s,d)=>s+(+d.bl||0),0),pSum=dayDels.reduce((s,d)=>s+(+d.p||0),0),xSum=dayExps.reduce((s,x)=>s+(+x.a||0),0),recPct=fSum>0?Math.min(100,Math.round((eSum/fSum)*100)):0,st=getStaffShortageForDate(dt);
   document.getElementById('sdDayBox').innerHTML=`<h4 style="color:var(--pd);margin-bottom:6px">Date Summary (${dmy(dt)})</h4><p>दिलेले जार: <b>${fSum}</b> • रिकामे परत: <b>${eSum}</b> • <b>Jar Recovery: ${recPct}%</b></p><p>आजचे बिलिंग: <b>₹${bSum.toFixed(0)}</b> • जमा रक्कम: <b style="color:#15803d">₹${pSum.toFixed(0)}</b></p><p>खर्च: <b style="color:#ea580c">₹${xSum.toFixed(0)}</b> • Handover: <b>₹${(st.hoCash+st.hoOnline).toFixed(0)}</b> • Diff: <b style="color:${Math.abs(st.totalDiff)>0?'#dc2626':'#15803d'}">₹${st.totalDiff.toFixed(0)}</b></p>`;
-  const totDue=customers.reduce((s,c)=>s+(+c.balance||0),0),totJars=customers.reduce((s,c)=>s+(+c.emptyJars||0),0);
-  const dueCusts=customers.filter(c=>(+c.balance||0)>0||hasHighDueOrJarAlert(c)).sort((a,b)=>(+b.balance||0)-(+a.balance||0));
-  document.getElementById('sdDueSummaryBox').innerHTML=`<h4 style="color:var(--r);margin-bottom:6px">Overall Due & Jar Balance</h4><p>एकूण उधारी बाकी: <b style="color:var(--r)">₹${totDue.toFixed(0)}</b></p><p>ग्राहकांकडे शिल्लक जार: <b>${totJars}</b></p>`;
-  document.getElementById('sdDueList').innerHTML=dueCusts.map(c=>{const sp=getCustMonthSplit(c),al=hasHighDueOrJarAlert(c)?`<span class="pill p-red">High Due/Jar</span>`:'';const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="event.stopPropagation();callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call</button>`:'';return`<div class="rcard" style="border-left-color:var(--r)" onclick="openCustDetail('${c.id}')"><div><b>${c.name}</b> ${al}<br><small>जार: ${sp.balanceJar} • Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue} • Last WA: ${getLastReminderLabel(c)}</small></div><div style="text-align:right"><b style="color:var(--r)">₹${sp.totalDue}</b><div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px" onclick="event.stopPropagation()">${callBtn}<button type="button" class="btn b-wa b-sm" onclick="logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDueReminder(customers.find(x=>x.id==='${c.id}')||c))"><i class="fab fa-whatsapp"></i> Remind</button></div></div></div>`;}).join('')||'<div class="box">कोणतीही बाकी नाही.</div>';
+  const totDue=customers.reduce((s,c)=>s+(+c.balance||0),0),totJars=customers.reduce((s,c)=>s+(+c.emptyJars||0),0),dueCusts=customers.filter(c=>(+c.balance||0)>0||hasHighDueOrJarAlert(c)).sort((a,b)=>(+b.balance||0)-(+a.balance||0));
+  document.getElementById('sdDueSummaryBox').innerHTML=`<h4 style="color:var(--r);margin-bottom:6px">Overall Due &amp; Jar Balance</h4><p>एकूण उधारी बाकी: <b style="color:var(--r)">₹${totDue.toFixed(0)}</b></p><p>ग्राहकांकडे शिल्लक जार: <b>${totJars}</b></p>`;
+  document.getElementById('sdDueList').innerHTML=dueCusts.map(c=>{const sp=getCustMonthSplit(c),al=hasHighDueOrJarAlert(c)?`<span class="pill p-red">High Due/Jar</span>`:'',callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="event.stopPropagation();callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call</button>`:'';return`<div class="rcard" style="border-left-color:var(--r)" onclick="openCustDetail('${c.id}')"><div><b>${c.name}</b> ${al}<br><small>जार: ${sp.balanceJar} • Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue} • Last WA: ${getLastReminderLabel(c)}</small></div><div style="text-align:right"><b style="color:var(--r)">₹${sp.totalDue}</b><div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px" onclick="event.stopPropagation()">${callBtn}<button type="button" class="btn b-wa b-sm" onclick="logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDueReminder(customers.find(x=>x.id==='${c.id}')||c))"><i class="fab fa-whatsapp"></i> Remind</button></div></div></div>`;}).join('')||'<div class="box">कोणतीही बाकी नाही.</div>';
 }
+function shareSummaryAndDueWa(){const dt=document.getElementById('sdDate')?.value||iso(),dayDels=deliveries.filter(d=>(d.iso||'')===dt||d.date===dmy(dt)),fSum=dayDels.reduce((s,d)=>s+(+d.f||0),0),eSum=dayDels.reduce((s,d)=>s+(+d.e||0),0),pSum=dayDels.reduce((s,d)=>s+(+d.p||0),0),totDue=customers.reduce((s,c)=>s+(+c.balance||0),0),recPct=fSum>0?Math.min(100,Math.round((eSum/fSum)*100)):0;window.open(`https://wa.me/?text=${encodeURIComponent(`*MAHI WATER FILTER - Summary & Due (${dmy(dt)})*\n\nदिलेले जार: ${fSum} | रिकामे: ${eSum} (${recPct}%)\nआज जमा: ₹${pSum.toFixed(0)}\nएकूण उधारी बाकी: ₹${totDue.toFixed(0)}\n-MAHI WATER FILTER`)}`,'_blank');}
 
-function shareSummaryAndDueWa(){const dt=document.getElementById('sdDate')?.value||iso(),dayDels=deliveries.filter(d=>(d.iso||'')===dt||d.date===dmy(dt));const fSum=dayDels.reduce((s,d)=>s+(+d.f||0),0),eSum=dayDels.reduce((s,d)=>s+(+d.e||0),0),pSum=dayDels.reduce((s,d)=>s+(+d.p||0),0),totDue=customers.reduce((s,c)=>s+(+c.balance||0),0),recPct=fSum>0?Math.min(100,Math.round((eSum/fSum)*100)):0;window.open(`https://wa.me/?text=${encodeURIComponent(`*MAHI WATER FILTER - Summary & Due (${dmy(dt)})*\n\nदिलेले जार: ${fSum} | रिकामे: ${eSum} (${recPct}%)\nआज जमा: ₹${pSum.toFixed(0)}\nएकूण उधारी बाकी: ₹${totDue.toFixed(0)}\n-MAHI WATER FILTER`)}`,'_blank');}
+function renEntriesEdit(){const q=(document.getElementById('eeSearch')?.value||'').trim().toLowerCase(),tp=document.getElementById('eeType')?.value||'ALL',list=deliveries.filter(d=>{const okQ=!q||String(d.cnm||'').toLowerCase().includes(q)||String(d.date||'').includes(q);if(!okQ)return false;if(tp==='DELIVERY')return(+d.f||0)>0||(+d.e||0)>0;if(tp==='PAYMENT')return(+d.p||0)>0&&(+d.f||0)===0;return true;});document.getElementById('eeStats').innerHTML=`एकूण नोंदी: <b>${list.length}</b> (टॅप करून Edit करा)`;document.getElementById('eeList').innerHTML=list.slice(0,80).map(d=>`<div class="rcard" onclick="if('${d.cid}')setFocusCustomer('${d.cid}');openEditModal('${d.id}')"><div><b>${d.cnm}</b> <span class="pill p-blu">${d.date}</span> <span class="pill p-grn">${d.md||'Entry'}</span><br><small>जार: <b>${d.f}</b> • रिकामे: <b>${d.e}</b> • जमा: <b>₹${d.p}</b> • By: ${roleLabel(d.by||'admin')}</small></div><div style="display:flex;gap:4px" onclick="event.stopPropagation()"><button type="button" class="btn b-blue b-sm" onclick="openEditModal('${d.id}')"><i class="fas fa-pen"></i></button><button type="button" class="btn b-red b-sm" onclick="delEntry('${d.id}')"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<div class="box">एंट्री सापडली नाही.</div>';}
+function renStaffRep(){const dt=document.getElementById('srDate')?.value||iso(),sc=document.getElementById('srScope')?.value||'DAY',rows=deliveries.filter(d=>sc==='ALL'||(d.iso||'')===dt||d.date===dmy(dt)),byRole={};rows.forEach(d=>{const r=d.by||'admin';if(!byRole[r])byRole[r]={cnt:0,jars:0,emp:0,amt:0};byRole[r].cnt++;byRole[r].jars+=(+d.f||0);byRole[r].emp+=(+d.e||0);byRole[r].amt+=(+d.p||0);});const totAmt=rows.reduce((s,d)=>s+(+d.p||0),0),totJars=rows.reduce((s,d)=>s+(+d.f||0),0),st=getStaffShortageForDate(dt);document.getElementById('srTotalBox').innerHTML=`एकूण नोंदी: <b>${rows.length}</b> • दिलेले जार: <b>${totJars}</b> • जमा रक्कम: <b style="color:#15803d">₹${totAmt.toFixed(0)}</b> • Handover: <b>₹${(st.hoCash+st.hoOnline).toFixed(0)}</b> • Diff: <b style="color:${Math.abs(st.totalDiff)>0?'#dc2626':'#15803d'}">₹${st.totalDiff.toFixed(0)}</b>`;const keys=Object.keys(byRole);document.getElementById('srCards').innerHTML=keys.length?keys.map(k=>{const s=byRole[k],recPct=s.jars>0?Math.min(100,Math.round((s.emp/s.jars)*100)):0;return`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>${roleLabel(k)}</b><span class="pill p-blu">${s.cnt} Entries</span></div><p style="margin-top:6px;font-size:12px">दिलेले जार: <b>${s.jars}</b> • रिकामे: <b>${s.emp}</b> (<b>${recPct}%</b>) • जमा: <b style="color:#15803d">₹${s.amt.toFixed(0)}</b></p></div>`;}).join(''):'<div class="box">निवडलेल्या कालावधीत Staff नोंद नाही.</div>';}
 
-function renEntriesEdit(){const q=(document.getElementById('eeSearch')?.value||'').trim().toLowerCase(),tp=document.getElementById('eeType')?.value||'ALL';const list=deliveries.filter(d=>{const okQ=!q||String(d.cnm||'').toLowerCase().includes(q)||String(d.date||'').includes(q);if(!okQ)return false;if(tp==='DELIVERY')return(+d.f||0)>0||(+d.e||0)>0;if(tp==='PAYMENT')return(+d.p||0)>0&&(+d.f||0)===0;return true;});document.getElementById('eeStats').innerHTML=`एकूण नोंदी: <b>${list.length}</b> (टॅप करून Edit करा)`;document.getElementById('eeList').innerHTML=list.slice(0,80).map(d=>`<div class="rcard" onclick="if('${d.cid}')setFocusCustomer('${d.cid}');openEditModal('${d.id}')"><div><b>${d.cnm}</b> <span class="pill p-blu">${d.date}</span> <span class="pill p-grn">${d.md||'Entry'}</span><br><small>जार: <b>${d.f}</b> • रिकामे: <b>${d.e}</b> • जमा: <b>₹${d.p}</b> • By: ${roleLabel(d.by||'admin')}</small></div><div style="display:flex;gap:4px" onclick="event.stopPropagation()"><button type="button" class="btn b-blue b-sm" onclick="openEditModal('${d.id}')"><i class="fas fa-pen"></i></button><button type="button" class="btn b-red b-sm" onclick="delEntry('${d.id}')"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<div class="box">एंट्री सापडली नाही.</div>';}
-
-function renStaffRep(){const dt=document.getElementById('srDate')?.value||iso(),sc=document.getElementById('srScope')?.value||'DAY';const rows=deliveries.filter(d=>sc==='ALL'||(d.iso||'')===dt||d.date===dmy(dt));const byRole={};rows.forEach(d=>{const r=d.by||'admin';if(!byRole[r])byRole[r]={cnt:0,jars:0,emp:0,amt:0};byRole[r].cnt++;byRole[r].jars+=(+d.f||0);byRole[r].emp+=(+d.e||0);byRole[r].amt+=(+d.p||0);});const totAmt=rows.reduce((s,d)=>s+(+d.p||0),0),totJars=rows.reduce((s,d)=>s+(+d.f||0),0);const st=getStaffShortageForDate(dt);document.getElementById('srTotalBox').innerHTML=`एकूण नोंदी: <b>${rows.length}</b> • दिलेले जार: <b>${totJars}</b> • जमा रक्कम: <b style="color:#15803d">₹${totAmt.toFixed(0)}</b> • Handover: <b>₹${(st.hoCash+st.hoOnline).toFixed(0)}</b> • Diff: <b style="color:${Math.abs(st.totalDiff)>0?'#dc2626':'#15803d'}">₹${st.totalDiff.toFixed(0)}</b>`;const keys=Object.keys(byRole);document.getElementById('srCards').innerHTML=keys.length?keys.map(k=>{const s=byRole[k],recPct=s.jars>0?Math.min(100,Math.round((s.emp/s.jars)*100)):0;return`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>${roleLabel(k)}</b><span class="pill p-blu">${s.cnt} Entries</span></div><p style="margin-top:6px;font-size:12px">दिलेले जार: <b>${s.jars}</b> • रिकामे: <b>${s.emp}</b> (<b>${recPct}%</b>) • जमा: <b style="color:#15803d">₹${s.amt.toFixed(0)}</b></p></div>`;}).join(''):'<div class="box">निवडलेल्या कालावधीत Staff नोंद नाही.</div>';}
-
-function renInvoice(){const cid=document.getElementById('invCust')?.value,mon=document.getElementById('invMon')?.value||iso().slice(0,7),btype=document.getElementById('invType')?.value||'MONTHLY',gst=document.getElementById('invGst')?.value.trim();const c=customers.find(x=>x.id===cid)||customers[0];if(!c){document.getElementById('invPreview').innerHTML='कस्टमर उपलब्ध नाही.';return;}setFocusCustomer(c.id);const rows=deliveries.filter(d=>d.cid===c.id&&String(d.iso||'').startsWith(mon));const fSum=rows.reduce((s,d)=>s+(+d.f||0),0),pSum=rows.reduce((s,d)=>s+(+d.p||0),0),sp=getCustMonthSplit(c);document.getElementById('invPreview').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3 style="color:var(--pd)">${settings.shopName||'MAHI WATER FILTER'}</h3><small>${btype==='CORPORATE'?'CORPORATE / EVENT CHALLAN':'MONTHLY STATEMENT'} • Month: <b>${mon}</b>${gst?` • ${gst}`:''}</small></div><div style="text-align:right"><small>PhonePe: ${settings.phonepe}</small><br><small>Support: ${settings.support}</small></div></div><hr style="margin:8px 0"><p><b>Customer:</b> ${c.name} (${c.phone||''}) • <b>Rate:</b> ₹${getCustRate(c)}/jar</p><table class="inv-table"><thead><tr><th>Date</th><th>Delivered</th><th>Empty</th><th>Paid (₹)</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${r.date}</td><td>${r.f||0}</td><td>${r.e||0}</td><td>₹${(+(r.p||0)).toFixed(0)}</td></tr>`).join(''):'<tr><td colspan="4">या महिन्यात डिलीवरी नोंद नाही.</td></tr>'}</tbody></table><p>Delivered Jars: <b>${fSum}</b> • Paid in Month: <b>₹${pSum.toFixed(0)}</b> • Empty Jars Held: <b>${sp.balanceJar}</b> • Past Due: <b>₹${sp.pastDue}</b> • Curr Due: <b>₹${sp.currentDue}</b></p><p style="font-size:13.5px;margin-top:4px"><b>Net Total Due: <span style="color:var(--r)">₹${sp.totalDue}</span></b></p>`;}
+function renInvoice(){const cid=document.getElementById('invCust')?.value,mon=document.getElementById('invMon')?.value||iso().slice(0,7),btype=document.getElementById('invType')?.value||'MONTHLY',gst=document.getElementById('invGst')?.value.trim(),c=customers.find(x=>x.id===cid)||customers[0];if(!c){document.getElementById('invPreview').innerHTML='कस्टमर उपलब्ध नाही.';return;}setFocusCustomer(c.id);const rows=deliveries.filter(d=>d.cid===c.id&&String(d.iso||'').startsWith(mon)),fSum=rows.reduce((s,d)=>s+(+d.f||0),0),pSum=rows.reduce((s,d)=>s+(+d.p||0),0),sp=getCustMonthSplit(c);document.getElementById('invPreview').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3 style="color:var(--pd)">${settings.shopName||'MAHI WATER FILTER'}</h3><small>${btype==='CORPORATE'?'CORPORATE / EVENT CHALLAN':'MONTHLY STATEMENT'} • Month: <b>${mon}</b>${gst?` • ${gst}`:''}</small></div><div style="text-align:right"><small>PhonePe: ${settings.phonepe}</small><br><small>Support: ${settings.support}</small></div></div><hr style="margin:8px 0"><p><b>Customer:</b> ${c.name} (${c.phone||''}) • <b>Rate:</b> ₹${getCustRate(c)}/jar</p><table class="inv-table"><thead><tr><th>Date</th><th>Delivered</th><th>Empty</th><th>Paid (₹)</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${r.date}</td><td>${r.f||0}</td><td>${r.e||0}</td><td>₹${(+(r.p||0)).toFixed(0)}</td></tr>`).join(''):'<tr><td colspan="4">या महिन्यात डिलीवरी नोंद नाही.</td></tr>'}</tbody></table><p>Delivered Jars: <b>${fSum}</b> • Paid in Month: <b>₹${pSum.toFixed(0)}</b> • Empty Jars Held: <b>${sp.balanceJar}</b> • Past Due: <b>₹${sp.pastDue}</b> • Curr Due: <b>₹${sp.currentDue}</b></p><p style="font-size:13.5px;margin-top:4px"><b>Net Total Due: <span style="color:var(--r)">₹${sp.totalDue}</span></b></p>`;}
 function shareInvoiceWa(){const cid=document.getElementById('invCust')?.value,mon=document.getElementById('invMon')?.value||iso().slice(0,7),c=customers.find(x=>x.id===cid);if(!c)return;setFocusCustomer(c.id);const sp=getCustMonthSplit(c);logReminderAction(c.id,'WhatsApp');sendWA(c.phone,`*${settings.shopName||'MAHI WATER FILTER'} - Bill (${mon})*\nCustomer: ${c.name}\nशिल्लक जार: ${sp.balanceJar}\nPast Due: ₹${sp.pastDue}\nCurr Due: ₹${sp.currentDue}\nTotal Due: ₹${sp.totalDue}\nPhonePe: ${settings.phonepe}\n-MAHI WATER FILTER`);}
 
 function applyWaTemplate(){const cid=document.getElementById('wmCust')?.value,tpl=document.getElementById('wmTpl')?.value||'due',c=customers.find(x=>x.id===cid)||customers[0];if(!c)return;setFocusCustomer(c.id);document.getElementById('wmPhone').value=c.phone||'';if(tpl==='due')document.getElementById('wmText').value=waDueReminder(c);else if(tpl==='del')document.getElementById('wmText').value=waDel(c,dmy(iso()),'morning',c.defaultJars||1,c.defaultJars||1,0);else if(tpl==='pay')document.getElementById('wmText').value=waPay(c,dmy(iso()),0,'cash');}
@@ -1556,16 +1106,7 @@ function renWaLogs(){document.getElementById('wmLogList').innerHTML=messages.sli
 
 function openEditModal(id){const d=deliveries.find(x=>x.id===id);if(!d)return;if(d.cid)setFocusCustomer(d.cid);activeRec=d;document.getElementById('edId').value=d.id;document.getElementById('edCust').value=d.cnm;document.getElementById('edDate').value=d.iso||iso();document.getElementById('edFill').value=+(d.f||0);document.getElementById('edEmp').value=+(d.e||0);document.getElementById('edPaid').value=+(d.p||0);document.getElementById('edMode').value=d.md||'Offline';document.getElementById('editModal').classList.add('open');}
 function closeEditModal(){document.getElementById('editModal').classList.remove('open');activeRec=null;}
-function saveEditedEntry(shareAfter){
-  if(!activeRec)return;const c=customers.find(x=>x.id===activeRec.cid);
-  const newDt=document.getElementById('edDate').value||activeRec.iso||iso(),newDs=dmy(newDt);
-  const newF=Math.max(0,+document.getElementById('edFill').value||0),newE=Math.max(0,+document.getElementById('edEmp').value||0),newP=Math.max(0,+document.getElementById('edPaid').value||0),newMd=document.getElementById('edMode').value;
-  if(c){setFocusCustomer(c.id);reverseEntryEffects(c,activeRec);applyBillingAndPayment(c,newF*getCustRate(c),newP);c.emptyJars=Math.max(0,(+c.emptyJars||0)+newF-newE);}
-  activeRec.iso=newDt;activeRec.date=newDs;activeRec.f=newF;activeRec.e=newE;activeRec.p=newP;activeRec.md=newMd;if(c)activeRec.bl=newF*getCustRate(c);
-  sync(newDt);if(document.getElementById('pPst')?.style.display==='block')renPastDel();if(document.getElementById('vEntriesEdit')?.classList.contains('act'))renEntriesEdit();
-  if(c&&shareAfter){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,(newF===0&&newP>0)?waPay(c,newDs,newP,newMd):waDel(c,newDs,activeRec.tm||'morning',newF,newE,newP));}else msg('Entry Update झाली!');
-  closeEditModal();
-}
+function saveEditedEntry(shareAfter){if(!activeRec)return;const c=customers.find(x=>x.id===activeRec.cid),newDt=document.getElementById('edDate').value||activeRec.iso||iso(),newDs=dmy(newDt),newF=Math.max(0,+document.getElementById('edFill').value||0),newE=Math.max(0,+document.getElementById('edEmp').value||0),newP=Math.max(0,+document.getElementById('edPaid').value||0),newMd=document.getElementById('edMode').value;if(c){setFocusCustomer(c.id);reverseEntryEffects(c,activeRec);applyBillingAndPayment(c,newF*getCustRate(c),newP);c.emptyJars=Math.max(0,(+c.emptyJars||0)+newF-newE);}activeRec.iso=newDt;activeRec.date=newDs;activeRec.f=newF;activeRec.e=newE;activeRec.p=newP;activeRec.md=newMd;if(c)activeRec.bl=newF*getCustRate(c);sync(newDt);if(document.getElementById('pPst')?.style.display==='block')renPastDel();if(document.getElementById('vEntriesEdit')?.classList.contains('act'))renEntriesEdit();if(c&&shareAfter){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,(newF===0&&newP>0)?waPay(c,newDs,newP,newMd):waDel(c,newDs,activeRec.tm||'morning',newF,newE,newP));}else msg('Entry Update झाली!');closeEditModal();}
 function delEntry(id){if(!confirm('ही नोंद डिलीट करायची का?'))return;const idx=deliveries.findIndex(x=>x.id===id);if(idx<0)return;const d=deliveries[idx],c=customers.find(x=>x.id===d.cid);if(c){setFocusCustomer(c.id);reverseEntryEffects(c,d);}deliveries.splice(idx,1);sync(d.iso||iso());if(document.getElementById('pPst')?.style.display==='block')renPastDel();if(document.getElementById('vEntriesEdit')?.classList.contains('act'))renEntriesEdit();msg('Entry Delete झाली!');}
 
 function addCust(){const n=document.getElementById('cNm').value.trim(),p=document.getElementById('cPh').value.trim();if(!n||!p)return alert('नाव आणि मोबाईल नंबर टाका.');const rate=Math.max(0,+document.getElementById('cRt').value||20),pd=Math.max(0,+document.getElementById('cPd').value||0),pj=Math.max(0,+document.getElementById('cPj').value||0),gr=(document.getElementById('cGr')?.value||'Default Group').trim()||'Default Group',wal=Math.max(0,+document.getElementById('cWal').value||0),newId='c'+Date.now();customers.push({id:newId,name:n,phone:p,rate,prevDue:pd,monthBilled:0,balance:pd,emptyJars:pj,wallet:wal,group:gr,status:'Active',schedule:'Daily',defaultJars:1,productName:'20L Water Jar',securityDeposit:0,photo:'logo.png',reminderLogs:[]});setFocusCustomer(newId);document.getElementById('cNm').value='';document.getElementById('cPh').value='';document.getElementById('cPd').value='0';document.getElementById('cPj').value='0';document.getElementById('cWal').value='0';sync();renCust();msg('Customer जोडला गेला!');}
@@ -1579,24 +1120,11 @@ function renCust(){
   else if(sortMode==='DUE_DESC')filtered.sort((a,b)=>(+b.c.balance||0)-(+a.c.balance||0));
   else if(sortMode==='JAR_DESC')filtered.sort((a,b)=>(+b.c.emptyJars||0)-(+a.c.emptyJars||0));
   document.getElementById('cCnt').innerText=customers.length;
-  document.getElementById('cList').innerHTML=filtered.map(({c,idx})=>{
-    const sp=getCustMonthSplit(c),isDel=isDeliveredOnDate(c.id,todayIso),al=hasHighDueOrJarAlert(c)?`<span class="pill p-red">Alert</span>`:'';
-    const stBadge=c.status==='Paused'?`<span class="pill p-org">Paused</span>`:(isDel?`<span class="pill p-grn"><i class="fas fa-check"></i> Delivered Today</span>`:`<span class="pill p-blu">Pending</span>`);
-    const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}',event)" title="Call ${c.name}"><i class="fas fa-phone"></i></button>`:'';
-    return `<div id="cust_card_${c.id}" class="cust-card ${isDel?'delivered-today':''}" onclick="openCustDetail('${c.id}')"><div class="cust-top"><div class="cust-left">${renderAvatarHtml(c,42)}<div style="min-width:0"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${stBadge} ${al}<span class="cust-nm">${c.name}</span></div><div class="cust-ph">${c.phone||''} • ${c.group||'Default Group'}</div><div class="cust-sub">${c.productName||'20L Water Jar'} • ₹${getCustRate(c)}/jar • Wallet: ₹${+(c.wallet||0)}</div></div></div><div class="cust-order-btns" onclick="event.stopPropagation()">${callBtn}<button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moveCustomerOrder('${c.id}',-1,event)">▲</button><button type="button" class="ord-btn" ${idx===customers.length-1?'disabled':''} onclick="moveCustomerOrder('${c.id}',1,event)">▼</button></div></div><div class="cust-stats"><div class="cstat"><div class="cval">${sp.balanceJar}</div><div class="clbl">Empty Jar</div></div><div class="cstat"><div class="cval">₹${sp.pastDue}</div><div class="clbl">Past Due</div></div><div class="cstat"><div class="cval">₹${sp.currentDue}</div><div class="clbl">Curr Due</div></div><div class="cstat"><div class="cval" style="color:var(--r)">₹${sp.totalDue}</div><div class="clbl">Total Due</div></div></div></div>`;
-  }).join('')||'<div class="box">कोणताही Customer सापडला नाही.</div>';
+  document.getElementById('cList').innerHTML=filtered.map(({c,idx})=>{const sp=getCustMonthSplit(c),isDel=isDeliveredOnDate(c.id,todayIso),al=hasHighDueOrJarAlert(c)?`<span class="pill p-red">Alert</span>`:'',stBadge=c.status==='Paused'?`<span class="pill p-org">Paused</span>`:(isDel?`<span class="pill p-grn"><i class="fas fa-check"></i> Delivered Today</span>`:`<span class="pill p-blu">Pending</span>`),callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}',event)" title="Call ${c.name}"><i class="fas fa-phone"></i></button>`:'';return `<div id="cust_card_${c.id}" class="cust-card ${isDel?'delivered-today':''}" onclick="openCustDetail('${c.id}')"><div class="cust-top"><div class="cust-left">${renderAvatarHtml(c,42)}<div style="min-width:0"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${stBadge} ${al}<span class="cust-nm">${c.name}</span></div><div class="cust-ph">${c.phone||''} • ${c.group||'Default Group'}</div><div class="cust-sub">${c.productName||'20L Water Jar'} • ₹${getCustRate(c)}/jar • Wallet: ₹${+(c.wallet||0)}</div></div></div><div class="cust-order-btns" onclick="event.stopPropagation()">${callBtn}<button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moveCustomerOrder('${c.id}',-1,event)">▲</button><button type="button" class="ord-btn" ${idx===customers.length-1?'disabled':''} onclick="moveCustomerOrder('${c.id}',1,event)">▼</button></div></div><div class="cust-stats"><div class="cstat"><div class="cval">${sp.balanceJar}</div><div class="clbl">Empty Jar</div></div><div class="cstat"><div class="cval">₹${sp.pastDue}</div><div class="clbl">Past Due</div></div><div class="cstat"><div class="cval">₹${sp.currentDue}</div><div class="clbl">Curr Due</div></div><div class="cstat"><div class="cval" style="color:var(--r)">₹${sp.totalDue}</div><div class="clbl">Total Due</div></div></div></div>`;}).join('')||'<div class="box">कोणताही Customer सापडला नाही.</div>';
 }
 
-function openCustDetail(id){setFocusCustomer(id,'cust_card_'+id);go('vCustDetail');}
-function openSubModal(id){
-  const c=customers.find(x=>x.id===activeCustId);
-  if(id==='mProfile'&&c){pendingPhotoData=null;document.getElementById('prName').value=c.name||'';document.getElementById('prPhone').value=c.phone||'';document.getElementById('prGroup').value=c.group||'Default Group';document.getElementById('prWallet').value=+(c.wallet||0);document.getElementById('prStatus').value=c.status||'Active';document.getElementById('prSched').value=c.schedule||'Daily';document.getElementById('prDefJar').value=c.defaultJars??1;}
-  else if(id==='mProducts'&&c){document.getElementById('pdName').value=c.productName||'20L Water Jar';document.getElementById('pdRate').value=getCustRate(c);}
-  else if(id==='mOpeningAmt'&&c){document.getElementById('oaPast').value=+(c.prevDue||0);}
-  else if(id==='mOpeningDel'&&c){document.getElementById('odJars').value=+(c.emptyJars||0);}
-  else if(id==='mDeposit'&&c){document.getElementById('sdAmt').value=+(c.securityDeposit||0);}
-  document.getElementById(id).classList.add('open');
-}
+function openCustDetail(id){setFocusCustomer(id);go('vCustDetail');}
+function openSubModal(id){const c=customers.find(x=>x.id===activeCustId);if(id==='mProfile'&&c){pendingPhotoData=null;document.getElementById('prName').value=c.name||'';document.getElementById('prPhone').value=c.phone||'';document.getElementById('prGroup').value=c.group||'Default Group';document.getElementById('prWallet').value=+(c.wallet||0);document.getElementById('prStatus').value=c.status||'Active';document.getElementById('prSched').value=c.schedule||'Daily';document.getElementById('prDefJar').value=c.defaultJars??1;}else if(id==='mProducts'&&c){document.getElementById('pdName').value=c.productName||'20L Water Jar';document.getElementById('pdRate').value=getCustRate(c);}else if(id==='mOpeningAmt'&&c){document.getElementById('oaPast').value=+(c.prevDue||0);}else if(id==='mOpeningDel'&&c){document.getElementById('odJars').value=+(c.emptyJars||0);}else if(id==='mDeposit'&&c){document.getElementById('sdAmt').value=+(c.securityDeposit||0);}document.getElementById(id).classList.add('open');}
 function closeSubModal(id){document.getElementById(id).classList.remove('open');}
 function handlePhotoPick(ev){const file=ev?.target?.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),maxW=240,scale=Math.min(1,maxW/(img.width||maxW));canvas.width=Math.max(1,Math.round((img.width||maxW)*scale));canvas.height=Math.max(1,Math.round((img.height||maxW)*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);pendingPhotoData=canvas.toDataURL('image/jpeg',0.72);};img.src=reader.result;};reader.readAsDataURL(file);}
 function saveCustomerProfile(){const c=customers.find(x=>x.id===activeCustId);if(!c)return;const nm=document.getElementById('prName').value.trim(),ph=document.getElementById('prPhone').value.trim();if(!nm||!ph)return alert('नाव आणि मोबाईल नंबर आवश्यक आहे.');c.name=nm;c.phone=ph;c.group=(document.getElementById('prGroup').value||'Default Group').trim()||'Default Group';c.wallet=Math.max(0,+document.getElementById('prWallet').value||0);c.status=document.getElementById('prStatus').value;c.schedule=document.getElementById('prSched').value;c.defaultJars=Math.max(0,+document.getElementById('prDefJar').value||0);if(pendingPhotoData)c.photo=pendingPhotoData;setFocusCustomer(c.id);sync();closeSubModal('mProfile');renCustDetail();msg('Profile Update झाले!');}
@@ -1605,28 +1133,12 @@ function saveOpeningAmount(){const c=customers.find(x=>x.id===activeCustId);if(!
 function saveOpeningDelivery(){const c=customers.find(x=>x.id===activeCustId);if(!c)return;c.emptyJars=Math.max(0,+document.getElementById('odJars').value||0);setFocusCustomer(c.id);sync();closeSubModal('mOpeningDel');renCustDetail();msg('Balance Jar Update झाले!');}
 function saveSecurityDeposit(){const c=customers.find(x=>x.id===activeCustId);if(!c)return;c.securityDeposit=Math.max(0,+document.getElementById('sdAmt').value||0);setFocusCustomer(c.id);sync();closeSubModal('mDeposit');renCustDetail();msg('Deposit Update झाले!');}
 function deleteCurrentCustomer(){const c=customers.find(x=>x.id===activeCustId);if(!c)return;if(!confirm(`${c.name} यांना डिलीट करायचे का?`))return;customers=customers.filter(x=>x.id!==activeCustId);activeCustId=null;lastFocusCustId=null;sync();go('vCust');msg('Customer Delete झाला!');}
-function renCustDetail(){
-  const c=customers.find(x=>x.id===activeCustId)||customers[0];if(!c)return;setFocusCustomer(c.id);const sp=getCustMonthSplit(c);
-  const callBtn=c.phone?`<button type="button" class="btn b-call b-sm" style="margin-top:6px" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call Customer</button>`:'';
-  document.getElementById('custDetailBody').innerHTML=`<div class="det-hero"><span class="det-ribbon ${c.status==='Paused'?'off':''}">${c.status||'Active'}</span><div style="display:flex;align-items:center;gap:10px">${renderAvatarHtml(c,50)}<div><div style="font-size:15px;font-weight:800">${c.name}</div><div style="font-size:12px;color:var(--m)">${c.phone||''} • ${c.group||'Default Group'}</div><div style="font-size:11px;color:var(--pd);font-weight:700;margin-top:2px">Wallet: ₹${+(c.wallet||0)} • Deposit: ₹${+(c.securityDeposit||0)} • Last WA: ${getLastReminderLabel(c)}</div>${callBtn}</div></div><div class="cust-stats"><div class="cstat"><div class="cval">${sp.balanceJar}</div><div class="clbl">Empty Jar</div></div><div class="cstat"><div class="cval">₹${sp.pastDue}</div><div class="clbl">Past Due</div></div><div class="cstat"><div class="cval">₹${sp.currentDue}</div><div class="clbl">Curr Due</div></div><div class="cstat"><div class="cval" style="color:var(--r)">₹${sp.totalDue}</div><div class="clbl">Total Due</div></div></div></div><div class="sub-row" onclick="openSubModal('mProfile')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-id-card"></i></div><div><div class="sub-title">Profile, Wallet & Schedule</div><div class="sub-desc">${c.schedule||'Daily'} • Default ${c.defaultJars??1} Jar • Wallet ₹${+(c.wallet||0)}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mProducts')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-tags"></i></div><div><div class="sub-title">Product & Rate</div><div class="sub-desc">${c.productName||'20L Water Jar'} • ₹${getCustRate(c)}/jar</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mOpeningAmt')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-indian-rupee-sign"></i></div><div><div class="sub-title">Opening Past Due</div><div class="sub-desc">Past Due: ₹${sp.pastDue}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mOpeningDel')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-bottle-water"></i></div><div><div class="sub-title">Balance Jar</div><div class="sub-desc">Empty Jars: ${sp.balanceJar}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mDeposit')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-shield-halved"></i></div><div><div class="sub-title">Security Deposit</div><div class="sub-desc">₹${+(c.securityDeposit||0)}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><button type="button" class="btn b-red" style="margin-top:4px" onclick="deleteCurrentCustomer()"><i class="fas fa-trash"></i> Delete Customer</button>`;
-  const rows=deliveries.filter(d=>d.cid===c.id).slice(0,15);
-  document.getElementById('custLedgerBox').innerHTML=rows.map(d=>`<div class="rcard" onclick="openEditModal('${d.id}')"><div><b>${d.date}</b> <span class="pill p-blu">${d.md||'Entry'}</span><br><small>जार: <b>${d.f||0}</b> • रिकामे: <b>${d.e||0}</b> • जमा: <b>₹${d.p||0}</b></small></div><i class="fas fa-pen" style="color:#64748b"></i></div>`).join('')||'<div class="box">कोणतेही व्यवहार नाहीत.</div>';
-}
+function renCustDetail(){const c=customers.find(x=>x.id===activeCustId)||customers[0];if(!c)return;setFocusCustomer(c.id);const sp=getCustMonthSplit(c),callBtn=c.phone?`<button type="button" class="btn b-call b-sm" style="margin-top:6px" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i> Call Customer</button>`:'';document.getElementById('custDetailBody').innerHTML=`<div class="det-hero"><span class="det-ribbon ${c.status==='Paused'?'off':''}">${c.status||'Active'}</span><div style="display:flex;align-items:center;gap:10px">${renderAvatarHtml(c,50)}<div><div style="font-size:15px;font-weight:800">${c.name}</div><div style="font-size:12px;color:var(--m)">${c.phone||''} • ${c.group||'Default Group'}</div><div style="font-size:11px;color:var(--pd);font-weight:700;margin-top:2px">Wallet: ₹${+(c.wallet||0)} • Deposit: ₹${+(c.securityDeposit||0)} • Last WA: ${getLastReminderLabel(c)}</div>${callBtn}</div></div><div class="cust-stats"><div class="cstat"><div class="cval">${sp.balanceJar}</div><div class="clbl">Empty Jar</div></div><div class="cstat"><div class="cval">₹${sp.pastDue}</div><div class="clbl">Past Due</div></div><div class="cstat"><div class="cval">₹${sp.currentDue}</div><div class="clbl">Curr Due</div></div><div class="cstat"><div class="cval" style="color:var(--r)">₹${sp.totalDue}</div><div class="clbl">Total Due</div></div></div></div><div class="sub-row" onclick="openSubModal('mProfile')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-id-card"></i></div><div><div class="sub-title">Profile, Wallet &amp; Schedule</div><div class="sub-desc">${c.schedule||'Daily'} • Default ${c.defaultJars??1} Jar • Wallet ₹${+(c.wallet||0)}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mProducts')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-tags"></i></div><div><div class="sub-title">Product &amp; Rate</div><div class="sub-desc">${c.productName||'20L Water Jar'} • ₹${getCustRate(c)}/jar</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mOpeningAmt')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-indian-rupee-sign"></i></div><div><div class="sub-title">Opening Past Due</div><div class="sub-desc">Past Due: ₹${sp.pastDue}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mOpeningDel')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-bottle-water"></i></div><div><div class="sub-title">Balance Jar</div><div class="sub-desc">Empty Jars: ${sp.balanceJar}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><div class="sub-row" onclick="openSubModal('mDeposit')"><div class="sub-left"><div class="sub-ico"><i class="fas fa-shield-halved"></i></div><div><div class="sub-title">Security Deposit</div><div class="sub-desc">₹${+(c.securityDeposit||0)}</div></div></div><i class="fas fa-chevron-right" style="color:#94a3b8"></i></div><button type="button" class="btn b-red" style="margin-top:4px" onclick="deleteCurrentCustomer()"><i class="fas fa-trash"></i> Delete Customer</button>`;const rows=deliveries.filter(d=>d.cid===c.id).slice(0,15);document.getElementById('custLedgerBox').innerHTML=rows.map(d=>`<div class="rcard" onclick="openEditModal('${d.id}')"><div><b>${d.date}</b> <span class="pill p-blu">${d.md||'Entry'}</span><br><small>जार: <b>${d.f||0}</b> • रिकामे: <b>${d.e||0}</b> • जमा: <b>₹${d.p||0}</b></small></div><i class="fas fa-pen" style="color:#64748b"></i></div>`).join('')||'<div class="box">कोणतेही व्यवहार नाहीत.</div>';}
 function shareMonthlyStatement(){const c=customers.find(x=>x.id===activeCustId);if(!c)return;const sp=getCustMonthSplit(c);logReminderAction(c.id,'WhatsApp');sendWA(c.phone,`*${settings.shopName||'MAHI WATER FILTER'} - Statement*\n\nCustomer: ${c.name}\nशिल्लक जार: ${sp.balanceJar}\nPast Due: ₹${sp.pastDue}\nCurr Due: ₹${sp.currentDue}\nTotal Due: ₹${sp.totalDue}\nPhonePe: ${settings.phonepe}\n-MAHI WATER FILTER`);}
 
 function renDue(){const l=customers.filter(c=>(+c.balance||0)>0).sort((a,b)=>(+b.balance||0)-(+a.balance||0));document.getElementById('dueList').innerHTML=l.map(c=>{const sp=getCustMonthSplit(c),callBtn=c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}',event)"><i class="fas fa-phone"></i> Call</button>`:'';return`<div class="rcard" style="border-left-color:var(--r)" onclick="openCustDetail('${c.id}')"><div style="display:flex;align-items:center;gap:8px">${renderAvatarHtml(c,38)}<div><b>${c.name}</b><br><small>जार: ${sp.balanceJar} • Past: ₹${sp.pastDue} • Curr: ₹${sp.currentDue} • WA: ${getLastReminderLabel(c)}</small></div></div><div style="text-align:right"><b style="color:var(--r);font-size:14px">₹${sp.totalDue}</b><div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px" onclick="event.stopPropagation()">${callBtn}<button type="button" class="btn b-wa b-sm" onclick="setFocusCustomer('${c.id}');logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDueReminder(customers.find(x=>x.id==='${c.id}')||c))"><i class="fab fa-whatsapp"></i> Remind</button></div></div></div>`;}).join('')||'<div class="box">कोणतीही उधारी बाकी नाही.</div>';}
 function shareAllDueSummary(){const l=customers.filter(c=>(+c.balance||0)>0);if(!l.length)return alert('कोणतीही बाकी नाही.');let tot=0;const lines=l.map(c=>{const sp=getCustMonthSplit(c);tot+=sp.rawTotal;return`• ${c.name}: ₹${sp.totalDue} (Past: ₹${sp.pastDue}, Curr: ₹${sp.currentDue}, जार: ${sp.balanceJar})`;});window.open(`https://wa.me/?text=${encodeURIComponent(`*MAHI WATER FILTER - Due List*\n\n${lines.join('\n')}\n\nएकूण बाकी: ₹${tot.toFixed(1)}`)}`,'_blank');}
 
-function savePay(sh){
-  clearTimeout(__payAutoTimer);__payAutoTimer=null;
-  const res=commitPay(false);
-  if(!res)return;
-  const {c,ds,md,a}=res;
-  if(a<=0)return alert('रक्कम टाका.');
-  document.getElementById('pAmt').value='';
-  if(sh){logReminderAction(c.id,'WhatsApp');sendWA(c.phone,waPay(c,ds,a,md));}
-  else msg('Payment जमा झाले!');
-}
 function renPayHist(){const selCid=document.getElementById('phCust')?.value||'ALL';if(selCid&&selCid!=='ALL')setFocusCustomer(selCid);const pays=deliveries.filter(d=>(+d.p||0)>0&&(selCid==='ALL'||d.cid===selCid));let cashSum=0,onlineSum=0;pays.forEach(d=>{if(/online|phonepe/i.test(d.md||''))onlineSum+=(+d.p||0);else cashSum+=(+d.p||0);});document.getElementById('phSummary').innerHTML=`एकूण जमा: <b style="color:#15803d">₹${(cashSum+onlineSum).toFixed(1)}</b> • Cash: <b>₹${cashSum.toFixed(1)}</b> • Online: <b>₹${onlineSum.toFixed(1)}</b>`;document.getElementById('phList').innerHTML=pays.map(d=>`<div class="rcard" style="border-left-color:#16a34a" onclick="if('${d.cid}')setFocusCustomer('${d.cid}');openEditModal('${d.id}')"><div><b>${d.cnm}</b> <span class="pill p-grn">${d.md||'cash'}</span><br><small>${d.date}</small></div><b style="color:#15803d">₹${(+d.p).toFixed(1)}</b></div>`).join('')||'<div class="box">Payment नोंद नाही.</div>';}
 
 function addLd(){const l=+document.getElementById('lIn').value||0,u=+document.getElementById('uIn').value||0,dmg=+document.getElementById('dmgIn').value||0;loads.unshift({id:'l'+Date.now(),iso:iso(),dt:dmy(iso()),l,u,dmg});sync();renLd();msg('Stock Entry सेव झाली!');}
@@ -1647,7 +1159,7 @@ function importBackupJson(ev){const f=ev?.target?.files?.[0];if(!f)return;savePr
 function exportCustomersCsv(){const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;const lines=['Name,Phone,Group,Rate,EmptyJars,Wallet,PastDue,CurrentDue,TotalDue,LastReminder'];customers.forEach(c=>{const sp=getCustMonthSplit(c);lines.push([esc(c.name),esc(c.phone),esc(c.group||'Default Group'),getCustRate(c),+(c.emptyJars||0),+(c.wallet||0),sp.pastDue,sp.currentDue,sp.totalDue,esc(getLastReminderLabel(c))].join(','));});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'}));a.download=`mahi-customers-${iso()}.csv`;document.body.appendChild(a);a.click();a.remove();msg('Customers CSV Download झाली!');}
 function createNewShopBuyer(){const sid=(document.getElementById('nbId').value||'').trim().replace(/[^a-zA-Z0-9_-]/g,'_'),sname=(document.getElementById('nbName').value||'').trim(),apin=(document.getElementById('nbPin').value||'1234').trim(),st1=(document.getElementById('nbSt1').value||'1111').trim(),st2=(document.getElementById('nbSt2').value||'2222').trim();if(!sid||!sname)return alert('Shop ID आणि Shop Name टाका.');settings.shopId=sid;settings.shopName=sname;settings.pins={admin:apin,staff1:st1,staff2:st2};sync();updateRoleUI();closeSubModal('mNewBuyer');msg(`नवीन Shop "${sname}" तयार झाले!`);}
 
-const I18N={mr:{d1:'1. Dashboard',d2:'2. My Business',sd:'आज दिलेले जार',se:'रिकामे जार परत',sc:'आज जमा रक्कम',su:'एकूण उधारी बाकी'},hi:{d1:'1. डैशबोर्ड',d2:'2. मेरा बिज़नेस',sd:'आज दिए गए जार',se:'खाली जार वापस',sc:'आज जमा राशि',su:'कुल उधारी बाकी'},en:{d1:'1. Dashboard',d2:'2. My Business',sd:'Jars Delivered',se:'Empty Returned',sc:'Collected Today',su:'Total Due'}};
+const I18N={mr:{d1:'1. Dashboard',d2:'2. My Business',sd:'आज दिलेले जार',se:'रिकामे जार परत',sc:'आज जमा रक्कम',su:'एकूण उधारी बाकी'},hi:{d1:'1. डैशबोर्ड',d2:'2. मेरा बिज़नेस',sd:'आज दिए गए जार',se:'खाली जार वापस',sc:'आज जमा राशि',su:'कुल बकाया उधारी'},en:{d1:'1. Dashboard',d2:'2. My Business',sd:'Jars Delivered',se:'Empty Returned',sc:'Collected Today',su:'Total Due'}};
 function setLang(){const l=document.getElementById('langSel').value||'mr',m=I18N[l]||I18N.mr;document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(m[k])el.innerText=m[k];});}
 
 let deferredInstallPrompt=null;
@@ -1658,14 +1170,12 @@ function renPeriodSettlement(daysWindow=7){
   const box=document.getElementById('periodSummaryBox');if(!box)return;
   const endDt=new Date(iso()+'T23:59:59'),startDt=new Date(endDt.getTime()-(daysWindow-1)*86400000),startIso=startDt.toISOString().slice(0,10);
   const winRows=deliveries.filter(d=>(d.iso||'')>=startIso&&(d.iso||'')<=iso());
-  const jars=winRows.reduce((s,d)=>s+(+d.f||0),0),emptyRet=winRows.reduce((s,d)=>s+(+d.e||0),0),billed=winRows.reduce((s,d)=>s+(+d.bl||0),0),paid=winRows.reduce((s,d)=>s+(+d.p||0),0);
-  const recPct=jars>0?Math.min(100,Math.round((emptyRet/jars)*100)):0;
+  const jars=winRows.reduce((s,d)=>s+(+d.f||0),0),emptyRet=winRows.reduce((s,d)=>s+(+d.e||0),0),billed=winRows.reduce((s,d)=>s+(+d.bl||0),0),paid=winRows.reduce((s,d)=>s+(+d.p||0),0),recPct=jars>0?Math.min(100,Math.round((emptyRet/jars)*100)):0;
   box.innerHTML=`<h4 style="color:var(--pd);margin-bottom:6px">${daysWindow}-Day Settlement Summary (${dmy(startIso)} – ${dmy(iso())})</h4><p style="font-size:12px">Delivered: <b>${jars}</b> • Empty Returned: <b>${emptyRet}</b> (<b>${recPct}%</b>)</p><p style="font-size:12px;margin-top:4px">Billed: <b>₹${billed.toFixed(0)}</b> • Collected: <b style="color:#15803d">₹${paid.toFixed(0)}</b></p>`;
 }
 
 const pinEl=document.getElementById('pinInp');
 if(pinEl)pinEl.addEventListener('keypress',e=>{if(e.key==='Enter')doLogin();});
-
 (()=>{const qLen=loadPendingSyncQueue().length;if(qLen>0)updateSyncStatusBadge('pending',`Offline Queue (${qLen})`);else if(!navigator.onLine)updateSyncStatusBadge('offline','Offline Mode');})();
 </script>
 </body>
