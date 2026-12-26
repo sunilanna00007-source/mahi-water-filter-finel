@@ -843,7 +843,7 @@ let role = 'admin', activeCustId = null, lastFocusCustId = localStorage.getItem(
 const custScrollPos = {}; let custFilterMode = 'ALL', geoWatchId = null, activeRec = null, pendingPhotoData = null, blkSelected = {};
 
 /* Voice State */
-let voiceRec = null, voiceListening = false, pendingVoiceSlots = null, lastVoiceSnapshot = null, lastVoiceFingerprint = '';
+let voiceRec = null, voiceListening = false, pendingVoiceSlots = null, lastVoiceSnapshot = null;
 
 /* Swipe Deck Helpers */
 let activeSwipePage = 0;
@@ -952,12 +952,14 @@ function updateSyncStatusBadge(state,detailText){
 }
 function queueCloudSnapshot(entryIso,reason){
   const q=loadPendingSyncQueue();
-  q.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),entryIso:entryIso||iso(),queuedAtMs:Date.now(),reason:reason||'offline',payload:{customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date().toISOString(),updatedAtMs:lastSavedAtMs}});
+  q.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),entryIso:entryIso||iso(),queuedAtMs:lastSavedAtMs||Date.now(),reason:reason||'offline',payload:{customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date().toISOString(),updatedAtMs:lastSavedAtMs}});
   savePendingSyncQueue(q);
   updateSyncStatusBadge('pending',`Offline Queue (${q.length})`);
 }
 function sync(entryIso){
-  savePreSyncSnapshot(); lastSavedAtMs=Date.now(); savLoc();
+  savePreSyncSnapshot();
+  lastSavedAtMs = Math.max(Date.now(), (Number(lastSavedAtMs)||0) + 1);
+  savLoc();
   refreshMirrorAndDashboard(entryIso || deliveries[0]?.iso || iso());
   if(!db){queueCloudSnapshot(entryIso,'no_db');return;}
   if(!navigator.onLine){queueCloudSnapshot(entryIso,'offline');msg('Offline entry saved! Internet aane par auto-sync hoga.');return;}
@@ -966,20 +968,30 @@ function sync(entryIso){
 async function flushPendingSyncQueue(latestEntryIso){
   if(!db||!navigator.onLine||isFlushingQueue)return;
   isFlushingQueue=true; isSavingCloud=true;
+  let hadQueued=false;
   try{
     const q=loadPendingSyncQueue();
-    const latestDoc={customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date().toISOString(),updatedAtMs:Math.max(lastSavedAtMs,q.length?q[q.length-1].queuedAtMs:0)};
+    hadQueued=q.length>0;
+    const commitMs=Math.max(lastSavedAtMs,hadQueued?Number(q[q.length-1].queuedAtMs||0):0);
+    lastSavedAtMs=Math.max(lastSavedAtMs,commitMs);
+    const latestDoc={customers,deliveries,messages,loads,expenses,handovers,events,staffLocations,settings,updatedAt:new Date(lastSavedAtMs).toISOString(),updatedAtMs:lastSavedAtMs};
     await db.collection('mahi_app_data').doc('main_store').set(latestDoc,{merge:true});
     savePendingSyncQueue([]);
+    savLoc();
     updateSyncStatusBadge('online','Firebase Live Synced');
-    if(q.length>0){msg(`${q.length} offline change(s) cloud par sync ho gaye!`);refreshMirrorAndDashboard(latestEntryIso||iso());}
+    if(hadQueued){msg(`${q.length} offline change(s) cloud par sync ho gaye!`);refreshMirrorAndDashboard(latestEntryIso||iso());}
   }catch(err){queueCloudSnapshot(latestEntryIso,'retry_failed');}
-  finally{setTimeout(()=>{isSavingCloud=false;isFlushingQueue=false;},500);}
+  finally{isSavingCloud=false;isFlushingQueue=false;}
 }
 window.addEventListener('online',()=>{updateSyncStatusBadge('pending','Online - Syncing...');flushPendingSyncQueue();});
 window.addEventListener('offline',()=>{const qLen=loadPendingSyncQueue().length;updateSyncStatusBadge('offline',qLen?`Offline (${qLen} queued)`:'Offline Mode');});
+window.addEventListener('pagehide',()=>{
+  flushAllAutoSaves();
+  savLoc();
+  queueCloudSnapshot(iso(),'pagehide_guard');
+});
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='hidden') flushAllAutoSaves();
+  if(document.visibilityState==='hidden'){flushAllAutoSaves();savLoc();}
   if(document.visibilityState==='visible'&&navigator.onLine&&loadPendingSyncQueue().length>0)flushPendingSyncQueue();
 });
 
@@ -1187,12 +1199,14 @@ function savePins(){if(role!=='admin')return alert('केवळ Admin PIN ब�
 function resetDefaultPins(){if(role!=='admin')return alert('केवळ Admin PIN बदलू शकतो!');if(!confirm('Default PINs करायचे का?'))return;settings.pins={...DEFAULT_PINS};sync();renderPinManagerUI();msg('Default PINs सेट झाले!');}
 
 function applyCloudDocData(d){
-  if(!d||loadPendingSyncQueue().length>0||isFlushingQueue)return;
+  if(!d||isSavingCloud||isFlushingQueue||loadPendingSyncQueue().length>0)return;
   const remoteMs=Number(d.updatedAtMs||(d.updatedAt?Date.parse(d.updatedAt):0)||0);
+  if(lastSavedAtMs>remoteMs+2000)return;
   const hasLocalNewer=lastSavedAtMs>remoteMs+1500;
   const localTotalCount=deliveries.length+expenses.length+loads.length;
   const remoteTotalCount=(d.deliveries||[]).length+(d.expenses||[]).length+(d.loads||[]).length;
   if(hasLocalNewer&&localTotalCount>0&&remoteTotalCount===0)return;
+  if(Array.isArray(d.deliveries)&&d.deliveries.length<deliveries.length&&lastSavedAtMs>=remoteMs)return;
   if(Array.isArray(d.customers)&&d.customers.length>0)customers=d.customers.map(c=>({...c,rate:getCustRate(c),wallet:+(c.wallet||0),prevDue:Math.max(0,+(c.prevDue||0)),monthBilled:Math.max(0,+(c.monthBilled||0))}));
   if(Array.isArray(d.deliveries))deliveries=d.deliveries;if(Array.isArray(d.messages))messages=d.messages;
   if(Array.isArray(d.loads))loads=d.loads;if(Array.isArray(d.expenses))expenses=d.expenses;
@@ -1204,7 +1218,7 @@ function applyCloudDocData(d){
   if(document.getElementById('vLiveLoc')?.classList.contains('act'))renLiveLoc();
 }
 function pullCloudNow(){if(!db)return alert('Firebase उपलब्ध नाही.');savePreSyncSnapshot();db.collection('mahi_app_data').doc('main_store').get().then(doc=>{if(doc.exists){lastSavedAtMs=0;applyCloudDocData(doc.data());msg('Cloud वरून डेटा Sync झाला!');}else alert('Cloud वर डेटा सापडला नाही.');}).catch(()=>alert('Cloud Sync अयशस्वी.'));}
-if(db){db.collection('mahi_app_data').doc('main_store').onSnapshot(doc=>{if(isSavingCloud||isFlushingQueue)return;if(doc.exists){applyCloudDocData(doc.data());const qLen=loadPendingSyncQueue().length;updateSyncStatusBadge(qLen?'pending':'online',qLen?`Offline Queue (${qLen})`:'Firebase Live Synced');}else{updateSyncStatusBadge('online','Cloud Ready');}},()=>{updateSyncStatusBadge('offline','Local Mode');});}
+if(db){db.collection('mahi_app_data').doc('main_store').onSnapshot(doc=>{if(isSavingCloud||isFlushingQueue||loadPendingSyncQueue().length>0)return;if(doc.exists){applyCloudDocData(doc.data());updateSyncStatusBadge('online','Firebase Live Synced');}else{updateSyncStatusBadge('online','Cloud Ready');}},()=>{updateSyncStatusBadge('offline','Local Mode');});}
 
 function startLiveLocation(){
   if(!navigator.geolocation)return alert('GPS उपलब्ध नाही.');
