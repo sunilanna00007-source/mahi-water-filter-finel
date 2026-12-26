@@ -148,6 +148,11 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:14px}
 .modal-bg.open{display:flex}
 .modal-card{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:16px;max-height:88vh;overflow-y:auto}
+.voice-picker-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.voice-picker-item{width:100%;text-align:left;border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.voice-modal-sub{font-size:11.5px;color:#475569;margin:6px 0 8px;background:#f1f5f9;padding:7px 9px;border-radius:8px}
+#voiceUndoBar{position:fixed;bottom:64px;left:12px;right:12px;background:#0f172a;color:#fff;border-radius:10px;padding:9px 12px;display:none;align-items:center;justify-content:space-between;gap:8px;z-index:850;font-size:12px}
+#voiceUndoBar.show{display:flex}
 
 .bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 0;z-index:60}
 .nbtn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748b;font-size:10.5px;font-weight:700;cursor:pointer;padding:3px 0}
@@ -183,7 +188,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 
 @media print{
   body{background:#fff;padding:0}
-  .topbar,.bnav,#toast,#login,.no-print,.swipe-nav{display:none!important}
+  .topbar,.bnav,#toast,#login,#voiceUndoBar,.no-print,.swipe-nav{display:none!important}
   #vInvoice{display:block!important}
 }
 </style>
@@ -191,6 +196,7 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
 <body>
 
 <div id="toast"></div>
+<div id="voiceUndoBar"><span id="voiceUndoText">Voice entry saved.</span><button type="button" class="btn b-org b-sm" onclick="undoLastVoiceEntry()">Undo</button></div>
 
 <div id="login">
   <div class="lbox">
@@ -200,6 +206,21 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     <div class="fg"><input type="password" id="pinInp" class="inp" placeholder="PIN टाका (Default: 1234)" maxlength="8"></div>
     <button type="button" class="btn b-blue" onclick="doLogin()"><i class="fas fa-right-to-bracket"></i> Login</button>
     <button type="button" class="btn b-outline" style="margin-top:8px" onclick="openSubModal('mNewBuyer')"><i class="fas fa-store"></i> New Shop Setup</button>
+  </div>
+</div>
+
+<div id="voicePickerModal" class="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <b style="color:var(--pd)">ग्राहक चुनें (1-Tap Confirm)</b>
+      <button type="button" class="btn b-outline b-sm" onclick="closeVoicePickerModal()">✕</button>
+    </div>
+    <div id="voicePickerTranscript" class="voice-modal-sub"></div>
+    <div class="g2" style="margin-bottom:8px">
+      <button type="button" class="btn b-outline b-sm" onclick="swapPendingVoiceJars()">⇄ Swap Jar / Empty</button>
+      <button type="button" class="btn b-outline b-sm" onclick="closeVoicePickerModal()">Cancel</button>
+    </div>
+    <div id="voicePickerList" class="voice-picker-list"></div>
   </div>
 </div>
 
@@ -227,7 +248,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
   </div>
 
   <div class="swipe-deck" id="homeSwipeDeck" onscroll="onHomeDeckScroll()">
-    <!-- Page 1: Business & Alerts -->
     <section class="swipe-page">
       <div class="st"><span data-t="d1">1. Dashboard</span>
         <select id="langSel" onchange="setLang()" style="border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;background:#fff">
@@ -277,7 +297,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       </div>
     </section>
 
-    <!-- Page 2: Today Customer List -->
     <section class="swipe-page">
       <div id="todaySplitSection" class="box" style="margin-top:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
@@ -306,7 +325,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       </div>
     </section>
 
-    <!-- Page 3: Monthly Dashboard Mirror -->
     <section class="swipe-page">
       <div class="mirror-wrap" id="mirrorDashboard">
         <div class="mirror-banner">डॅशबोर्ड – महिन्याचा आरसा</div>
@@ -341,7 +359,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       <div id="periodSummaryBox" class="box"></div>
     </section>
 
-    <!-- Page 4: Yearly Table & High Due -->
     <section class="swipe-page">
       <div class="box" style="margin-top:8px">
         <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">वार्षिक / महिनेवार तक्ता</b>
@@ -355,7 +372,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
       <div id="highDueSection" class="box"></div>
     </section>
 
-    <!-- Page 5: Quick Tools -->
     <section class="swipe-page">
       <div class="box" style="margin-top:8px">
         <b style="font-size:13px;color:var(--pd);display:block;margin-bottom:8px">Quick Tools & Backup</b>
@@ -375,7 +391,6 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
   </div>
 </div>
 
-<!-- Live Staff Location -->
 <div id="vLiveLoc" class="vw">
   <div class="topbar">
     <button type="button" class="back" onclick="go('vHome')"><i class="fas fa-arrow-left"></i> Back</button>
@@ -442,10 +457,14 @@ body{background:var(--bg);color:var(--d);padding-bottom:76px;min-height:100vh}
     </div>
 
     <div id="pSng" class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap">
         <b style="font-size:12.5px;color:var(--pd)">Single Delivery</b>
-        <span id="sngAutoStatus" class="auto-badge">Auto-Save ON ✓</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button type="button" id="btnVoiceEntry" class="btn b-outline b-sm" onclick="toggleVoiceEntry()"><i class="fas fa-microphone"></i> Bolun Bhara</button>
+          <span id="sngAutoStatus" class="auto-badge">Auto-Save ON ✓</span>
+        </div>
       </div>
+      <div id="voiceLogBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;font-size:11.5px;color:#334155;margin-bottom:8px"></div>
       <div class="g2">
         <div class="fg"><label>Date</label><input type="date" id="dDate" class="inp" onchange="scheduleSingleAutoSave()"></div>
         <div class="fg"><label>Session</label><select id="dTime" class="inp" onchange="scheduleSingleAutoSave()"><option value="morning">Morning</option><option value="evening">Evening</option></select></div>
@@ -823,6 +842,9 @@ let isSavingCloud = false;
 let role = 'admin', activeCustId = null, lastFocusCustId = localStorage.getItem('mwf_last_cid5') || null;
 const custScrollPos = {}; let custFilterMode = 'ALL', geoWatchId = null, activeRec = null, pendingPhotoData = null, blkSelected = {};
 
+/* Voice State */
+let voiceRec = null, voiceListening = false, pendingVoiceSlots = null, lastVoiceSnapshot = null, lastVoiceFingerprint = '';
+
 /* Swipe Deck Helpers */
 let activeSwipePage = 0;
 function goSwipePage(idx){
@@ -987,16 +1009,154 @@ function shiftIsoDate(dateStr,days){const p=(dateStr||iso()).split('-').map(Numb
 function dmy(s){if(!s)return'';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s;}
 function renderAvatarHtml(c,sizePx){const src=c.photo||'logo.png';const sz=sizePx?`width:${sizePx}px;height:${sizePx}px;`:'';return `<div class="cust-av" style="${sz}"><img src="${src}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><i class="fas fa-user" style="display:none"></i></div>`;}
 
+/* Voice Entry Helpers */
+function updateVoiceLogBox(text){
+  const box=document.getElementById('voiceLogBox');
+  if(!box)return;
+  box.style.display='block';
+  box.innerHTML=text;
+}
+function toggleVoiceEntry(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert('या ब्राउझरमध्ये Voice Recognition उपलब्ध नाही.');
+  if(voiceListening&&voiceRec){try{voiceRec.stop();}catch(e){}return;}
+  voiceRec=new SR();
+  voiceRec.lang='mr-IN';
+  voiceRec.interimResults=false;
+  voiceRec.maxAlternatives=1;
+  const btn=document.getElementById('btnVoiceEntry');
+  voiceRec.onstart=()=>{voiceListening=true;if(btn)btn.innerHTML='<i class="fas fa-stop"></i> Listening...';updateVoiceLogBox('ऐकत आहे... बोला: नाव, जार, रिकामे, रुपये');};
+  voiceRec.onresult=(ev)=>{const tr=ev?.results?.[0]?.[0]?.transcript||'';if(tr)applyVoiceTranscript(tr);};
+  voiceRec.onerror=(ev)=>{updateVoiceLogBox('Voice Error: '+(ev?.error||'unknown'));};
+  voiceRec.onend=()=>{voiceListening=false;if(btn)btn.innerHTML='<i class="fas fa-microphone"></i> Bolun Bhara';};
+  try{voiceRec.start();}catch(e){msg('Voice सुरू करता आले नाही.');}
+}
+function parseVoiceSlots(transcript){
+  const raw=String(transcript||'').trim();
+  const norm=raw.replace(/[०-९]/g,ch=>String('०१२३४५६७८९'.indexOf(ch)));
+  const paidMatch=norm.match(/(\d+(?:\.\d+)?)\s*(?:रुपये|रुपया|रु|rs|rupees|₹)/i);
+  const empMatch=norm.match(/(\d+)\s*(?:रिकामे|खाली|empty)/i);
+  const fillMatch=norm.match(/(\d+)\s*(?:जार|भरलेले|delivered|jar)/i);
+  let paid=paidMatch?Math.max(0,+paidMatch[1]):0;
+  let empty=empMatch?Math.max(0,parseInt(empMatch[1],10)):0;
+  let fill=fillMatch?Math.max(0,parseInt(fillMatch[1],10)):0;
+  const nums=[...norm.matchAll(/\b\d+(?:\.\d+)?\b/g)].map(m=>m[0]);
+  if(!paidMatch&&!empMatch&&!fillMatch&&nums.length){
+    fill=parseInt(nums[0],10)||0;
+    if(nums[1])empty=parseInt(nums[1],10)||0;
+    if(nums[2])paid=+nums[2]||0;
+  }
+  const nameQuery=norm
+    .replace(/\d+(?:\.\d+)?\s*(?:रुपये|रुपया|रु|rs|rupees|₹|रिकामे|खाली|empty|जार|भरलेले|delivered|jar)/gi,' ')
+    .replace(/\b\d+(?:\.\d+)?\b/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  return {raw,nameQuery,fill,empty,paid};
+}
+function findVoiceCustomerMatches(nameQuery){
+  const q=String(nameQuery||'').toLowerCase().trim();
+  if(!q)return[];
+  return customers.filter(c=>String(c.name||'').toLowerCase().includes(q)||String(c.phone||'').includes(q));
+}
+function applyVoiceTranscript(transcript){
+  const slots=parseVoiceSlots(transcript);
+  const fp=`${slots.nameQuery.toLowerCase()}|${slots.fill}|${slots.empty}|${slots.paid}`;
+  if(lastVoiceSnapshot&&lastVoiceSnapshot.fp===fp&&(Date.now()-lastVoiceSnapshot.atMs)<5000){
+    msg('5s मध्ये Duplicate Voice Entry टाळली.');
+    return;
+  }
+  updateVoiceLogBox(`<b>Voice:</b> "${slots.raw}" → जार: <b>${slots.fill}</b>, रिकामे: <b>${slots.empty}</b>, जमा: <b>₹${slots.paid}</b>`);
+  const matches=findVoiceCustomerMatches(slots.nameQuery);
+  if(matches.length===1){
+    commitVoiceEntryForCustomer(matches[0].id,slots,fp);
+  }else if(matches.length>1){
+    pendingVoiceSlots={...slots,fp};
+    openVoicePickerModal(matches,slots);
+  }else{
+    const curId=document.getElementById('dCust')?.value;
+    if(curId&&slots.nameQuery==='')commitVoiceEntryForCustomer(curId,slots,fp);
+    else{pendingVoiceSlots={...slots,fp};openVoicePickerModal(customers.slice(0,8),slots);}
+  }
+}
+function openVoicePickerModal(list,slots){
+  const modal=document.getElementById('voicePickerModal');
+  const trBox=document.getElementById('voicePickerTranscript');
+  const listBox=document.getElementById('voicePickerList');
+  if(!modal||!listBox)return;
+  if(trBox)trBox.innerHTML=`"${slots.raw}" • जार: <b>${slots.fill}</b> • रिकामे: <b>${slots.empty}</b> • जमा: <b>₹${slots.paid}</b>`;
+  listBox.innerHTML=list.map(c=>`<button type="button" class="voice-picker-item" onclick="confirmVoiceCustomer('${c.id}')"><div><b>${c.name}</b><br><small style="color:#64748b">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</small></div><span class="pill p-blu">Select</span></button>`).join('');
+  modal.classList.add('open');
+}
+function closeVoicePickerModal(){document.getElementById('voicePickerModal')?.classList.remove('open');pendingVoiceSlots=null;}
+function swapPendingVoiceJars(){
+  if(!pendingVoiceSlots)return;
+  const tmp=pendingVoiceSlots.fill;
+  pendingVoiceSlots.fill=pendingVoiceSlots.empty;
+  pendingVoiceSlots.empty=tmp;
+  const trBox=document.getElementById('voicePickerTranscript');
+  if(trBox)trBox.innerHTML=`"${pendingVoiceSlots.raw}" • जार: <b>${pendingVoiceSlots.fill}</b> • रिकामे: <b>${pendingVoiceSlots.empty}</b> • जमा: <b>₹${pendingVoiceSlots.paid}</b>`;
+}
+function confirmVoiceCustomer(cid){
+  const slots=pendingVoiceSlots||{raw:'',fill:1,empty:1,paid:0,fp:''};
+  closeVoicePickerModal();
+  commitVoiceEntryForCustomer(cid,slots,slots.fp||'');
+}
+function commitVoiceEntryForCustomer(cid,slots,fp){
+  const c=customers.find(x=>x.id===cid);if(!c)return;
+  setFocusCustomer(c.id);
+  const dt=document.getElementById('dDate')?.value||iso(),ds=dmy(dt),tm=document.getElementById('dTime')?.value||'morning';
+  const prevCust=JSON.parse(JSON.stringify(c));
+  const entryId='v_'+Date.now()+'_'+c.id;
+  const bl=slots.fill*getCustRate(c);
+  applyBillingAndPayment(c,bl,slots.paid);
+  c.emptyJars=Math.max(0,(+c.emptyJars||0)+slots.fill-slots.empty);
+  const entryObj={id:entryId,iso:dt,date:ds,cid:c.id,cnm:c.name,f:slots.fill,e:slots.empty,bl,p:slots.paid,md:'Voice',tm,by:role};
+  deliveries.unshift(entryObj);
+  lastVoiceSnapshot={entryId,cid:c.id,prevCust,fp,atMs:Date.now()};
+  const dSel=document.getElementById('dCust');if(dSel){dSel.value=c.id;qInfo();}
+  document.getElementById('dFill').value=slots.fill;
+  document.getElementById('dEmp').value=slots.empty;
+  document.getElementById('dPaid').value=slots.paid;
+  sync(dt);
+  showVoiceUndoBar(`${c.name}: ${slots.fill} Jar, ${slots.empty} Empty, ₹${slots.paid} saved.`);
+}
+function showVoiceUndoBar(text){
+  const bar=document.getElementById('voiceUndoBar'),lbl=document.getElementById('voiceUndoText');
+  if(!bar||!lbl)return;
+  lbl.innerText=text;
+  bar.classList.add('show');
+  clearTimeout(window.__voiceUndoTimer);
+  window.__voiceUndoTimer=setTimeout(()=>bar.classList.remove('show'),8000);
+}
+function undoLastVoiceEntry(){
+  if(!lastVoiceSnapshot)return;
+  const {entryId,cid,prevCust}=lastVoiceSnapshot;
+  const idx=deliveries.findIndex(d=>d.id===entryId);
+  if(idx!==-1)deliveries.splice(idx,1);
+  const cIdx=customers.findIndex(x=>x.id===cid);
+  if(cIdx!==-1&&prevCust)customers[cIdx]=prevCust;
+  lastVoiceSnapshot=null;
+  document.getElementById('voiceUndoBar')?.classList.remove('show');
+  sync(iso());
+  msg('Voice Entry Undo झाली!');
+}
+
 function renTodayCustomerLists(){
   const delBox=document.getElementById('tdDeliveredList'),penBox=document.getElementById('tdPendingList');
   if(!delBox||!penBox)return;
   const tdInp=document.getElementById('tdListDate'),dt=(tdInp&&tdInp.value)?tdInp.value:iso();
   if(tdInp&&!tdInp.value)tdInp.value=dt;
   const deliveredCusts=[],pendingCusts=[];
-  customers.forEach(c=>{const jars=getDeliveredJarsOnDate(c.id,dt);if(jars>0||isDeliveredOnDate(c.id,dt))deliveredCusts.push({c,jars});else if(c.status!=='Paused')pendingCusts.push({c,jars:0});});
+  customers.forEach(c=>{
+    const dayRows=deliveries.filter(d=>d.cid===c.id&&(d.iso===dt||d.date===dmy(dt)));
+    const jars=dayRows.reduce((s,d)=>s+(+d.f||0),0);
+    const paidToday=dayRows.reduce((s,d)=>s+(+d.p||0),0);
+    if(jars>0||isDeliveredOnDate(c.id,dt))deliveredCusts.push({c,jars,paidToday});
+    else if(c.status!=='Paused')pendingCusts.push({c,jars:0,paidToday:0});
+  });
   const cDel=document.getElementById('tdDelCnt'),cPen=document.getElementById('tdPendCnt');
   if(cDel)cDel.innerText=String(deliveredCusts.length);if(cPen)cPen.innerText=String(pendingCusts.length);
-  delBox.innerHTML=deliveredCusts.length?deliveredCusts.map(({c,jars})=>`<div class="split-item" onclick="openCustDetail('${c.id}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-grn">${jars} Jar</span></div><div style="font-size:11px;color:#475569;margin-top:2px">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()">${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}<button type="button" class="btn b-wa b-sm" onclick="setFocusCustomer('${c.id}');logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDel(customers.find(x=>x.id==='${c.id}')||c,dmy('${dt}'),'morning',${jars},0,0))"><i class="fab fa-whatsapp"></i></button></div></div>`).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px">आज अजून कोणीही जार घेतलेला नाही.</div>';
+  delBox.innerHTML=deliveredCusts.length?deliveredCusts.map(({c,jars,paidToday})=>`<div class="split-item" onclick="openCustDetail('${c.id}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-grn">${jars} Jar</span></div><div style="font-size:11px;color:#475569;margin-top:2px">${c.phone||''} • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()">${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}<button type="button" class="btn b-wa b-sm" onclick="setFocusCustomer('${c.id}');logReminderAction('${c.id}','WhatsApp');sendWA('${c.phone}',waDel(customers.find(x=>x.id==='${c.id}')||c,dmy('${dt}'),'morning',${jars},0,${paidToday}))"><i class="fab fa-whatsapp"></i></button></div></div>`).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px">आज अजून कोणीही जार घेतलेला नाही.</div>';
   penBox.innerHTML=pendingCusts.length?pendingCusts.map(({c})=>`<div class="split-item pen" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><div class="split-item-top"><b style="font-size:12.5px">${c.name}</b><span class="pill p-org">Pending</span></div><div style="font-size:11px;color:#475569;margin-top:2px">Default: ${c.defaultJars??1} Jar • Due: ₹${(+(c.balance||0)).toFixed(0)}</div><div class="split-item-acts" onclick="event.stopPropagation()"><button type="button" class="btn b-blue b-sm" onclick="quickFillDeliveryForCust('${c.id}','${dt}')"><i class="fas fa-truck"></i> Entry</button>${c.phone?`<button type="button" class="btn b-call b-sm" onclick="callCustomerPhone('${c.phone}','${c.id}')"><i class="fas fa-phone"></i></button>`:''}</div></div>`).join(''):'<div style="font-size:11.5px;color:#15803d;padding:6px">सर्व Active ग्राहकांना आज जार दिले गेले आहेत!</div>';
 }
 function quickFillDeliveryForCust(cid,dt){
